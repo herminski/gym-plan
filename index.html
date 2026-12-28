@@ -7,21 +7,21 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="LifeOS" />
-  <meta name="theme-color" content="#0b0f17" />
+  <meta name="theme-color" content="#0a0e17" />
   <title>LifeOS — Berlin Daily Hub</title>
 
   <!-- Inline SVG App Icon & Apple Touch Icon (Zero External Dependencies) -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%230b0f17'/%3E%3Crect x='6' y='6' width='116' height='116' rx='22' fill='none' stroke='%2310b981' stroke-width='4' stroke-opacity='0.65'/%3E%3Cpath d='M72 22L36 70h26l-6 36 36-48H66l6-36z' fill='%2338bdf8'/%3E%3Ccircle cx='92' cy='36' r='8' fill='%2310b981'/%3E%3C/svg%3E" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%230b0f17'/%3E%3Crect x='10' y='10' width='160' height='160' rx='32' fill='%23131b29' stroke='%2310b981' stroke-width='6'/%3E%3Cpath d='M100 34L52 98h36l-8 50 48-64H92l8-50z' fill='%2338bdf8'/%3E%3Ccircle cx='128' cy='50' r='11' fill='%2310b981'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%230a0e17'/%3E%3Crect x='6' y='6' width='116' height='116' rx='22' fill='none' stroke='%2310b981' stroke-width='4' stroke-opacity='0.65'/%3E%3Cpath d='M72 22L36 70h26l-6 36 36-48H66l6-36z' fill='%2306b6d4'/%3E%3Ccircle cx='92' cy='36' r='8' fill='%2310b981'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%230a0e17'/%3E%3Crect x='10' y='10' width='160' height='160' rx='32' fill='%23121826' stroke='%2310b981' stroke-width='6'/%3E%3Cpath d='M100 34L52 98h36l-8 50 48-64H92l8-50z' fill='%2306b6d4'/%3E%3Ccircle cx='128' cy='50' r='11' fill='%2310b981'/%3E%3C/svg%3E" />
 
   <style>
     /* =====================================================================
-       1. DESIGN TOKENS & RESET
+       1. DESIGN TOKENS & BASE RESET
        ===================================================================== */
     :root {
-      --bg: #0b0f17;
-      --card: #131b29;
-      --card-hi: #1a2436;
+      --bg: #0a0e17;
+      --card: #121826;
+      --card-hi: #1a2235;
       --border: rgba(255, 255, 255, 0.08);
       --border-hi: rgba(255, 255, 255, 0.16);
       --text: #f8fafc;
@@ -32,21 +32,21 @@
       --emerald-bg: rgba(16, 185, 129, 0.14);
       --emerald-bd: rgba(16, 185, 129, 0.38);
 
-      --cyan: #38bdf8;
-      --cyan-bg: rgba(56, 189, 248, 0.14);
-      --cyan-bd: rgba(56, 189, 248, 0.38);
+      --cyan: #06b6d4;
+      --cyan-bg: rgba(6, 182, 212, 0.14);
+      --cyan-bd: rgba(6, 182, 212, 0.38);
 
       --amber: #f59e0b;
       --amber-bg: rgba(245, 158, 11, 0.14);
       --amber-bd: rgba(245, 158, 11, 0.38);
 
-      --violet: #a78bfa;
-      --violet-bg: rgba(167, 139, 250, 0.14);
-      --violet-bd: rgba(167, 139, 250, 0.38);
+      --violet: #8b5cf6;
+      --violet-bg: rgba(139, 92, 246, 0.14);
+      --violet-bd: rgba(139, 92, 246, 0.38);
 
-      --rose: #fb7185;
-      --rose-bg: rgba(251, 113, 133, 0.14);
-      --rose-bd: rgba(251, 113, 133, 0.38);
+      --rose: #f43f5e;
+      --rose-bg: rgba(244, 63, 94, 0.14);
+      --rose-bd: rgba(244, 63, 94, 0.38);
 
       --safe-t: env(safe-area-inset-top, 0px);
       --safe-b: env(safe-area-inset-bottom, 0px);
@@ -76,19 +76,19 @@
 
     .container {
       width: 100%;
-      max-width: 840px;
+      max-width: 860px;
       margin: 0 auto;
       padding: 0 14px;
     }
 
     /* =====================================================================
-       2. STICKY TOP HEADER & 7-DAY STRIP
+       2. STICKY TOP HEADER & 7-DAY SELECTOR STRIP
        ===================================================================== */
     .top-header {
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(11, 15, 23, 0.92);
+      background: rgba(10, 14, 23, 0.92);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border);
@@ -96,7 +96,7 @@
     }
 
     .header-row {
-      max-width: 840px;
+      max-width: 860px;
       margin: 0 auto;
       padding: 10px 14px 6px;
       display: flex;
@@ -105,36 +105,24 @@
       gap: 10px;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-    }
+    .brand { display: flex; align-items: center; gap: 9px; }
 
     .brand-mark {
-      width: 32px;
-      height: 32px;
+      width: 32px; height: 32px;
       border-radius: 10px;
-      background: linear-gradient(135deg, rgba(16,185,129,0.22), rgba(56,189,248,0.22));
+      background: linear-gradient(135deg, rgba(16,185,129,0.22), rgba(6,182,212,0.22));
       border: 1px solid var(--emerald-bd);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      display: flex; align-items: center; justify-content: center;
       flex-shrink: 0;
     }
 
-    .brand-title {
-      font-size: 16px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      margin: 0;
-    }
+    .brand-title { font-size: 16px; font-weight: 800; letter-spacing: -0.02em; margin: 0; }
     .brand-title span { color: var(--emerald); }
 
     .next-pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       padding: 5px 10px;
       border-radius: 999px;
       background: var(--emerald-bg);
@@ -147,7 +135,7 @@
     .next-pill strong { color: #fff; }
 
     .week-strip-wrap {
-      max-width: 840px;
+      max-width: 860px;
       margin: 0 auto;
       padding: 4px 14px 10px;
     }
@@ -164,8 +152,8 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 6px 2px 6px;
-      min-height: 54px;
+      padding: 6px 2px 5px;
+      min-height: 60px;
       border-radius: 12px;
       background: var(--card);
       border: 1px solid var(--border);
@@ -173,9 +161,9 @@
     }
 
     .day-pill.active {
-      background: rgba(56, 189, 248, 0.14);
+      background: rgba(6, 182, 212, 0.14);
       border-color: var(--cyan);
-      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.25);
+      box-shadow: 0 0 0 1px rgba(6, 182, 212, 0.25);
     }
 
     .today-tag {
@@ -195,49 +183,29 @@
 
     .day-abbr { font-size: 11px; font-weight: 800; color: var(--muted); }
     .day-pill.active .day-abbr { color: #fff; }
-
     .day-sub { font-size: 9px; font-weight: 600; color: var(--dim); margin-top: 1px; }
-    .day-pill.active .day-sub { color: #bae6fd; }
-
-    .prog-dots {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 3px;
-      margin-top: 4px;
-    }
-    .pdot {
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: rgba(255,255,255,0.12);
-    }
-    .pdot.salah { background: var(--emerald); }
-    .pdot.gym   { background: var(--cyan); }
-    .pdot.food  { background: var(--amber); }
+    .day-pill.active .day-sub { color: #a5f3fc; }
 
     /* =====================================================================
-       3. FIXED BOTTOM 5-TAB BAR
+       3. FIXED 6-TAB BOTTOM NAVIGATION BAR
        ===================================================================== */
     .bottom-nav {
       position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
+      left: 0; right: 0; bottom: 0;
       z-index: 60;
-      background: rgba(11, 15, 23, 0.96);
+      background: rgba(10, 14, 23, 0.96);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border-top: 1px solid var(--border);
-      padding: 6px 8px calc(8px + var(--safe-b));
+      padding: 6px 6px calc(8px + var(--safe-b));
     }
 
     .bottom-nav-inner {
-      max-width: 840px;
+      max-width: 860px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 4px;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 3px;
     }
 
     .nav-btn {
@@ -248,19 +216,20 @@
       align-items: center;
       justify-content: center;
       gap: 2px;
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 700;
       color: var(--muted);
       border: 1px solid transparent;
       transition: all 0.16s ease;
     }
 
-    .nav-btn .ico { font-size: 16px; line-height: 1; }
-    .nav-btn.active[data-tab="life"]  { color: var(--emerald); background: var(--emerald-bg); border-color: var(--emerald-bd); }
+    .nav-btn .ico { font-size: 15px; line-height: 1; }
+    .nav-btn.active[data-tab="today"] { color: var(--cyan);    background: var(--cyan-bg);    border-color: var(--cyan-bd); }
+    .nav-btn.active[data-tab="salah"] { color: var(--emerald); background: var(--emerald-bg); border-color: var(--emerald-bd); }
     .nav-btn.active[data-tab="gym"]   { color: var(--cyan);    background: var(--cyan-bg);    border-color: var(--cyan-bd); }
     .nav-btn.active[data-tab="food"]  { color: var(--amber);   background: var(--amber-bg);   border-color: var(--amber-bd); }
-    .nav-btn.active[data-tab="shop"]  { color: var(--emerald); background: var(--emerald-bg); border-color: var(--emerald-bd); }
-    .nav-btn.active[data-tab="track"] { color: var(--violet);  background: var(--violet-bg);  border-color: var(--violet-bd); }
+    .nav-btn.active[data-tab="shop"]  { color: var(--violet);  background: var(--violet-bg);  border-color: var(--violet-bd); }
+    .nav-btn.active[data-tab="track"] { color: var(--emerald); background: var(--emerald-bg); border-color: var(--emerald-bd); }
 
     /* =====================================================================
        4. SHARED COMPONENTS
@@ -270,11 +239,11 @@
       display: flex;
       flex-direction: column;
       gap: 12px;
-      animation: fadeUp 0.2s ease-out;
+      animation: fadeUp 0.18s ease-out;
     }
 
     @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(6px); }
+      from { opacity: 0; transform: translateY(5px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
@@ -286,7 +255,7 @@
     }
 
     .subcard {
-      background: rgba(11, 15, 23, 0.72);
+      background: rgba(10, 14, 23, 0.72);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 11px 12px;
@@ -311,24 +280,24 @@
     .p-rose    { background: var(--rose-bg);    color: var(--rose);    border-color: var(--rose-bd); }
 
     .btn {
-      min-height: 40px;
-      padding: 0 13px;
+      min-height: 38px;
+      padding: 0 12px;
       border-radius: 10px;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 700;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 5px;
       transition: all 0.15s ease;
     }
-    .btn-sm { min-height: 34px; padding: 0 10px; font-size: 11.5px; border-radius: 9px; }
+    .btn-sm { min-height: 32px; padding: 0 10px; font-size: 11px; border-radius: 8px; }
     .btn-emerald { background: var(--emerald); color: #032116; }
     .btn-cyan    { background: var(--cyan);    color: #031e28; }
     .btn-amber   { background: var(--amber);   color: #241402; }
     .btn-violet  { background: var(--violet);  color: #160c2d; }
     .btn-soft    { background: var(--card-hi); color: var(--text); border: 1px solid var(--border); }
-    .btn-rose    { background: var(--rose-bg); color: var(--rose); border: 1px solid var(--rose-bd); }
+    .btn-rose    { background: var(--rose-bg); color: var(--rose); border-color: var(--rose-bd); border: 1px solid var(--rose-bd); }
 
     .bar-track { width: 100%; height: 8px; background: var(--card-hi); border-radius: 999px; overflow: hidden; }
     .bar-fill  { height: 100%; border-radius: 999px; transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
@@ -349,8 +318,8 @@
     .inp-c { text-align: center; font-weight: 700; }
 
     .chk-btn {
-      width: 38px;
-      height: 38px;
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
       background: var(--card-hi);
       border: 1px solid var(--border-hi);
@@ -358,7 +327,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 900;
       flex-shrink: 0;
       transition: all 0.15s;
@@ -375,7 +344,7 @@
       gap: 10px;
       padding: 10px 12px;
       border-radius: 11px;
-      background: rgba(11, 15, 23, 0.72);
+      background: rgba(10, 14, 23, 0.72);
       border: 1px solid var(--border);
       transition: all 0.15s;
     }
@@ -393,9 +362,164 @@
     .check-row.on .ctitle { text-decoration: line-through; color: var(--muted); }
 
     /* =====================================================================
-       5. LAYOUT HELPERS & SPECIFIC MODULES
+       5. TODAY TIMELINE STYLES
        ===================================================================== */
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .status-4 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+    }
+    @media (min-width: 540px) {
+      .status-4 { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .stat-chip {
+      background: rgba(10, 14, 23, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .stat-chip .lbl { font-size: 10px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .stat-chip .val { font-size: 13.5px; font-weight: 800; color: #fff; }
+
+    .upnext-banner {
+      background: linear-gradient(135deg, rgba(6,182,212,0.16), rgba(16,185,129,0.12));
+      border: 1px solid var(--cyan-bd);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .filter-bar {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .filter-bar::-webkit-scrollbar { display: none; }
+
+    .f-pill {
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      transition: all 0.15s;
+    }
+    .f-pill.active {
+      background: var(--cyan-bg);
+      border-color: var(--cyan);
+      color: #cffafe;
+    }
+
+    .timeline-wrap {
+      position: relative;
+      padding-left: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .timeline-wrap::before {
+      content: '';
+      position: absolute;
+      left: 7px;
+      top: 12px;
+      bottom: 12px;
+      width: 2px;
+      background: linear-gradient(180deg, rgba(6,182,212,0.4), rgba(16,185,129,0.4), rgba(139,92,246,0.35));
+      border-radius: 2px;
+    }
+
+    .tl-item {
+      position: relative;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: all 0.15s;
+    }
+    .tl-item.done {
+      background: rgba(16, 185, 129, 0.08);
+      border-color: var(--emerald-bd);
+    }
+    .tl-item.qada {
+      background: rgba(245, 158, 11, 0.08);
+      border-color: var(--amber-bd);
+    }
+
+    .tl-node {
+      position: absolute;
+      left: -20px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 2px solid var(--bg);
+      z-index: 2;
+    }
+    .node-salah   { background: var(--emerald); box-shadow: 0 0 8px rgba(16,185,129,0.6); }
+    .node-food    { background: var(--amber);   box-shadow: 0 0 8px rgba(245,158,11,0.55); }
+    .node-gym     { background: var(--cyan);    box-shadow: 0 0 8px rgba(6,182,212,0.6); }
+    .node-shop    { background: var(--violet);  box-shadow: 0 0 8px rgba(139,92,246,0.6); }
+    .node-routine { background: #64748b; }
+
+    .now-line {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 2px 0;
+    }
+    .now-dot {
+      position: absolute;
+      left: -21px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--rose);
+      border: 2px solid var(--bg);
+      box-shadow: 0 0 10px rgba(244,63,94,0.85);
+      animation: pulseNow 1.8s infinite;
+    }
+    @keyframes pulseNow {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.22); opacity: 0.7; }
+    }
+    .now-badge {
+      background: var(--rose);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 900;
+      padding: 2px 8px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+    }
+    .now-rule {
+      flex: 1;
+      height: 2px;
+      background: linear-gradient(90deg, var(--rose), rgba(244,63,94,0.1));
+      border-radius: 2px;
+    }
+
+    /* =====================================================================
+       6. OTHER TAB LAYOUTS
+       ===================================================================== */
     .split-2 { display: grid; grid-template-columns: 1fr; gap: 12px; }
     @media (min-width: 640px) { .split-2 { grid-template-columns: 1.2fr 0.9fr; align-items: center; } }
 
@@ -406,26 +530,24 @@
       gap: 10px;
       padding: 11px 12px;
       border-radius: 13px;
-      background: rgba(11, 15, 23, 0.72);
+      background: rgba(10, 14, 23, 0.72);
       border: 1px solid var(--border);
-      transition: all 0.16s;
     }
     .prayer-card.on   { background: var(--emerald-bg); border-color: var(--emerald-bd); }
     .prayer-card.qada { background: var(--amber-bg);   border-color: var(--amber-bd); }
-    .prayer-card.next { border-color: var(--emerald); box-shadow: 0 0 0 1px rgba(16,185,129,0.22); }
+    .prayer-card.next { border-color: var(--emerald);  box-shadow: 0 0 0 1px rgba(16,185,129,0.22); }
 
     .water-row { display: grid; grid-template-columns: repeat(8, 1fr); gap: 5px; margin-top: 8px; }
     .w-cup {
-      min-height: 38px; border-radius: 9px;
+      min-height: 36px; border-radius: 9px;
       background: var(--bg); border: 1px solid var(--border);
       display: flex; align-items: center; justify-content: center;
       font-size: 12px; opacity: 0.45;
-      transition: all 0.15s;
     }
     .w-cup.on { background: var(--cyan-bg); border-color: var(--cyan-bd); opacity: 1; }
 
     .m-pri { fill: var(--emerald); filter: drop-shadow(0 0 6px rgba(16,185,129,0.65)); }
-    .m-sec { fill: var(--cyan);    filter: drop-shadow(0 0 5px rgba(56,189,248,0.55)); }
+    .m-sec { fill: var(--cyan);    filter: drop-shadow(0 0 5px rgba(6,182,212,0.55)); }
     .m-off { fill: #1e293b; }
 
     .seg-toggle {
@@ -437,32 +559,32 @@
       padding: 4px;
       border-radius: 12px;
     }
-    .seg-btn { min-height: 36px; border-radius: 8px; font-size: 12px; font-weight: 700; color: var(--muted); }
+    .seg-btn { min-height: 34px; border-radius: 8px; font-size: 12px; font-weight: 700; color: var(--muted); }
     .seg-btn.on-cyan  { background: var(--cyan);  color: #031e28; }
     .seg-btn.on-amber { background: var(--amber); color: #241402; }
+    .seg-btn.on-violet { background: var(--violet); color: #160c2d; }
 
     .set-row {
       display: grid;
-      grid-template-columns: 32px 1fr 1fr 40px;
+      grid-template-columns: 32px 1fr 1fr 38px;
       gap: 7px;
       align-items: center;
       padding: 6px 8px;
       border-radius: 10px;
-      background: rgba(11, 15, 23, 0.72);
+      background: rgba(10, 14, 23, 0.72);
       border: 1px solid var(--border);
     }
     .set-row.done { background: var(--emerald-bg); border-color: var(--emerald-bd); }
 
     @keyframes pulseZ2 {
-      0% { transform: scale(0.95); opacity: 0.85; }
+      0%, 100% { transform: scale(0.95); opacity: 0.85; }
       50% { transform: scale(1.06); opacity: 0.3; }
-      100% { transform: scale(0.95); opacity: 0.85; }
     }
     .pulse-z2 { transform-origin: center; animation: pulseZ2 2.1s ease-in-out infinite; }
 
     .hero-ring-grid {
       display: grid;
-      grid-template-columns: 118px 1fr;
+      grid-template-columns: 116px 1fr;
       gap: 14px;
       align-items: center;
     }
@@ -491,7 +613,7 @@
     .hm-cell.qada { background: var(--amber-bg);   border-color: var(--amber-bd);   color: var(--amber); }
 
     /* =====================================================================
-       6. FLOATING REST TIMER & TOAST
+       7. FLOATING REST TIMER & TOAST
        ===================================================================== */
     .rest-pill {
       position: fixed;
@@ -503,7 +625,7 @@
       z-index: 65;
       width: calc(100% - 24px);
       max-width: 460px;
-      background: rgba(19, 27, 41, 0.97);
+      background: rgba(18, 24, 38, 0.97);
       backdrop-filter: blur(16px);
       border: 1px solid var(--cyan-bd);
       border-radius: 16px;
@@ -547,7 +669,7 @@
         </div>
         <h1 class="brand-title">Life<span>OS</span> · Berlin</h1>
       </div>
-      <button id="header-next-prayer" class="next-pill tab-nums" onclick="switchTab('life')">
+      <button id="header-next-prayer" class="next-pill tab-nums" onclick="switchTab('salah')">
         🕌 <strong>--</strong> · --:--
       </button>
     </div>
@@ -580,11 +702,14 @@
     </div>
   </div>
 
-  <!-- ==================== FIXED 5-TAB BOTTOM NAVIGATION ==================== -->
+  <!-- ==================== FIXED 6-TAB BOTTOM NAVIGATION ==================== -->
   <nav class="bottom-nav" aria-label="Primary Tabs">
     <div class="bottom-nav-inner">
-      <button class="nav-btn active" data-tab="life" onclick="switchTab('life')">
-        <span class="ico">🕌</span><span>Life</span>
+      <button class="nav-btn active" data-tab="today" onclick="switchTab('today')">
+        <span class="ico">📅</span><span>Today</span>
+      </button>
+      <button class="nav-btn" data-tab="salah" onclick="switchTab('salah')">
+        <span class="ico">🕌</span><span>Salah</span>
       </button>
       <button class="nav-btn" data-tab="gym" onclick="switchTab('gym')">
         <span class="ico">🏋️</span><span>Gym</span>
@@ -634,7 +759,6 @@
       try {
         const parts = new Intl.DateTimeFormat('en-GB', {
           timeZone: 'Europe/Berlin',
-          year: 'numeric', month: '2-digit', day: '2-digit',
           hour: '2-digit', minute: '2-digit', second: '2-digit',
           hour12: false
         }).formatToParts(now);
@@ -642,20 +766,19 @@
         const hr = g('hour') % 24;
         const mn = g('minute');
         const sc = g('second');
-        return { raw: now, hr, mn, sc, mins: hr * 60 + mn + sc / 60 };
+        return { hr, mn, sc, mins: hr * 60 + mn + sc / 60, hhmm: `${String(hr).padStart(2,'0')}:${String(mn).padStart(2,'0')}` };
       } catch (e) {
-        return { raw: now, hr: now.getHours(), mn: now.getMinutes(), sc: now.getSeconds(), mins: now.getHours() * 60 + now.getMinutes() + now.getSeconds() / 60 };
+        const hr = now.getHours(), mn = now.getMinutes(), sc = now.getSeconds();
+        return { hr, mn, sc, mins: hr * 60 + mn + sc / 60, hhmm: `${String(hr).padStart(2,'0')}:${String(mn).padStart(2,'0')}` };
       }
     }
 
     function getDateForSelectedDay(dayIdx) {
-      // Compute the exact Date object for the selected day (0=Mon..6=Sun) of the current week
       const now = new Date();
-      const curJs = now.getDay(); // 0=Sun..6=Sat
+      const curJs = now.getDay();
       const curMonIdx = curJs === 0 ? 6 : curJs - 1;
-      const diff = dayIdx - curMonIdx;
       const target = new Date(now);
-      target.setDate(now.getDate() + diff);
+      target.setDate(now.getDate() + (dayIdx - curMonIdx));
       return target;
     }
 
@@ -664,9 +787,7 @@
       const r2d = 180 / Math.PI;
       const tz = getBerlinOffsetHours(dateObj);
 
-      const y = dateObj.getFullYear();
-      const m = dateObj.getMonth() + 1;
-      const d = dateObj.getDate();
+      const y = dateObj.getFullYear(), m = dateObj.getMonth() + 1, d = dateObj.getDate();
       const a = Math.floor((14 - m) / 12);
       const yy = y + 4800 - a;
       const mm = m + 12 * a - 3;
@@ -688,7 +809,7 @@
       function hourAngle(altDeg) {
         const cosH = (Math.sin(altDeg * d2r) - Math.sin(BERLIN_LAT * d2r) * Math.sin(decl * d2r)) /
                      (Math.cos(BERLIN_LAT * d2r) * Math.cos(decl * d2r));
-        if (cosH < -1 || cosH > 1) return null; // High-latitude summer guard
+        if (cosH < -1 || cosH > 1) return null;
         return (Math.acos(cosH) * r2d) / 15;
       }
 
@@ -697,14 +818,13 @@
       const sunset = solarNoon + haSun;
       const nightLen = 24 - (sunset - sunrise);
 
-      // Fajr (18°) & Isha (17°) with 1/7th-of-night fallback for Berlin June/July
+      // MWL / Berlin angles with 1/7th-of-night summer high-latitude fallback
       const haFajr = hourAngle(-18);
       const fajr = haFajr !== null ? (solarNoon - haFajr) : (sunrise - nightLen / 7);
 
       const haIsha = hourAngle(-17);
       const isha = haIsha !== null ? (solarNoon + haIsha) : (sunset + nightLen / 7);
 
-      // Asr Standard (shadow = 1)
       const asrAlt = Math.atan(1 / (1 + Math.tan(Math.abs(BERLIN_LAT - decl) * d2r))) * r2d;
       const haAsr = hourAngle(asrAlt) || 3;
       const asr = solarNoon + haAsr;
@@ -724,6 +844,11 @@
       return `${String(Math.floor(m / 60) % 24).padStart(2, '0')}:${String(Math.floor(m % 60)).padStart(2, '0')}`;
     }
 
+    function parseHHMM(str) {
+      const [h, m] = str.split(':').map(Number);
+      return (h || 0) * 60 + (m || 0);
+    }
+
     function getNextPrayer(times) {
       const bn = getBerlinNow();
       for (let i = 0; i < PRAYER_KEYS.length; i++) {
@@ -737,11 +862,11 @@
       return { key: 'fajr', name: 'Fajr', timeStr: fmtMins(times.fajr), sec, tomorrow: true };
     }
 
-    function fmtCountdown(sec) {
+    function fmtCountdownShort(sec) {
       const h = Math.floor(sec / 3600);
       const m = Math.floor((sec % 3600) / 60);
-      const s = sec % 60;
-      return `${h}h ${String(m).padStart(2, '0')}m ${String(s).padStart(2, '0')}s`;
+      if (h > 0) return `${h}h ${m}m`;
+      return `${Math.max(1, m)} min`;
     }
 
     // =========================================================================
@@ -750,12 +875,14 @@
     const DAYS = [
       {
         id: 'mon', jsDay: 1, abbr: 'Mon', name: 'Monday', work: 'WFH',
-        shortGym: 'Gym A', type: 'lifting', time: '07:00 AM', duration: '45 min',
+        shortGym: 'Gym A', type: 'lifting', gymTime: '07:00', duration: '45 min',
         venue: 'Deen Fitness / Fitness First Steglitz',
         title: 'Gym A: Legs, Shoulders & Calves',
         warmup: '3-min light cycling/movement + 1–2 ramp-up sets on Leg Press.',
         musclesPri: ['quads', 'hamstrings', 'side_delts', 'front_delts', 'calves'],
         musclesSec: ['glutes', 'core'],
+        hasShop: true,
+        prepNote: 'Cook extra 225g halal chicken for Tuesday Office lunch!',
         prayerAnchors: {
           fajr: 'Before 06:30 wake-up & 07:00 Gym A.',
           dhuhr: 'WFH lunch break reset (~13:00).',
@@ -779,7 +906,7 @@
         ],
         meals: [
           {
-            id: 'm1', slot: 'Pre-Gym · 06:40', note: 'Quick glycogen before 7:00 AM Gym A',
+            id: 'm1', time: '06:40', slot: 'Pre-Gym', note: 'Quick glycogen before 7:00 Gym A',
             opts: [
               { name: 'Espresso + 1 Banana', desc: 'Fast pre-lift energy & caffeine.', kcal: 105, p: 1, c: 27, f: 0 },
               { name: 'Espresso + 2 Medjool Dates', desc: 'Natural glucose + potassium.', kcal: 110, p: 1, c: 28, f: 0 },
@@ -787,23 +914,23 @@
             ]
           },
           {
-            id: 'm2', slot: 'Breakfast · 08:30', note: '5g butter measured',
+            id: 'm2', time: '08:30', slot: 'Breakfast', note: '5g butter measured',
             opts: [
-              { name: 'Harissa Shakshuka & Sourdough', desc: '3 eggs poached in spiced tomatoes, 5g butter, 2 slices sourdough.', kcal: 510, p: 28, c: 52, f: 20 },
-              { name: '3 Scrambled Eggs & Hüttenkäse Toast', desc: '3 eggs + 100g Körniger Frischkäse + 2 slices sourdough.', kcal: 530, p: 39, c: 50, f: 19 },
+              { name: 'Harissa Shakshuka & Sourdough', desc: '3 eggs in spiced tomatoes, 5g butter, 2 slices sourdough.', kcal: 510, p: 28, c: 52, f: 20 },
+              { name: '3 Scrambled Eggs & Hüttenkäse Toast', desc: '3 eggs + 100g cottage cheese + 2 slices sourdough.', kcal: 530, p: 39, c: 50, f: 19 },
               { name: 'Skyr Overnight Oats & PB', desc: '250g Skyr Natur + 45g oats + 15g 100% PB.', kcal: 485, p: 36, c: 52, f: 11 }
             ]
           },
           {
-            id: 'm3', slot: 'Lunch · 13:00', note: '10g olive oil measured',
+            id: 'm3', time: '13:00', slot: 'Lunch', note: '10g olive oil measured',
             opts: [
-              { name: 'Spicy Tuna & Avocado Mash', desc: '1 can tuna in own juice, ½ avocado, 10g olive oil, 2 slices sourdough.', kcal: 600, p: 49, c: 56, f: 20 },
-              { name: 'Sardines & Hüttenkäse Sourdough', desc: '1 tin sardines + 200g cottage cheese + 2 slices sourdough + lemon.', kcal: 575, p: 50, c: 52, f: 16 },
+              { name: 'Spicy Tuna & Avocado Mash', desc: '1 can tuna, ½ avocado, 10g olive oil, 2 slices sourdough.', kcal: 600, p: 49, c: 56, f: 20 },
+              { name: 'Sardines & Hüttenkäse Sourdough', desc: '1 tin sardines + 200g cottage cheese + 2 slices sourdough.', kcal: 575, p: 50, c: 52, f: 16 },
               { name: 'Halal Chicken & Avocado Toast', desc: '225g halal chicken + ½ avocado + 2 slices sourdough + harissa.', kcal: 590, p: 54, c: 52, f: 18 }
             ]
           },
           {
-            id: 'm4', slot: 'Snack · 16:30', note: '15g 100% PB measured',
+            id: 'm4', time: '16:30', slot: 'Snack', note: '15g 100% PB measured',
             opts: [
               { name: '250g Skyr + 1 Orange + 15g PB', desc: 'High-protein probiotic afternoon boost.', kcal: 315, p: 32, c: 29, f: 8 },
               { name: '200g Körniger Frischkäse + Banana + 15g PB', desc: 'Slow-digesting casein & potassium.', kcal: 325, p: 30, c: 34, f: 8 },
@@ -811,11 +938,11 @@
             ]
           },
           {
-            id: 'm5', slot: 'Dinner · 19:30', note: 'Prep extra 250g chicken for Tue Office lunch!',
+            id: 'm5', time: '19:30', slot: 'Dinner', note: 'Prep extra 225g chicken for Tue Office!',
             opts: [
-              { name: 'Garlic-Lemon Halal Chicken & Basmati', desc: '250g halal chicken breast, basmati rice, 10g olive oil, leafy greens.', kcal: 680, p: 52, c: 74, f: 17 },
-              { name: 'Halal Turkey Breast & Basmati Plate', desc: '250g halal turkey, 10g olive oil, basmati rice, roasted tomatoes.', kcal: 665, p: 56, c: 74, f: 15 },
-              { name: 'Extra-Lean Halal Beef & Basmati', desc: '250g lean halal beef, cumin, paprika, basmati rice, greens.', kcal: 675, p: 54, c: 72, f: 17 }
+              { name: 'Garlic-Lemon Halal Chicken & Basmati', desc: '250g halal chicken, basmati rice, 10g olive oil, tomatoes.', kcal: 680, p: 52, c: 74, f: 17 },
+              { name: 'Halal Turkey Breast & Basmati Plate', desc: '250g halal turkey, 10g olive oil, basmati rice, tomatoes.', kcal: 665, p: 56, c: 74, f: 15 },
+              { name: 'Extra-Lean Halal Beef & Basmati', desc: '250g lean halal beef, cumin, paprika, basmati rice.', kcal: 675, p: 54, c: 72, f: 17 }
             ]
           }
         ],
@@ -824,7 +951,7 @@
         shopRewe: [
           '1 × 220g Salmon Fillet (Wed air-fried Omega-3 lunch)',
           '1 × 500g Skyr Natur (½ Tue AM, ½ Wed snack)',
-          '1 × 200g Körniger Frischkäse (Tue snack + Thu dinner)',
+          '1 × 200g Körniger Frischkäse (Thu dinner)',
           '1 × 6-pack Eggs (2 Tue dinner, 3 Wed AM)',
           '1 can Tuna in own juice (Tue dinner)',
           '250g Baby Potatoes + 1 Avocado + 1 Mango + 2 Bananas + 1 Orange + Tomatoes + Greens'
@@ -832,19 +959,21 @@
       },
       {
         id: 'tue', jsDay: 2, abbr: 'Tue', name: 'Tuesday', work: 'Office',
-        shortGym: 'Zone 2', type: 'cardio', time: '08:30 PM', duration: '25 min',
+        shortGym: 'Zone 2', type: 'cardio', gymTime: '20:30', duration: '25 min',
         venue: 'Home Indoor Bike',
-        title: 'Zone 2 Indoor Bike (125–140 BPM)',
+        title: 'Zone 2 Indoor Bike (122–136 BPM)',
+        hasShop: true,
+        prepNote: null,
         prayerAnchors: {
           fajr: 'Before 06:30 wake-up & commute.',
           dhuhr: 'Office lunch break (~12:30).',
           asr: 'Mid-afternoon quiet office pause.',
           maghrib: 'Right after returning home / family time.',
-          isha: 'After 8:30 PM Zone 2 Bike or before 23:00 sleep.'
+          isha: 'After 20:30 Zone 2 Bike or before 23:00 sleep.'
         },
         meals: [
           {
-            id: 'm1', slot: 'Breakfast · 07:15', note: 'Zero-cook office morning · 15g PB',
+            id: 'm1', time: '07:15', slot: 'Breakfast', note: 'Zero-cook office morning · 15g PB',
             opts: [
               { name: 'Skyr Overnight Oats', desc: '250g Skyr Natur, 50g oats, 1 banana, 15g 100% PB + espresso.', kcal: 540, p: 38, c: 73, f: 11 },
               { name: '3 Boiled Eggs & Sourdough', desc: '3 boiled eggs + 2 slices sourdough + 1 banana + espresso.', kcal: 545, p: 27, c: 72, f: 16 },
@@ -852,26 +981,26 @@
             ]
           },
           {
-            id: 'm2', slot: 'Lunch · 12:30', note: 'Office-Safe (prepped Mon) · 10g olive oil',
+            id: 'm2', time: '12:30', slot: 'Lunch', note: 'Office-Safe (prepped Mon) · 10g olive oil',
             opts: [
-              { name: 'Harissa Chicken & Couscous Box', desc: '250g halal chicken (prepped Mon), couscous, ½ avocado, 10g olive oil.', kcal: 745, p: 56, c: 64, f: 27 },
-              { name: 'Harissa Chicken & Basmati Box', desc: '250g halal chicken + basmati rice + ½ avocado + 10g olive oil.', kcal: 750, p: 55, c: 68, f: 27 },
-              { name: 'Halal Turkey & Couscous Box', desc: '250g halal turkey + couscous + ½ avocado + 10g olive oil.', kcal: 725, p: 60, c: 62, f: 25 }
+              { name: 'Harissa Chicken & Couscous Box', desc: '225g halal chicken (prepped Mon), couscous, ½ avocado, 10g olive oil.', kcal: 725, p: 52, c: 64, f: 27 },
+              { name: 'Harissa Chicken & Basmati Box', desc: '225g halal chicken + basmati rice + ½ avocado + 10g olive oil.', kcal: 730, p: 52, c: 68, f: 27 },
+              { name: 'Halal Turkey & Couscous Box', desc: '225g halal turkey + couscous + ½ avocado + 10g olive oil.', kcal: 705, p: 56, c: 62, f: 25 }
             ]
           },
           {
-            id: 'm3', slot: 'Snack · 16:30', note: 'High-protein pre-commute snack',
+            id: 'm3', time: '16:30', slot: 'Snack', note: 'Pre-commute boost',
             opts: [
-              { name: 'Espresso + 1 Orange + 100g Körniger Frischkäse', desc: 'Light casein protein + vitamin C.', kcal: 165, p: 14, c: 19, f: 4 },
-              { name: 'Espresso + 150g Skyr + 1 Orange', desc: 'Quick office-friendly protein.', kcal: 160, p: 17, c: 22, f: 0 },
-              { name: 'Espresso + 1 Banana + 100g Cottage Cheese', desc: 'Extra carbs before evening bike.', kcal: 205, p: 14, c: 30, f: 4 }
+              { name: 'Espresso + 1 Orange', desc: 'Light vitamin C & caffeine.', kcal: 65, p: 1, c: 16, f: 0 },
+              { name: 'Espresso + 150g Skyr + 1 Orange', desc: 'Extra office-friendly protein.', kcal: 160, p: 17, c: 22, f: 0 },
+              { name: 'Espresso + 1 Banana', desc: 'Extra carbs before evening bike.', kcal: 105, p: 1, c: 27, f: 0 }
             ]
           },
           {
-            id: 'm4', slot: 'Dinner · 19:00', note: 'Finish before 8:30 PM Bike · 10g olive oil',
+            id: 'm4', time: '19:00', slot: 'Dinner', note: 'Before 20:30 Bike · 10g olive oil',
             opts: [
-              { name: 'Mediterranean Tuna & 2-Egg Plate', desc: '1 can tuna, 2 eggs, 10g olive oil, 2 slices sourdough, tomatoes/greens.', kcal: 730, p: 63, c: 58, f: 26 },
-              { name: 'Sardines & 2-Egg Sourdough', desc: '1 tin sardines + 2 eggs + 2 slices sourdough + greens + harissa.', kcal: 680, p: 48, c: 56, f: 26 },
+              { name: 'Mediterranean Tuna & 2-Egg Plate', desc: '1 can tuna, 2 eggs, 10g olive oil, 2 slices bread, greens.', kcal: 730, p: 63, c: 58, f: 26 },
+              { name: 'Sardines & 2-Egg Sourdough', desc: '1 tin sardines + 2 eggs + 2 slices sourdough + greens.', kcal: 680, p: 48, c: 56, f: 26 },
               { name: 'Hüttenkäse & 3-Egg Plate', desc: '200g cottage cheese + 3 eggs + 2 slices sourdough + tomatoes.', kcal: 740, p: 62, c: 58, f: 26 }
             ]
           }
@@ -888,12 +1017,14 @@
       },
       {
         id: 'wed', jsDay: 3, abbr: 'Wed', name: 'Wednesday', work: 'WFH',
-        shortGym: 'Gym B', type: 'lifting', time: '07:00 AM', duration: '45 min',
+        shortGym: 'Gym B', type: 'lifting', gymTime: '07:00', duration: '45 min',
         venue: 'Deen Fitness / Fitness First Steglitz',
         title: 'Gym B: Upper, Biceps & Shoulders',
         warmup: '3-min shoulder circles + 1–2 ramp-up sets on Incline Press.',
         musclesPri: ['biceps', 'side_delts', 'front_delts'],
         musclesSec: ['chest', 'back'],
+        hasShop: true,
+        prepNote: 'Cook extra 225g lean halal beef for Thursday Office lunch!',
         prayerAnchors: {
           fajr: 'Before 06:30 wake-up & 07:00 Gym B.',
           dhuhr: 'WFH lunch break (~13:00).',
@@ -902,7 +1033,7 @@
           isha: 'Before 23:00 sleep wind-down.'
         },
         exercises: [
-          { id: 'wed_ip', name: 'Incline DB / Machine Chest Press', sets: 3, reps: '8–12', minR: 8, maxR: 12, rest: 90, muscle: 'Upper Chest / Front Delts', priority: false, inc: 2.5 },
+          { id: 'wed_ip', name: 'Incline DB / Chest Press Machine', sets: 3, reps: '8–12', minR: 8, maxR: 12, rest: 90, muscle: 'Upper Chest / Front Delts', priority: false, inc: 2.5 },
           { id: 'wed_lp', name: 'Lat Pulldown', sets: 3, reps: '8–12', minR: 8, maxR: 12, rest: 90, muscle: 'Lats / Upper Back', priority: false, inc: 2.5 },
           { id: 'wed_rw', name: 'Seated Cable / Chest-Supported Row', sets: 3, reps: '8–12', minR: 8, maxR: 12, rest: 90, muscle: 'Mid-Back', priority: false, inc: 2.5 },
           { id: 'wed_ic', name: 'Incline DB Curls', sets: 3, reps: '10–12', minR: 10, maxR: 12, rest: 60, muscle: 'Biceps (Priority)', priority: true, inc: 2.5 },
@@ -912,12 +1043,12 @@
         express: [
           { id: 'wed_ip', name: 'Incline Chest Press', sets: 3, reps: '8–12', minR: 8, maxR: 12, rest: 60, muscle: 'Upper Chest', priority: false, inc: 2.5 },
           { id: 'wed_lp', name: 'Lat Pulldown', sets: 3, reps: '8–12', minR: 8, maxR: 12, rest: 60, muscle: 'Lats', priority: false, inc: 2.5 },
-          { id: 'wed_ic', name: 'Incline DB Curls', sets: 3, reps: '10–12', minR: 10, maxR: 12, rest: 45, muscle: 'Biceps (Priority)', priority: true, inc: 2.5 },
-          { id: 'wed_lr', name: 'Lateral Raises', sets: 3, reps: '12–15', minR: 12, maxR: 15, rest: 45, muscle: 'Side Delts (Priority)', priority: true, inc: 2.5 }
+          { id: 'wed_ic', name: 'Superset A: Incline DB Curls', sets: 3, reps: '12', minR: 10, maxR: 12, rest: 0, muscle: 'Biceps (Priority)', priority: true, inc: 2.5 },
+          { id: 'wed_lr', name: 'Superset B: Lateral Raises', sets: 3, reps: '12', minR: 12, maxR: 15, rest: 45, muscle: 'Side Delts (Priority)', priority: true, inc: 2.5 }
         ],
         meals: [
           {
-            id: 'm1', slot: 'Pre-Gym · 06:40', note: 'Quick glycogen before 7:00 AM Gym B',
+            id: 'm1', time: '06:40', slot: 'Pre-Gym', note: 'Quick glycogen before 7:00 Gym B',
             opts: [
               { name: 'Espresso + 1 Banana', desc: 'Fast pre-workout energy.', kcal: 105, p: 1, c: 27, f: 0 },
               { name: 'Espresso + 2 Medjool Dates', desc: 'Natural glucose pre-lift.', kcal: 110, p: 1, c: 28, f: 0 },
@@ -925,23 +1056,23 @@
             ]
           },
           {
-            id: 'm2', slot: 'Breakfast · 08:30', note: '5g butter measured',
+            id: 'm2', time: '08:30', slot: 'Breakfast', note: '5g butter measured',
             opts: [
-              { name: '3 Scrambled Eggs & ½ Avocado Sourdough', desc: '3 eggs (5g butter), ½ avocado, 2 slices sourdough, harissa.', kcal: 585, p: 28, c: 52, f: 28 },
+              { name: '3 Scrambled Eggs & Avocado Toast', desc: '3 eggs (5g butter), ½ avocado, 2 slices bread, harissa.', kcal: 585, p: 28, c: 52, f: 28 },
               { name: 'Harissa Shakshuka & Sourdough', desc: '3 eggs in spiced tomatoes, 5g butter, 2 slices sourdough.', kcal: 510, p: 28, c: 52, f: 20 },
               { name: 'Skyr, Oats & PB Bowl', desc: '250g Skyr + 50g oats + 15g 100% PB.', kcal: 495, p: 37, c: 54, f: 11 }
             ]
           },
           {
-            id: 'm3', slot: 'Lunch · 13:00', note: 'Omega-3 longevity peak (2×/wk)',
+            id: 'm3', time: '13:00', slot: 'Lunch', note: 'Omega-3 longevity peak (2×/wk)',
             opts: [
-              { name: 'Air-Fried Salmon & Baby Potatoes', desc: '220g salmon fillet, 250g baby potatoes, lemon, tomatoes.', kcal: 645, p: 48, c: 52, f: 24 },
+              { name: 'Air-Fried Salmon & Baby Potatoes', desc: '220g salmon, 250g baby potatoes, lemon, tomatoes.', kcal: 645, p: 48, c: 52, f: 24 },
               { name: 'Sardines, Hüttenkäse & Potatoes', desc: '1 tin sardines + 200g cottage cheese + 250g baby potatoes.', kcal: 610, p: 52, c: 54, f: 17 },
               { name: 'Halal Chicken & Baby Potatoes', desc: '225g halal chicken + 250g baby potatoes + 10g olive oil.', kcal: 615, p: 52, c: 54, f: 18 }
             ]
           },
           {
-            id: 'm4', slot: 'Snack · 16:30', note: '15g 100% PB measured',
+            id: 'm4', time: '16:30', slot: 'Snack', note: '15g 100% PB measured',
             opts: [
               { name: '250g Skyr + ½ Mango + 15g PB', desc: 'Afternoon protein pulse.', kcal: 325, p: 31, c: 28, f: 8 },
               { name: '200g Körniger Frischkäse + ½ Mango + 15g PB', desc: 'Slow-digesting casein.', kcal: 320, p: 30, c: 29, f: 8 },
@@ -949,11 +1080,11 @@
             ]
           },
           {
-            id: 'm5', slot: 'Dinner · 19:30', note: 'Prep extra 250g beef for Thu Office lunch!',
+            id: 'm5', time: '19:30', slot: 'Dinner', note: 'Prep extra 225g beef for Thu Office!',
             opts: [
-              { name: 'Spiced Extra-Lean Halal Beef Skillet', desc: '250g lean halal beef, cumin, paprika, tomatoes, 1 slice sourdough.', kcal: 570, p: 54, c: 36, f: 16 },
-              { name: 'Halal Chicken & Tomato Skillet', desc: '250g halal chicken + 10g olive oil + spices + 2 slices sourdough.', kcal: 610, p: 56, c: 50, f: 18 },
-              { name: 'Halal Turkey & Sourdough Skillet', desc: '250g halal turkey + 10g olive oil + tomatoes + 2 slices sourdough.', kcal: 595, p: 60, c: 50, f: 16 }
+              { name: 'Spiced Extra-Lean Halal Beef Skillet', desc: '250g lean halal beef, cumin, paprika, tomatoes, 1 slice bread.', kcal: 570, p: 54, c: 36, f: 16 },
+              { name: 'Halal Chicken & Tomato Skillet', desc: '250g halal chicken + 10g olive oil + spices + 2 slices bread.', kcal: 610, p: 56, c: 50, f: 18 },
+              { name: 'Halal Turkey & Sourdough Skillet', desc: '250g halal turkey + 10g olive oil + tomatoes + 2 slices bread.', kcal: 595, p: 60, c: 50, f: 16 }
             ]
           }
         ],
@@ -969,35 +1100,37 @@
       },
       {
         id: 'thu', jsDay: 4, abbr: 'Thu', name: 'Thursday', work: 'Office',
-        shortGym: 'Zone 2', type: 'cardio', time: '08:30 PM', duration: '25 min',
+        shortGym: 'Zone 2', type: 'cardio', gymTime: '20:30', duration: '25 min',
         venue: 'Home Indoor Bike',
-        title: 'Zone 2 Indoor Bike (125–140 BPM)',
+        title: 'Zone 2 Indoor Bike (122–136 BPM)',
+        hasShop: true,
+        prepNote: null,
         prayerAnchors: {
           fajr: 'Before 06:30 wake-up & commute.',
           dhuhr: 'Office lunch break (~12:30).',
           asr: 'Mid-afternoon office reset.',
           maghrib: 'After returning home / childcare.',
-          isha: 'After 8:30 PM Zone 2 Bike or before 23:00 sleep.'
+          isha: 'After 20:30 Zone 2 Bike or before 23:00 sleep.'
         },
         meals: [
           {
-            id: 'm1', slot: 'Breakfast · 07:15', note: 'Fast office morning · 15g PB',
+            id: 'm1', time: '07:15', slot: 'Breakfast', note: 'Fast office morning · 15g PB',
             opts: [
-              { name: 'Skyr & Mango Oat Bowl', desc: '250g Skyr Natur, ½ mango, 45g oats, 15g 100% PB + espresso.', kcal: 485, p: 36, c: 61, f: 11 },
+              { name: 'Skyr & Mango Bowl', desc: '250g Skyr Natur, ½ mango, 40g oats, 15g 100% PB + espresso.', kcal: 470, p: 36, c: 58, f: 11 },
               { name: 'Skyr Overnight Oats & Banana', desc: '250g Skyr + 45g oats + 1 banana + 15g PB.', kcal: 525, p: 37, c: 70, f: 11 },
               { name: '3 Eggs & Sourdough', desc: '3 eggs + 2 slices sourdough + ½ mango.', kcal: 540, p: 27, c: 64, f: 18 }
             ]
           },
           {
-            id: 'm2', slot: 'Lunch · 12:30', note: 'Office-Safe (prepped Wed night)',
+            id: 'm2', time: '12:30', slot: 'Lunch', note: 'Office-Safe (prepped Wed night)',
             opts: [
-              { name: 'Spiced Halal Beef & Rice Box', desc: '250g lean halal beef (prepped Wed), basmati rice, ½ avocado, harissa.', kcal: 710, p: 56, c: 64, f: 23 },
-              { name: 'Halal Beef & Couscous Box', desc: '250g lean halal beef + couscous + ½ avocado + harissa.', kcal: 700, p: 58, c: 60, f: 23 },
-              { name: 'Halal Chicken & Rice Box', desc: '250g halal chicken + basmati rice + ½ avocado + harissa.', kcal: 720, p: 56, c: 66, f: 24 }
+              { name: 'Office-Safe Halal Beef & Basmati Box', desc: '225g lean halal beef, basmati rice, ½ avocado, harissa.', kcal: 690, p: 52, c: 64, f: 23 },
+              { name: 'Halal Beef & Couscous Box', desc: '225g lean halal beef + couscous + ½ avocado + harissa.', kcal: 680, p: 54, c: 60, f: 23 },
+              { name: 'Halal Chicken & Rice Box', desc: '225g halal chicken + basmati rice + ½ avocado + harissa.', kcal: 700, p: 52, c: 66, f: 24 }
             ]
           },
           {
-            id: 'm3', slot: 'Snack · 16:30', note: 'Pre-bike energy',
+            id: 'm3', time: '16:30', slot: 'Snack', note: 'Pre-bike energy',
             opts: [
               { name: 'Espresso + 1 Banana', desc: 'Quick potassium & carbs.', kcal: 105, p: 1, c: 27, f: 0 },
               { name: 'Espresso + 1 Orange', desc: 'Light vitamin C boost.', kcal: 65, p: 1, c: 16, f: 0 },
@@ -1005,11 +1138,11 @@
             ]
           },
           {
-            id: 'm4', slot: 'Dinner · 19:00', note: '5g butter measured · Slow casein + eggs',
+            id: 'm4', time: '19:00', slot: 'Dinner', note: '5g butter measured · Slow casein + eggs',
             opts: [
-              { name: 'Savory 3-Egg & Körniger Frischkäse Plate', desc: '3 eggs, 200g cottage cheese, 5g butter, 2 slices sourdough, tomatoes.', kcal: 775, p: 64, c: 58, f: 28 },
-              { name: 'Tuna & 2-Egg Sourdough Plate', desc: '1 can tuna + 2 eggs + 10g olive oil + 2 slices sourdough.', kcal: 730, p: 63, c: 58, f: 26 },
-              { name: 'Sardines & Hüttenkäse Plate', desc: '1 tin sardines + 200g cottage cheese + 2 slices sourdough.', kcal: 620, p: 52, c: 54, f: 18 }
+              { name: 'Savory Egg & Körniger Frischkäse Plate', desc: '3 eggs, 200g cottage cheese, 5g butter, 2 slices bread, tomatoes.', kcal: 775, p: 64, c: 58, f: 28 },
+              { name: 'Tuna & 2-Egg Sourdough Plate', desc: '1 can tuna + 2 eggs + 10g olive oil + 2 slices bread.', kcal: 730, p: 63, c: 58, f: 26 },
+              { name: 'Sardines & Hüttenkäse Plate', desc: '1 tin sardines + 200g cottage cheese + 2 slices bread.', kcal: 620, p: 52, c: 54, f: 18 }
             ]
           }
         ],
@@ -1027,9 +1160,11 @@
       },
       {
         id: 'fri', jsDay: 5, abbr: 'Fri', name: 'Friday', work: 'WFH',
-        shortGym: 'Recovery', type: 'rest', time: 'Active Recovery', duration: '10m Mobility',
-        venue: '8,500–10,000 Steps + Mobility',
-        title: 'Active Recovery & 10-Min Mobility',
+        shortGym: 'Recovery', type: 'rest', gymTime: '17:45', duration: '10m Mobility',
+        venue: '8,000–10,000 Steps + Mobility',
+        title: 'Active Recovery & Mobility',
+        hasShop: true,
+        prepNote: null,
         prayerAnchors: {
           fajr: 'Before 06:30 wake-up.',
           dhuhr: 'Jumu’ah / Dhuhr midday pause.',
@@ -1039,7 +1174,7 @@
         },
         meals: [
           {
-            id: 'm1', slot: 'Breakfast · 08:00', note: '5g butter measured',
+            id: 'm1', time: '08:00', slot: 'Breakfast', note: '5g butter measured',
             opts: [
               { name: '3 Eggs + Tomato + Harissa Sourdough', desc: '3 eggs (5g butter), tomatoes, harissa, 2 slices sourdough + espresso.', kcal: 500, p: 28, c: 50, f: 20 },
               { name: 'Skyr, Oats & Banana', desc: '250g Skyr + 45g oats + 1 banana.', kcal: 465, p: 35, c: 68, f: 5 },
@@ -1047,7 +1182,7 @@
             ]
           },
           {
-            id: 'm2', slot: 'Lunch · 13:00', note: '10g olive oil measured',
+            id: 'm2', time: '13:00', slot: 'Lunch', note: '10g olive oil measured',
             opts: [
               { name: 'Paprika Halal Turkey & Couscous', desc: '250g halal turkey breast, couscous, ½ avocado, 10g olive oil.', kcal: 720, p: 62, c: 60, f: 24 },
               { name: 'Halal Chicken & Couscous', desc: '250g halal chicken + couscous + ½ avocado + 10g olive oil.', kcal: 740, p: 58, c: 60, f: 26 },
@@ -1055,7 +1190,7 @@
             ]
           },
           {
-            id: 'm3', slot: 'Snack · 16:30', note: '15g 100% PB measured',
+            id: 'm3', time: '16:30', slot: 'Snack', note: '15g 100% PB measured',
             opts: [
               { name: '250g Skyr + 1 Banana + 15g PB', desc: 'Afternoon protein pulse.', kcal: 355, p: 32, c: 40, f: 8 },
               { name: '250g Skyr + 1 Orange + 15g PB', desc: 'Lighter carb option.', kcal: 315, p: 32, c: 29, f: 8 },
@@ -1063,11 +1198,11 @@
             ]
           },
           {
-            id: 'm4', slot: 'Dinner · 19:30', note: 'Omega-3 + calcium longevity plate',
+            id: 'm4', time: '19:30', slot: 'Dinner', note: 'Omega-3 + calcium longevity plate',
             opts: [
-              { name: 'Sardines, Egg & Tomato Plate', desc: '1 tin sardines, 2 eggs, 2 slices sourdough, harissa, leafy greens.', kcal: 585, p: 42, c: 52, f: 20 },
-              { name: 'Air-Fried Salmon & Sourdough', desc: '220g salmon + 2 slices sourdough + greens + lemon.', kcal: 610, p: 48, c: 48, f: 24 },
-              { name: 'Tuna, 2 Eggs & Sourdough', desc: '1 can tuna + 2 eggs + 2 slices sourdough + harissa.', kcal: 620, p: 60, c: 52, f: 16 }
+              { name: 'Sardines, Egg & Tomato Plate', desc: '1 tin sardines, 2 eggs, 2 slices bread, harissa, leafy greens.', kcal: 585, p: 42, c: 52, f: 20 },
+              { name: 'Air-Fried Salmon & Sourdough', desc: '220g salmon + 2 slices bread + greens + lemon.', kcal: 610, p: 48, c: 48, f: 24 },
+              { name: 'Tuna, 2 Eggs & Sourdough', desc: '1 can tuna + 2 eggs + 2 slices bread + harissa.', kcal: 620, p: 60, c: 52, f: 16 }
             ]
           }
         ],
@@ -1082,52 +1217,54 @@
       },
       {
         id: 'sat', jsDay: 6, abbr: 'Sat', name: 'Saturday', work: 'Weekend',
-        shortGym: 'Home C', type: 'lifting', time: 'Flexible AM', duration: '40 min',
-        venue: 'Home Dumbbells / Bands',
+        shortGym: 'Home C', type: 'lifting', gymTime: '10:00', duration: '35–40 min',
+        venue: 'Home Dumbbells / Bodyweight',
         title: 'Home Workout C: Full Body Priority',
         warmup: '3-min bodyweight squats, lunges & arm circles.',
         musclesPri: ['quads', 'hamstrings', 'glutes', 'calves', 'side_delts', 'biceps'],
         musclesSec: ['chest', 'core'],
+        hasShop: true,
+        prepNote: 'Bake full Tunisian Chicken Tajine (300g chicken + 4 eggs) → save ½ for Sunday lunch!',
         prayerAnchors: {
-          fajr: 'Before weekend morning routine.',
-          dhuhr: 'After Home Workout C & lunch.',
+          fajr: 'Calm weekend morning start.',
+          dhuhr: 'After 10:00 Home Workout C & lunch.',
           asr: 'Mid-afternoon weekend pause.',
           maghrib: 'Before Tunisian Tajine dinner.',
           isha: 'Before 23:00 sleep wind-down.'
         },
         exercises: [
           { id: 'sat_bss', name: 'Bulgarian Split Squats', sets: 3, reps: '10–12 / leg', minR: 10, maxR: 12, rest: 90, muscle: 'Thighs / Glutes (Priority)', priority: true, inc: 2.5 },
-          { id: 'sat_rdl', name: 'DB Romanian Deadlifts', sets: 3, reps: '10–12', minR: 10, maxR: 12, rest: 90, muscle: 'Hamstrings (Priority)', priority: true, inc: 2.5 },
+          { id: 'sat_rdl', name: 'Dumbbell RDLs', sets: 3, reps: '10–12', minR: 10, maxR: 12, rest: 90, muscle: 'Hamstrings (Priority)', priority: true, inc: 2.5 },
           { id: 'sat_cr', name: 'Single-Leg Standing Calf Raises', sets: 4, reps: '12–15 / leg', minR: 12, maxR: 15, rest: 45, muscle: 'Calves (Priority)', priority: true, inc: 2.5 },
           { id: 'sat_ss_lr', name: 'Superset A: DB Lateral Raises', sets: 3, reps: '15–20', minR: 15, maxR: 20, rest: 0, muscle: 'Side Delts (Priority)', priority: true, inc: 2.5 },
-          { id: 'sat_ss_bc', name: 'Superset B: DB Bicep Curls', sets: 3, reps: '12–15', minR: 12, maxR: 15, rest: 60, muscle: 'Biceps (Priority)', priority: true, inc: 2.5 },
+          { id: 'sat_ss_bc', name: 'Superset B: DB Curls', sets: 3, reps: '12–15', minR: 12, maxR: 15, rest: 60, muscle: 'Biceps (Priority)', priority: true, inc: 2.5 },
           { id: 'sat_pu', name: 'Push-Ups (Near Failure)', sets: 3, reps: 'Near Failure', minR: null, maxR: null, rest: 60, muscle: 'Chest / Core', priority: false, inc: 0 }
         ],
         express: [
           { id: 'sat_bss', name: 'Bulgarian Split Squats', sets: 3, reps: '10–12 / leg', minR: 10, maxR: 12, rest: 60, muscle: 'Thighs / Glutes (Priority)', priority: true, inc: 2.5 },
-          { id: 'sat_ss_lr', name: 'DB Lateral Raises', sets: 3, reps: '15–20', minR: 15, maxR: 20, rest: 45, muscle: 'Side Delts (Priority)', priority: true, inc: 2.5 },
-          { id: 'sat_ss_bc', name: 'DB Bicep Curls', sets: 3, reps: '12–15', minR: 12, maxR: 15, rest: 45, muscle: 'Biceps (Priority)', priority: true, inc: 2.5 },
+          { id: 'sat_ss_lr', name: 'Superset A: DB Lateral Raises', sets: 3, reps: '12–15', minR: 12, maxR: 15, rest: 0, muscle: 'Side Delts (Priority)', priority: true, inc: 2.5 },
+          { id: 'sat_ss_bc', name: 'Superset B: DB Curls', sets: 3, reps: '12–15', minR: 12, maxR: 15, rest: 45, muscle: 'Biceps (Priority)', priority: true, inc: 2.5 },
           { id: 'sat_cr', name: 'Single-Leg Calf Raises', sets: 3, reps: '12–15 / leg', minR: 12, maxR: 15, rest: 45, muscle: 'Calves (Priority)', priority: true, inc: 2.5 }
         ],
         meals: [
           {
-            id: 'm1', slot: 'Breakfast · 08:30', note: 'Pre-Home C fuel · 15g PB',
+            id: 'm1', time: '08:30', slot: 'Breakfast', note: 'Pre-Home C fuel · 15g PB',
             opts: [
-              { name: 'Banana-PB Skyr Power Bowl', desc: '250g Skyr Natur, 45g oats, 1 banana, 15g 100% PB + espresso.', kcal: 525, p: 37, c: 70, f: 11 },
+              { name: 'Banana-PB Skyr Bowl', desc: '250g Skyr Natur, 40g oats, 1 banana, 15g 100% PB + espresso.', kcal: 510, p: 36, c: 67, f: 11 },
               { name: '3 Eggs, Sourdough & Banana', desc: '3 eggs + 2 slices sourdough + 1 banana.', kcal: 545, p: 27, c: 72, f: 16 },
-              { name: 'Hüttenkäse, Oats & Banana', desc: '200g cottage cheese + 45g oats + 1 banana + 15g PB.', kcal: 510, p: 35, c: 69, f: 11 }
+              { name: 'Hüttenkäse, Oats & Banana', desc: '200g cottage cheese + 40g oats + 1 banana + 15g PB.', kcal: 495, p: 34, c: 66, f: 11 }
             ]
           },
           {
-            id: 'm2', slot: 'Lunch · 13:00', note: '10g olive oil measured',
+            id: 'm2', time: '13:00', slot: 'Lunch', note: '10g olive oil measured',
             opts: [
-              { name: 'Halal Turkey & ½ Avocado Sourdough', desc: '250g halal turkey breast, 10g olive oil, ½ avocado, 2 slices sourdough.', kcal: 675, p: 62, c: 50, f: 24 },
-              { name: 'Halal Beef & Avocado Sourdough', desc: '250g lean halal beef + ½ avocado + 2 slices sourdough.', kcal: 690, p: 56, c: 50, f: 27 },
-              { name: 'Halal Chicken & Avocado Sourdough', desc: '250g halal chicken + 10g olive oil + ½ avocado + 2 sourdough.', kcal: 695, p: 58, c: 50, f: 26 }
+              { name: 'Halal Turkey & Avocado Toast', desc: '250g halal turkey, 10g olive oil, ½ avocado, 2 slices bread.', kcal: 675, p: 62, c: 50, f: 24 },
+              { name: 'Halal Beef & Avocado Sourdough', desc: '250g lean halal beef + ½ avocado + 2 slices bread.', kcal: 690, p: 56, c: 50, f: 27 },
+              { name: 'Halal Chicken & Avocado Sourdough', desc: '250g halal chicken + 10g olive oil + ½ avocado + 2 bread.', kcal: 695, p: 58, c: 50, f: 26 }
             ]
           },
           {
-            id: 'm3', slot: 'Snack · 16:30', note: 'Light afternoon refresh',
+            id: 'm3', time: '16:30', slot: 'Snack', note: 'Light afternoon refresh',
             opts: [
               { name: 'Espresso + 1 Orange', desc: 'Fresh vitamin C & caffeine.', kcal: 65, p: 1, c: 16, f: 0 },
               { name: '200g Körniger Frischkäse & Orange', desc: 'Extra protein option.', kcal: 245, p: 27, c: 22, f: 4 },
@@ -1135,9 +1272,9 @@
             ]
           },
           {
-            id: 'm4', slot: 'Dinner · 19:30', note: 'Bake full tray → save ½ for Sunday lunch!',
+            id: 'm4', time: '19:30', slot: 'Dinner', note: 'Bake full tray → save ½ for Sunday lunch!',
             opts: [
-              { name: 'High-Protein Tunisian Chicken Tajine (½)', desc: 'Bake 300g halal chicken + 4 eggs + parsley/spices (eat ½ tonight) + 2 sourdough + greens.', kcal: 685, p: 49, c: 56, f: 25 },
+              { name: 'High-Protein Tunisian Chicken Tajine (½)', desc: 'Bake 300g halal chicken + 4 eggs + spices (eat ½ tonight) + 2 bread + greens.', kcal: 685, p: 49, c: 56, f: 25 },
               { name: 'Halal Chicken, Eggs & Basmati', desc: '200g halal chicken + 2 eggs + basmati rice + greens.', kcal: 690, p: 56, c: 58, f: 20 },
               { name: 'Salmon & Couscous Plate', desc: '220g salmon + couscous + tomatoes + lemon.', kcal: 660, p: 50, c: 56, f: 24 }
             ]
@@ -1147,7 +1284,6 @@
         shopButcher: ['300g Halal Chicken Breast (Sat Tunisian Tajine → covers Sat dinner + Sun lunch)'],
         shopRewe: [
           '1 × 500g Skyr Natur (½ Sun snack, ½ Mon snack)',
-          '1 × 200g Körniger Frischkäse (Sun dinner)',
           '2 cans Tuna in own juice (Sun dinner + Mon lunch)',
           '1 × 6-pack Eggs (3 Sun AM + 3 Mon AM)',
           '1 Sourdough Loaf + 1 Avocado + 1 Mango + 2 Bananas (incl. Mon 06:40) + 1 Orange + Tomatoes'
@@ -1155,9 +1291,11 @@
       },
       {
         id: 'sun', jsDay: 0, abbr: 'Sun', name: 'Sunday', work: 'Weekend',
-        shortGym: 'Recovery', type: 'rest', time: 'Active Recovery', duration: '10m Mobility',
-        venue: 'Berlin Shops Closed · 8.5k–10k Steps',
-        title: 'Active Recovery & Week Prep',
+        shortGym: 'Recovery', type: 'rest', gymTime: '15:00', duration: 'Family Walk',
+        venue: 'Berlin Shops Closed · 8,000+ Steps',
+        title: 'Active Recovery & Family Walk',
+        hasShop: false,
+        prepNote: null,
         prayerAnchors: {
           fajr: 'Calm Sunday morning start.',
           dhuhr: 'Before leftover Tunisian Tajine lunch.',
@@ -1167,23 +1305,23 @@
         },
         meals: [
           {
-            id: 'm1', slot: 'Breakfast · 08:30', note: '5g butter measured',
+            id: 'm1', time: '08:30', slot: 'Breakfast', note: '5g butter measured',
             opts: [
-              { name: '3 Eggs + ½ Avocado + Sourdough', desc: '3 eggs (5g butter), ½ avocado, 2 slices sourdough + espresso.', kcal: 590, p: 28, c: 52, f: 29 },
+              { name: '3 Eggs + ½ Avocado + Sourdough', desc: '3 eggs (5g butter), ½ avocado, 2 slices bread + espresso.', kcal: 590, p: 28, c: 52, f: 29 },
               { name: 'Skyr, Oats & PB', desc: '250g Skyr + 50g oats + 15g PB.', kcal: 485, p: 37, c: 52, f: 11 },
-              { name: 'Harissa Shakshuka & Sourdough', desc: '3 eggs in spiced tomatoes, 5g butter, 2 sourdough.', kcal: 510, p: 28, c: 52, f: 20 }
+              { name: 'Harissa Shakshuka & Sourdough', desc: '3 eggs in spiced tomatoes, 5g butter, 2 bread.', kcal: 510, p: 28, c: 52, f: 20 }
             ]
           },
           {
-            id: 'm2', slot: 'Lunch · 13:00', note: 'Zero-cook leftover from Saturday',
+            id: 'm2', time: '13:00', slot: 'Lunch', note: 'Zero-cook leftover from Saturday',
             opts: [
-              { name: 'Leftover Tunisian Chicken Tajine (2nd ½)', desc: 'Other ½ of Sat tajine + fresh tomatoes + 1 slice sourdough.', kcal: 530, p: 46, c: 32, f: 20 },
-              { name: 'Sardines & 2-Egg Sourdough', desc: '1 tin sardines + 2 eggs + 2 slices sourdough + tomatoes.', kcal: 550, p: 42, c: 48, f: 19 },
-              { name: 'Hüttenkäse & 3-Egg Sourdough', desc: '200g cottage cheese + 3 eggs + 2 slices sourdough.', kcal: 620, p: 54, c: 48, f: 20 }
+              { name: 'Leftover Tunisian Chicken Tajine (2nd ½)', desc: 'Other ½ of Sat tajine + fresh tomatoes + 1 slice bread.', kcal: 530, p: 46, c: 32, f: 20 },
+              { name: 'Sardines & 2-Egg Sourdough', desc: '1 tin sardines + 2 eggs + 2 slices bread + tomatoes.', kcal: 550, p: 42, c: 48, f: 19 },
+              { name: 'Hüttenkäse & 3-Egg Sourdough', desc: '200g cottage cheese + 3 eggs + 2 slices bread.', kcal: 620, p: 54, c: 48, f: 20 }
             ]
           },
           {
-            id: 'm3', slot: 'Snack · 16:30', note: '15g 100% PB measured',
+            id: 'm3', time: '16:30', slot: 'Snack', note: '15g 100% PB measured',
             opts: [
               { name: '250g Skyr + 1 Mango + 15g PB', desc: 'Afternoon protein pulse.', kcal: 415, p: 32, c: 54, f: 8 },
               { name: '250g Skyr + 1 Banana + 15g PB', desc: 'Banana swap.', kcal: 355, p: 32, c: 40, f: 8 },
@@ -1191,11 +1329,11 @@
             ]
           },
           {
-            id: 'm4', slot: 'Dinner · 19:30', note: 'Zero-shop pantry meal · 10g olive oil',
+            id: 'm4', time: '19:30', slot: 'Dinner', note: 'Zero-shop pantry meal · 10g olive oil',
             opts: [
-              { name: 'Quick Tuna & Couscous + 100g Cottage Cheese', desc: '1 can tuna, couscous, 10g olive oil, tomatoes, harissa + 100g Körniger Frischkäse.', kcal: 665, p: 63, c: 62, f: 17 },
-              { name: 'Sardines & Couscous + Cottage Cheese', desc: '1 tin sardines + couscous + tomatoes + 100g cottage cheese.', kcal: 650, p: 51, c: 62, f: 20 },
-              { name: 'Tuna & Avocado Sourdough + Cottage Cheese', desc: '1 can tuna + ½ avocado + 2 sourdough + 100g cottage cheese.', kcal: 675, p: 62, c: 58, f: 22 }
+              { name: 'Quick Tuna & Couscous Salad', desc: '1 can tuna, couscous, 10g olive oil, tomatoes, harissa.', kcal: 585, p: 49, c: 62, f: 15 },
+              { name: 'Sardines & Couscous Salad', desc: '1 tin sardines + couscous + tomatoes + harissa.', kcal: 560, p: 38, c: 62, f: 18 },
+              { name: 'Tuna & Avocado Sourdough', desc: '1 can tuna + ½ avocado + 2 slices sourdough.', kcal: 600, p: 49, c: 56, f: 20 }
             ]
           }
         ],
@@ -1226,18 +1364,20 @@
     // =========================================================================
     // 3. PERSISTENT STATE
     // =========================================================================
-    const STORE_KEY = 'lifeos_berlin_v2';
+    const STORE_KEY = 'lifeos_berlin_v3';
 
     function defaultState() {
       return {
-        prayers: {},       // { mon: { fajr: 0|1|2 } }
+        reweTime: '18:00', // '18:00' or '21:30'
+        prayers: {},
+        routineChecks: {}, // { mon_wake: true, mon_work: true, ... }
         modes: { mon: 'full', wed: 'full', sat: 'full' },
-        sets: {},          // { mon_lp: [{ w:'', r:'', done:false }] }
-        cardioDone: {},    // { tue: false, thu: false }
+        sets: {},
+        cardioDone: {},
         steps: { fri: 8500, sun: 8500 },
         mobChecks: {},
         mealsEaten: {},
-        mealOpt: {},       // { mon_m1: 0|1|2 }
+        mealOpt: {},
         water: {},
         creatine: {},
         vitD: {},
@@ -1266,7 +1406,8 @@
     const todayJs = new Date().getDay();
     let selIdx = DAYS.findIndex(d => d.jsDay === todayJs);
     if (selIdx < 0) selIdx = 0;
-    let activeTab = 'life';
+    let activeTab = 'today'; // Default first tab
+    let timelineFilter = 'all'; // 'all' | 'salah' | 'food' | 'gym' | 'routine'
 
     // Timers
     let z2 = { running: false, mode: 25, total: 1500, rem: 1500, iv: null };
@@ -1329,7 +1470,7 @@
       return state.sets[ex.id];
     }
 
-    function getGymPct(day) {
+    function getGymStats(day) {
       if (day.type === 'lifting') {
         const list = getExList(day);
         let tot = 0, done = 0;
@@ -1337,11 +1478,15 @@
           const arr = ensureSets(ex);
           for (let i = 0; i < ex.sets; i++) { tot++; if (arr[i] && arr[i].done) done++; }
         });
-        return tot ? Math.round((done / tot) * 100) : 0;
+        return { done, tot, pct: tot ? Math.round((done / tot) * 100) : 0, text: `${done}/${tot} sets logged` };
       }
-      if (day.type === 'cardio') return state.cardioDone[day.id] ? 100 : 0;
+      if (day.type === 'cardio') {
+        const ok = !!state.cardioDone[day.id];
+        return { done: ok ? 1 : 0, tot: 1, pct: ok ? 100 : 0, text: ok ? `${z2.mode}m Bike Done` : `${day.duration} Zone 2 Bike` };
+      }
       const done = MOBILITY_ITEMS.filter(m => state.mobChecks[`${day.id}_${m.id}`]).length;
-      return Math.round((done / MOBILITY_ITEMS.length) * 100);
+      const pct = Math.round((done / MOBILITY_ITEMS.length) * 100);
+      return { done, tot: MOBILITY_ITEMS.length, pct, text: `${done}/${MOBILITY_ITEMS.length} mobility · ${(state.steps[day.id] || 8500).toLocaleString()} steps` };
     }
 
     function getFoodStats(day) {
@@ -1358,6 +1503,13 @@
       return { kcal, p, c, f, count, total: day.meals.length, pct: Math.round((count / day.meals.length) * 100) };
     }
 
+    function getShopRemainingCount(day) {
+      let rem = 0;
+      day.shopButcher.forEach((_, i) => { if (!state.shopChecks[`${day.id}_b_${i}`]) rem++; });
+      day.shopRewe.forEach((_, i) => { if (!state.shopChecks[`${day.id}_r_${i}`]) rem++; });
+      return rem;
+    }
+
     function checkDoubleProg(ex) {
       if (!ex.minR || !ex.maxR || !ex.inc) return false;
       const arr = ensureSets(ex).slice(0, ex.sets);
@@ -1365,91 +1517,369 @@
     }
 
     // =========================================================================
-    // 5. RENDER HEADER & 7-DAY STRIP
+    // 5. DYNAMIC CHRONOLOGICAL TIMELINE BUILDER (FOR TAB 1 — TODAY)
+    // =========================================================================
+    function buildTimelineEvents(day, dayIdx) {
+      const selDate = getDateForSelectedDay(dayIdx);
+      const times = computeBerlinPrayers(selDate);
+      const events = [];
+
+      // 1. Wake Up & Hydration
+      events.push({
+        id: `${day.id}_wake`,
+        mins: parseHHMM('06:30'),
+        time: '06:30',
+        cat: 'routine',
+        title: 'Wake Up & Hydration',
+        sub: '300ml water + Creatine 5g + Vit D3+K2',
+        done: !!state.routineChecks[`${day.id}_wake`],
+        actionType: 'routine'
+      });
+
+      // 2. Five Calculated Berlin Prayers
+      PRAYER_KEYS.forEach(pk => {
+        const st = getPrayerStatus(day.id, pk);
+        events.push({
+          id: `${day.id}_p_${pk}`,
+          mins: times[pk],
+          time: fmtMins(times[pk]),
+          cat: 'salah',
+          pKey: pk,
+          title: `${PRAYER_LABELS[pk]} Prayer`,
+          sub: day.prayerAnchors[pk],
+          done: st === 1,
+          qada: st === 2,
+          actionType: 'salah'
+        });
+      });
+
+      // 3. Meals (dynamically reflects selected 1-tap swap)
+      day.meals.forEach(m => {
+        const k = `${day.id}_${m.id}`;
+        const opt = m.opts[state.mealOpt[k] || 0] || m.opts[0];
+        events.push({
+          id: k,
+          mins: parseHHMM(m.time),
+          time: m.time,
+          cat: 'food',
+          title: `${m.slot}: ${opt.name}`,
+          sub: `${opt.kcal} kcal · ${opt.p}g P · ${m.note}`,
+          done: !!state.mealsEaten[k],
+          actionType: 'food'
+        });
+      });
+
+      // 4. Workout / Recovery
+      const gs = getGymStats(day);
+      events.push({
+        id: `${day.id}_gym`,
+        mins: parseHHMM(day.gymTime),
+        time: day.gymTime,
+        cat: 'gym',
+        title: day.title,
+        sub: `${day.venue} · ${gs.text}`,
+        done: gs.pct === 100,
+        actionType: 'gym'
+      });
+
+      // 5. Work Block (Mon–Fri)
+      if (day.work === 'WFH' || day.work === 'Office') {
+        events.push({
+          id: `${day.id}_work`,
+          mins: parseHHMM('09:00'),
+          time: '09:00',
+          cat: 'routine',
+          title: `Work Block (${day.work})`,
+          sub: day.work === 'Office' ? '09:00–17:30 · Office day (pack prepped halal lunch)' : '09:00–17:30 · Work from home',
+          done: !!state.routineChecks[`${day.id}_work`],
+          actionType: 'routine'
+        });
+      }
+
+      // 6. Childcare & Family Evening
+      events.push({
+        id: `${day.id}_family`,
+        mins: parseHHMM('17:30'),
+        time: '17:30',
+        cat: 'routine',
+        title: 'Childcare & Family Evening',
+        sub: 'Unplug from work, family time & dinner prep',
+        done: !!state.routineChecks[`${day.id}_family`],
+        actionType: 'routine'
+      });
+
+      // 7. REWE & Halal Butcher Run (or Sunday Closed note)
+      if (day.hasShop) {
+        const rem = getShopRemainingCount(day);
+        const rTime = state.reweTime || '18:00';
+        const isSat = day.id === 'sat';
+        events.push({
+          id: `${day.id}_shop`,
+          mins: parseHHMM(rTime),
+          time: rTime,
+          cat: 'shop',
+          title: 'REWE & Halal Butcher Run',
+          sub: isSat
+            ? `⚠️ Covers Sun + Mon AM (Berlin shops closed Sun) · ${rem} items left`
+            : `Closes 22:00 · ${rem} items to buy (${day.shopFor})`,
+          done: rem === 0,
+          actionType: 'shop'
+        });
+      } else {
+        events.push({
+          id: `${day.id}_sun_closed`,
+          mins: parseHHMM('18:00'),
+          time: '18:00',
+          cat: 'shop',
+          title: 'Berlin Shops Closed — Pantry Ready',
+          sub: 'Zero shopping today. Leftover Tajine & pantry dinner covered.',
+          done: true,
+          actionType: 'info'
+        });
+      }
+
+      // 8. Meal Prep Reminder (Mon, Wed, Sat)
+      if (day.prepNote) {
+        events.push({
+          id: `${day.id}_prep`,
+          mins: parseHHMM('20:00'),
+          time: '20:00',
+          cat: 'routine',
+          title: '10-Min Meal Prep',
+          sub: day.prepNote,
+          done: !!state.routineChecks[`${day.id}_prep`],
+          actionType: 'routine'
+        });
+      }
+
+      // 9. Wind-Down & Sleep
+      events.push({
+        id: `${day.id}_sleep`,
+        mins: parseHHMM('23:00'),
+        time: '23:00',
+        cat: 'routine',
+        title: 'Wind-Down & Sleep',
+        sub: 'Target 23:00–23:30 lights out for 7.5h recovery',
+        done: !!state.routineChecks[`${day.id}_sleep`],
+        actionType: 'routine'
+      });
+
+      // Strict chronological sort
+      events.sort((a, b) => a.mins - b.mins);
+      return events;
+    }
+
+    function getDayOverallPct(day, idx) {
+      const evs = buildTimelineEvents(day, idx);
+      const tot = evs.length;
+      const done = evs.filter(e => e.done || e.qada).length;
+      return tot ? Math.round((done / tot) * 100) : 0;
+    }
+
+    // =========================================================================
+    // 6. RENDER HEADER & 7-DAY STRIP
     // =========================================================================
     function updateHeaderNextPrayer() {
       const times = computeBerlinPrayers(new Date());
       const np = getNextPrayer(times);
       const pill = document.getElementById('header-next-prayer');
       if (pill) {
-        pill.innerHTML = `🕌 <strong>${np.name}</strong> · ${np.timeStr} (${fmtCountdown(np.sec)})`;
+        pill.innerHTML = `🕌 <strong>${np.name}</strong> in ${fmtCountdownShort(np.sec)}`;
       }
       const cd = document.getElementById('solar-cd');
-      if (cd) cd.textContent = `Next: ${np.name} in ${fmtCountdown(np.sec)}`;
+      if (cd) cd.textContent = `Next: ${np.name} at ${np.timeStr} (${fmtCountdownShort(np.sec)})`;
     }
 
     function renderWeekStrip() {
+      const circ = 2 * Math.PI * 8; // 50.26
       document.getElementById('week-strip').innerHTML = DAYS.map((d, i) => {
         const isToday = d.jsDay === todayJs;
-        const sOn = getPrayerCount(d.id) > 0;
-        const gOn = getGymPct(d) > 0;
-        const fOn = getFoodStats(d).count > 0;
+        const pct = getDayOverallPct(d, i);
+        const off = circ * (1 - pct / 100);
         return `
           <button class="day-pill ${i === selIdx ? 'active' : ''}" onclick="selectDay(${i})">
             ${isToday ? '<span class="today-tag">Today</span>' : ''}
             <span class="day-abbr">${d.abbr}</span>
             <span class="day-sub">${d.shortGym}</span>
-            <div class="prog-dots">
-              <span class="pdot ${sOn ? 'salah' : ''}" title="Salah"></span>
-              <span class="pdot ${gOn ? 'gym' : ''}" title="Gym"></span>
-              <span class="pdot ${fOn ? 'food' : ''}" title="Food"></span>
-            </div>
+            <svg width="20" height="20" viewBox="0 0 20 20" style="margin-top:3px;transform:rotate(-90deg);">
+              <circle cx="10" cy="10" r="8" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="2.2"/>
+              <circle cx="10" cy="10" r="8" fill="none" stroke="${pct === 100 ? '#10b981' : '#06b6d4'}" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="${circ}" stroke-dashoffset="${off}"/>
+            </svg>
           </button>
         `;
       }).join('');
     }
 
     // =========================================================================
-    // 6. SHARED DAILY ESSENTIALS CARD (Synced between Life & Food tabs)
+    // 7. TAB 1 — 📅 TODAY (FULL CHRONOLOGICAL DAILY TIMELINE)
     // =========================================================================
-    function renderEssentialsCard(day) {
-      const wCount = state.water[day.id] || 0;
-      const crOn = !!state.creatine[day.id];
-      const vdOn = !!state.vitD[day.id];
-      const esp = state.espresso[day.id] || 0;
+    function renderTodayTab(day) {
+      const events = buildTimelineEvents(day, selIdx);
+      const isViewingToday = day.jsDay === todayJs;
+      const bn = getBerlinNow();
+
+      const totalDone = events.filter(e => e.done || e.qada).length;
+      const pCount = getPrayerCount(day.id);
+      const fs = getFoodStats(day);
+      const gs = getGymStats(day);
+
+      // Find "Up Next" event when viewing today
+      let upNext = null;
+      if (isViewingToday) {
+        upNext = events.find(e => e.mins > bn.mins && !e.done) || events.find(e => !e.done);
+      } else {
+        upNext = events[0];
+      }
+
+      const upNextDiffMin = upNext && isViewingToday ? Math.max(1, Math.round(upNext.mins - bn.mins)) : null;
+      const upNextCd = upNextDiffMin !== null
+        ? (upNextDiffMin >= 60 ? `${Math.floor(upNextDiffMin / 60)}h ${upNextDiffMin % 60}m` : `${upNextDiffMin} min`)
+        : null;
+
+      // Apply category filter
+      const filtered = events.filter(e => {
+        if (timelineFilter === 'all') return true;
+        if (timelineFilter === 'routine') return e.cat === 'routine' || e.cat === 'shop';
+        return e.cat === timelineFilter;
+      });
+
+      // Build timeline HTML with live NOW line inserted at exact chronological position
+      let nowInserted = false;
+      const timelineHTML = filtered.map(ev => {
+        let prefix = '';
+        if (isViewingToday && !nowInserted && ev.mins > bn.mins) {
+          nowInserted = true;
+          prefix = `
+            <div class="now-line">
+              <span class="now-dot"></span>
+              <span class="now-badge tab-nums">NOW · ${bn.hhmm}</span>
+              <span class="now-rule"></span>
+            </div>
+          `;
+        }
+
+        const nodeCls = `node-${ev.cat}`;
+        const rowCls = ev.done ? 'done' : ev.qada ? 'qada' : '';
+
+        let rightCtrl = '';
+        if (ev.actionType === 'salah') {
+          const icon = ev.done ? '✓' : ev.qada ? '↺' : '○';
+          rightCtrl = `<button class="chk-btn ${ev.done ? 'on' : ev.qada ? 'qada' : ''}" onclick="cyclePrayer('${day.id}','${ev.pKey}')">${icon}</button>`;
+        } else if (ev.actionType === 'food') {
+          rightCtrl = `<button class="chk-btn ${ev.done ? 'on' : ''}" onclick="togMeal('${ev.id}')">✓</button>`;
+        } else if (ev.actionType === 'gym') {
+          rightCtrl = `<button class="btn btn-cyan btn-sm" onclick="switchTab('gym')">Gym →</button>`;
+        } else if (ev.actionType === 'shop') {
+          rightCtrl = `<button class="btn btn-violet btn-sm" onclick="switchTab('shop')">List →</button>`;
+        } else if (ev.actionType === 'routine') {
+          rightCtrl = `<button class="chk-btn ${ev.done ? 'on' : ''}" onclick="togRoutine('${ev.id}')">✓</button>`;
+        } else {
+          rightCtrl = `<span class="pill p-emerald">✓</span>`;
+        }
+
+        return `
+          ${prefix}
+          <div class="tl-item ${rowCls}">
+            <span class="tl-node ${nodeCls}"></span>
+            <div style="min-width:0;flex:1;">
+              <div style="display:flex;align-items:center;gap:7px;margin-bottom:2px;">
+                <span class="tab-nums" style="font-size:12px;font-weight:900;color:${ev.cat==='salah'?'var(--emerald)':ev.cat==='food'?'var(--amber)':ev.cat==='gym'?'var(--cyan)':ev.cat==='shop'?'var(--violet)':'var(--muted)'};">${ev.time}</span>
+                <span style="font-size:13.5px;font-weight:800;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${ev.title}</span>
+              </div>
+              <div style="font-size:11.5px;color:var(--muted);line-height:1.35;">${ev.sub}</div>
+            </div>
+            ${rightCtrl}
+          </div>
+        `;
+      }).join('');
+
+      const trailingNow = (isViewingToday && !nowInserted)
+        ? `<div class="now-line"><span class="now-dot"></span><span class="now-badge tab-nums">NOW · ${bn.hhmm}</span><span class="now-rule"></span></div>`
+        : '';
 
       return `
-        <div class="card" style="display:flex;flex-direction:column;gap:10px;">
+        <!-- Hero & Status Bar -->
+        <div class="card" style="display:flex;flex-direction:column;gap:12px;">
           <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
-            <span style="font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:0.04em;">Daily Essentials</span>
-            <div class="pills">
-              <button class="btn btn-sm ${crOn ? 'btn-emerald' : 'btn-soft'}" onclick="togEss('creatine','${day.id}')">${crOn ? '✓' : '+'} Creatine 5g</button>
-              <button class="btn btn-sm ${vdOn ? 'btn-violet' : 'btn-soft'}" onclick="togEss('vitD','${day.id}')">${vdOn ? '✓' : '+'} Vit D3+K2</button>
+            <div>
+              <h2 class="h2">${day.name} Full Plan</h2>
+              <div class="pills" style="margin-top:4px;">
+                <span class="pill">${day.work}</span>
+                <span class="pill p-cyan">${day.shortGym} · ${day.gymTime}</span>
+                ${day.hasShop ? `<span class="pill p-violet">REWE ${state.reweTime}</span>` : `<span class="pill p-rose">Shops Closed</span>`}
+              </div>
             </div>
+
+            <!-- Inline REWE Time Switcher -->
+            ${day.hasShop ? `
+              <div style="display:flex;align-items:center;gap:4px;background:var(--bg);border:1px solid var(--border);padding:3px;border-radius:10px;">
+                <span style="font-size:10px;font-weight:700;color:var(--muted);padding:0 5px;">REWE:</span>
+                <button class="btn btn-sm tab-nums ${state.reweTime === '18:00' ? 'btn-violet' : 'btn-soft'}" style="min-height:28px;" onclick="setReweTime('18:00')">18:00</button>
+                <button class="btn btn-sm tab-nums ${state.reweTime === '21:30' ? 'btn-violet' : 'btn-soft'}" style="min-height:28px;" onclick="setReweTime('21:30')">21:30</button>
+              </div>
+            ` : ''}
           </div>
 
-          <div>
-            <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;">
-              <span style="color:var(--cyan);">💧 Water (8 × 300ml)</span>
-              <span class="tab-nums" style="color:var(--muted);">${(wCount * 0.3).toFixed(1)}L / 2.4L</span>
+          <!-- Live Up Next Spotlight -->
+          ${upNext ? `
+            <div class="upnext-banner">
+              <div style="min-width:0;">
+                <div style="font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:0.05em;color:var(--cyan);">
+                  ${upNextCd ? `Up Next in ${upNextCd}` : 'First Up'} · ${upNext.time}
+                </div>
+                <div style="font-size:14.5px;font-weight:800;color:#fff;margin-top:2px;">${upNext.title}</div>
+              </div>
+              <button class="btn btn-cyan btn-sm" onclick="handleUpNextAction('${upNext.actionType}','${day.id}','${upNext.id}','${upNext.pKey || ''}')">
+                ${upNext.actionType === 'gym' ? 'Go to Gym →' : upNext.actionType === 'shop' ? 'Open List →' : 'Mark Done ✓'}
+              </button>
             </div>
-            <div class="water-row">
-              ${Array.from({ length: 8 }, (_, i) => `
-                <button class="w-cup ${i < wCount ? 'on' : ''}" onclick="setWater('${day.id}', ${i + 1 === wCount ? i : i + 1})">💧</button>
-              `).join('')}
-            </div>
-          </div>
+          ` : ''}
 
-          <div style="display:flex;justify-content:space-between;align-items:center;padding-top:6px;border-top:1px solid var(--border);">
-            <span style="font-size:12px;font-weight:700;color:var(--muted);">☕ Espresso Counter (0–3)</span>
-            <div style="display:flex;align-items:center;gap:6px;">
-              <button class="btn btn-soft btn-sm" style="min-width:32px;" onclick="adjEsp('${day.id}',-1)">−</button>
-              <span class="tab-nums" style="font-size:13px;font-weight:800;min-width:16px;text-align:center;">${esp}</span>
-              <button class="btn btn-soft btn-sm" style="min-width:32px;" onclick="adjEsp('${day.id}',1)">+</button>
+          <!-- 4-Pill Daily Status Bar -->
+          <div class="status-4">
+            <div class="stat-chip">
+              <span class="lbl">Timeline</span>
+              <span class="val tab-nums" style="color:var(--cyan);">${totalDone} / ${events.length}</span>
+            </div>
+            <div class="stat-chip">
+              <span class="lbl">Salah</span>
+              <span class="val tab-nums" style="color:var(--emerald);">${pCount} / 5</span>
+            </div>
+            <div class="stat-chip">
+              <span class="lbl">Protein</span>
+              <span class="val tab-nums" style="color:var(--amber);">${fs.p}g / 155g</span>
+            </div>
+            <div class="stat-chip">
+              <span class="lbl">Training</span>
+              <span class="val tab-nums" style="color:${gs.pct===100?'var(--emerald)':'#fff'};">${gs.pct === 100 ? 'Done ✓' : gs.pct + '%'}</span>
             </div>
           </div>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div class="filter-bar">
+          <button class="f-pill ${timelineFilter==='all'?'active':''}" onclick="setFilter('all')">All (${events.length})</button>
+          <button class="f-pill ${timelineFilter==='salah'?'active':''}" onclick="setFilter('salah')">🕌 Salah</button>
+          <button class="f-pill ${timelineFilter==='food'?'active':''}" onclick="setFilter('food')">🍽️ Food</button>
+          <button class="f-pill ${timelineFilter==='gym'?'active':''}" onclick="setFilter('gym')">🏋️ Gym</button>
+          <button class="f-pill ${timelineFilter==='routine'?'active':''}" onclick="setFilter('routine')">⚡ Routine &amp; Shop</button>
+        </div>
+
+        <!-- Chronological Vertical Timeline -->
+        <div class="timeline-wrap">
+          ${timelineHTML}
+          ${trailingNow}
         </div>
       `;
     }
 
     // =========================================================================
-    // 7. TAB 1 — 🕌 LIFE (DEEN & DAILY HUB)
+    // 8. TAB 2 — 🕌 SALAH (BERLIN PRAYER TIMES & SOLAR ARC)
     // =========================================================================
     function renderSolarArcSVG(times, np) {
       const bn = getBerlinNow();
       const span = Math.max(1, times.isha - times.fajr);
       const prog = Math.max(0, Math.min(1, (bn.mins - times.fajr) / span));
-      // Semi-circle arc from (20, 95) to (260, 95) radius 120
       const angle = Math.PI * (1 - prog);
       const sx = 140 + 115 * Math.cos(angle);
       const sy = 96 - 82 * Math.sin(angle);
@@ -1457,13 +1887,13 @@
       return `
         <div class="subcard" style="padding:12px 12px 8px;">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
-            <span id="solar-cd" class="tab-nums" style="font-size:11.5px;font-weight:800;color:var(--emerald);">Next: ${np.name} in ${fmtCountdown(np.sec)}</span>
+            <span id="solar-cd" class="tab-nums" style="font-size:11.5px;font-weight:800;color:var(--emerald);">Next: ${np.name} at ${np.timeStr} (${fmtCountdownShort(np.sec)})</span>
             <span class="pill p-emerald">🧭 Qibla 136° SE</span>
           </div>
           <svg viewBox="0 0 280 112" style="width:100%;max-height:110px;display:block;">
             <path d="M 25 96 A 115 82 0 0 1 255 96" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="4" stroke-dasharray="4 4"/>
             <path d="M 25 96 A 115 82 0 0 1 ${sx.toFixed(1)} ${sy.toFixed(1)}" fill="none" stroke="#10b981" stroke-width="4" stroke-linecap="round"/>
-            <circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="7" fill="#f59e0b" stroke="#0b0f17" stroke-width="2"/>
+            <circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="7" fill="#f59e0b" stroke="#0a0e17" stroke-width="2"/>
             <text x="25" y="109" fill="#94a3b8" font-size="9" font-weight="700" text-anchor="middle">Fajr ${fmtMins(times.fajr)}</text>
             <text x="140" y="109" fill="#94a3b8" font-size="9" font-weight="700" text-anchor="middle">Dhuhr ${fmtMins(times.dhuhr)}</text>
             <text x="255" y="109" fill="#94a3b8" font-size="9" font-weight="700" text-anchor="middle">Isha ${fmtMins(times.isha)}</text>
@@ -1472,19 +1902,13 @@
       `;
     }
 
-    function renderLifeTab(day) {
+    function renderSalahTab(day) {
       const selDate = getDateForSelectedDay(selIdx);
       const times = computeBerlinPrayers(selDate);
       const np = getNextPrayer(computeBerlinPrayers(new Date()));
       const pCount = getPrayerCount(day.id);
-      const gymPct = getGymPct(day);
-      const fStats = getFoodStats(day);
-
-      const miniCirc = 2 * Math.PI * 16; // 100.53
-      const miniOff = miniCirc * (1 - Math.min(1, fStats.kcal / 2200));
 
       return `
-        <!-- Berlin Salah Card -->
         <div class="card" style="display:flex;flex-direction:column;gap:10px;">
           <div style="display:flex;justify-content:space-between;align-items:center;">
             <div>
@@ -1497,7 +1921,7 @@
           ${renderSolarArcSVG(times, np)}
 
           ${PRAYER_KEYS.map(k => {
-            const st = getPrayerStatus(day.id, k); // 0=pending, 1=on time, 2=qada
+            const st = getPrayerStatus(day.id, k);
             const isNext = (day.jsDay === todayJs && np.key === k && !np.tomorrow);
             const cls = st === 1 ? 'on' : st === 2 ? 'qada' : isNext ? 'next' : '';
             const icon = st === 1 ? '✓' : st === 2 ? '↺' : '○';
@@ -1515,9 +1939,7 @@
                   </div>
                   <div style="font-size:11.5px;color:var(--muted);">${day.prayerAnchors[k]}</div>
                 </div>
-                <button class="chk-btn ${st === 1 ? 'on' : st === 2 ? 'qada' : ''}" onclick="cyclePrayer('${day.id}','${k}')" title="Tap: On Time → Late/Qada → Pending">
-                  ${icon}
-                </button>
+                <button class="chk-btn ${st === 1 ? 'on' : st === 2 ? 'qada' : ''}" onclick="cyclePrayer('${day.id}','${k}')">${icon}</button>
               </div>
             `;
             const sunRow = k === 'fajr'
@@ -1529,57 +1951,11 @@
             return card + sunRow;
           }).join('')}
         </div>
-
-        <!-- Today at a Glance (2 Compact Quick-Jump Cards) -->
-        <div class="grid-2">
-          <button class="card" style="text-align:left;display:flex;flex-direction:column;justify-content:space-between;gap:8px;" onclick="switchTab('gym')">
-            <div style="display:flex;justify-content:space-between;align-items:center;width:100%;">
-              <span class="pill p-cyan">🏋️ Training</span>
-              <span class="tab-nums" style="font-size:12px;font-weight:800;color:var(--cyan);">${gymPct}%</span>
-            </div>
-            <div>
-              <div style="font-size:13.5px;font-weight:800;color:#fff;line-height:1.25;">${day.shortGym}</div>
-              <div style="font-size:11px;color:var(--muted);margin-top:2px;">${day.time} · ${day.work}</div>
-            </div>
-            <div class="bar-track" style="height:5px;"><div class="bar-fill" style="width:${gymPct}%;background:var(--cyan);"></div></div>
-          </button>
-
-          <button class="card" style="text-align:left;display:flex;flex-direction:column;justify-content:space-between;gap:8px;" onclick="switchTab('food')">
-            <div style="display:flex;justify-content:space-between;align-items:center;width:100%;">
-              <span class="pill p-amber">🥗 Nutrition</span>
-              <span class="tab-nums" style="font-size:11px;font-weight:800;color:var(--amber);">${fStats.count}/${fStats.total}</span>
-            </div>
-            <div style="display:flex;align-items:center;gap:10px;">
-              <svg width="38" height="38" viewBox="0 0 38 38" style="transform:rotate(-90deg);flex-shrink:0;">
-                <circle cx="19" cy="19" r="16" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="4"/>
-                <circle cx="19" cy="19" r="16" fill="none" stroke="#f59e0b" stroke-width="4" stroke-linecap="round" stroke-dasharray="${miniCirc}" stroke-dashoffset="${miniOff}"/>
-              </svg>
-              <div>
-                <div class="tab-nums" style="font-size:14px;font-weight:900;color:#fff;">${fStats.kcal} kcal</div>
-                <div class="tab-nums" style="font-size:11px;color:var(--emerald);font-weight:700;">${fStats.p}g protein</div>
-              </div>
-            </div>
-          </button>
-        </div>
-
-        <!-- Daily Essentials -->
-        ${renderEssentialsCard(day)}
-
-        <!-- Berlin Daily Rhythm Strip -->
-        <div class="card" style="padding:12px 14px;">
-          <div style="font-size:10.5px;font-weight:800;color:var(--violet);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:6px;">Berlin Daily Rhythm</div>
-          <div class="pills">
-            <span class="pill">⏰ Wake 06:30</span>
-            <span class="pill">💻 Work 09:00–17:30 (${day.work})</span>
-            <span class="pill p-cyan">🏋️ ${day.shortGym} · ${day.time}</span>
-            <span class="pill p-violet">🌙 Sleep 23:00–00:00</span>
-          </div>
-        </div>
       `;
     }
 
     // =========================================================================
-    // 8. TAB 2 — 🏋️ GYM (MUSCLE MAP, FULL/EXPRESS, DOUBLE PROGRESSION)
+    // 9. TAB 3 — 🏋️ GYM (MUSCLE MAP, FULL/EXPRESS, DOUBLE PROGRESSION)
     // =========================================================================
     function renderMuscleMapSVG(pri = [], sec = []) {
       const c = (k) => pri.includes(k) ? 'm-pri' : sec.includes(k) ? 'm-sec' : 'm-off';
@@ -1641,14 +2017,14 @@
       if (day.type === 'lifting') {
         const isExp = state.modes[day.id] === 'express';
         const list = getExList(day);
-        const pct = getGymPct(day);
+        const gs = getGymStats(day);
 
         return `
           <div class="card">
             <div class="split-2">
               <div style="display:flex;flex-direction:column;gap:8px;">
                 <div class="pills">
-                  <span class="pill p-cyan">${day.time}</span>
+                  <span class="pill p-cyan">${day.gymTime}</span>
                   <span class="pill">${day.work}</span>
                   <span class="pill ${isExp ? 'p-amber' : ''}">${isExp ? '20–25m Express' : day.duration}</span>
                 </div>
@@ -1664,15 +2040,15 @@
             <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--border);">
               <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:5px;">
                 <span style="color:var(--muted);">Session Progress</span>
-                <span class="tab-nums" style="color:var(--emerald);">${pct}%</span>
+                <span class="tab-nums" style="color:var(--emerald);">${gs.pct}% (${gs.text})</span>
               </div>
-              <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:var(--emerald);"></div></div>
+              <div class="bar-track"><div class="bar-fill" style="width:${gs.pct}%;background:var(--emerald);"></div></div>
             </div>
           </div>
 
           <div class="card" style="padding:10px;">
             <div class="seg-toggle">
-              <button class="seg-btn ${!isExp ? 'on-cyan' : ''}" onclick="setMode('${day.id}','full')">Full (45 min)</button>
+              <button class="seg-btn ${!isExp ? 'on-cyan' : ''}" onclick="setMode('${day.id}','full')">Full (${day.duration})</button>
               <button class="seg-btn ${isExp ? 'on-amber' : ''}" onclick="setMode('${day.id}','express')">Express (20–25 min)</button>
             </div>
           </div>
@@ -1700,7 +2076,7 @@
                 ` : ''}
 
                 <div style="margin-top:10px;display:flex;flex-direction:column;gap:6px;">
-                  <div style="display:grid;grid-template-columns:32px 1fr 1fr 40px;gap:7px;padding:0 8px;font-size:10px;font-weight:800;text-transform:uppercase;color:var(--dim);">
+                  <div style="display:grid;grid-template-columns:32px 1fr 1fr 38px;gap:7px;padding:0 8px;font-size:10px;font-weight:800;text-transform:uppercase;color:var(--dim);">
                     <span>Set</span>
                     <span style="text-align:center;">${ex.isTimed ? 'Load' : 'Weight (kg)'}</span>
                     <span style="text-align:center;">${ex.isTimed ? 'Seconds' : 'Reps'}</span>
@@ -1729,7 +2105,7 @@
             <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
               <div>
                 <div class="pills" style="margin-bottom:5px;">
-                  <span class="pill p-cyan">${day.work} · ${day.time}</span>
+                  <span class="pill p-cyan">${day.work} · ${day.gymTime}</span>
                   <span class="pill">${day.venue}</span>
                 </div>
                 <h2 class="h2">${day.title}</h2>
@@ -1745,12 +2121,12 @@
                 <div style="position:relative;width:150px;height:150px;display:flex;align-items:center;justify-content:center;">
                   <svg width="150" height="150" viewBox="0 0 180 180">
                     <circle cx="90" cy="90" r="76" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="8"/>
-                    <circle cx="90" cy="90" r="76" fill="none" stroke="#38bdf8" stroke-width="8" stroke-dasharray="145 340" stroke-linecap="round" class="pulse-z2"/>
-                    <circle cx="90" cy="90" r="60" fill="rgba(56,189,248,0.08)" stroke="rgba(56,189,248,0.35)" stroke-width="1.5"/>
+                    <circle cx="90" cy="90" r="76" fill="none" stroke="#06b6d4" stroke-width="8" stroke-dasharray="145 340" stroke-linecap="round" class="pulse-z2"/>
+                    <circle cx="90" cy="90" r="60" fill="rgba(6,182,212,0.08)" stroke="rgba(6,182,212,0.35)" stroke-width="1.5"/>
                   </svg>
                   <div style="position:absolute;text-align:center;">
                     <div style="font-size:10px;font-weight:800;color:var(--cyan);">ZONE 2 HR</div>
-                    <div class="tab-nums" style="font-size:21px;font-weight:900;margin-top:2px;">125–140</div>
+                    <div class="tab-nums" style="font-size:21px;font-weight:900;margin-top:2px;">122–136</div>
                     <div style="font-size:11px;color:var(--muted);">BPM · Conversational</div>
                   </div>
                 </div>
@@ -1773,14 +2149,13 @@
         `;
       }
 
-      // Active Recovery (Fri / Sun)
       const steps = state.steps[day.id] || 8500;
-      const pct = getGymPct(day);
+      const gs = getGymStats(day);
       return `
         <div class="card" style="display:flex;flex-direction:column;gap:12px;">
           <div>
             <div class="pills" style="margin-bottom:5px;">
-              <span class="pill p-violet">${day.time}</span>
+              <span class="pill p-violet">${day.duration}</span>
               <span class="pill">${day.work}</span>
             </div>
             <h2 class="h2">${day.title}</h2>
@@ -1789,8 +2164,8 @@
 
           <div class="subcard">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-              <span style="font-size:12.5px;font-weight:700;">🚶 Step Target (8,500–10,000)</span>
-              <span class="pill ${steps >= 8500 ? 'p-emerald' : 'p-amber'} tab-nums">${steps.toLocaleString()} steps</span>
+              <span style="font-size:12.5px;font-weight:700;">🚶 Step Target (8,000–10,000)</span>
+              <span class="pill ${steps >= 8000 ? 'p-emerald' : 'p-amber'} tab-nums">${steps.toLocaleString()} steps</span>
             </div>
             <input type="range" min="4000" max="12000" step="500" value="${steps}" oninput="setSteps('${day.id}', this.value)" style="width:100%;accent-color:var(--emerald);"/>
             <div style="display:flex;gap:6px;margin-top:8px;">
@@ -1802,7 +2177,7 @@
 
           <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;">
             <span style="color:var(--muted);">10-Min Mobility Checklist</span>
-            <span class="tab-nums" style="color:var(--emerald);">${pct}%</span>
+            <span class="tab-nums" style="color:var(--emerald);">${gs.pct}%</span>
           </div>
           ${MOBILITY_ITEMS.map(m => {
             const k = `${day.id}_${m.id}`;
@@ -1822,11 +2197,51 @@
     }
 
     // =========================================================================
-    // 9. TAB 3 — 🥗 FOOD (7-DAY 100% HALAL NUTRITION)
+    // 10. TAB 4 — 🥗 FOOD (7-DAY 100% HALAL NUTRITION & ESSENTIALS)
     // =========================================================================
+    function renderEssentialsCard(day) {
+      const wCount = state.water[day.id] || 0;
+      const crOn = !!state.creatine[day.id];
+      const vdOn = !!state.vitD[day.id];
+      const esp = state.espresso[day.id] || 0;
+
+      return `
+        <div class="card" style="display:flex;flex-direction:column;gap:10px;">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
+            <span style="font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:0.04em;">Daily Essentials</span>
+            <div class="pills">
+              <button class="btn btn-sm ${crOn ? 'btn-emerald' : 'btn-soft'}" onclick="togEss('creatine','${day.id}')">${crOn ? '✓' : '+'} Creatine 5g</button>
+              <button class="btn btn-sm ${vdOn ? 'btn-violet' : 'btn-soft'}" onclick="togEss('vitD','${day.id}')">${vdOn ? '✓' : '+'} Vit D3+K2</button>
+            </div>
+          </div>
+
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;">
+              <span style="color:var(--cyan);">💧 Water (8 × 300ml)</span>
+              <span class="tab-nums" style="color:var(--muted);">${(wCount * 0.3).toFixed(1)}L / 2.4L</span>
+            </div>
+            <div class="water-row">
+              ${Array.from({ length: 8 }, (_, i) => `
+                <button class="w-cup ${i < wCount ? 'on' : ''}" onclick="setWater('${day.id}', ${i + 1 === wCount ? i : i + 1})">💧</button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;padding-top:6px;border-top:1px solid var(--border);">
+            <span style="font-size:12px;font-weight:700;color:var(--muted);">☕ Espresso Counter (0–3)</span>
+            <div style="display:flex;align-items:center;gap:6px;">
+              <button class="btn btn-soft btn-sm" style="min-width:32px;" onclick="adjEsp('${day.id}',-1)">−</button>
+              <span class="tab-nums" style="font-size:13px;font-weight:800;min-width:16px;text-align:center;">${esp}</span>
+              <button class="btn btn-soft btn-sm" style="min-width:32px;" onclick="adjEsp('${day.id}',1)">+</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
     function renderFoodTab(day) {
       const fs = getFoodStats(day);
-      const circ = 2 * Math.PI * 48; // 301.59
+      const circ = 2 * Math.PI * 48;
       const off = circ * (1 - Math.min(1, fs.kcal / 2200));
 
       return `
@@ -1834,7 +2249,7 @@
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
             <div>
               <h2 class="h2">${day.name} 100% Halal Menu</h2>
-              <p class="sub">Target: 2,200 kcal · 150g P · 235g C · 65g F</p>
+              <p class="sub">Target: 2,200 kcal · 155g P · 235g C · 65g F</p>
             </div>
             <span class="pill p-amber tab-nums">${fs.count}/${fs.total} Meals</span>
           </div>
@@ -1855,9 +2270,9 @@
               <div>
                 <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:4px;">
                   <span style="color:var(--emerald);">Protein</span>
-                  <span class="tab-nums">${fs.p}g / 150g</span>
+                  <span class="tab-nums">${fs.p}g / 155g</span>
                 </div>
-                <div class="bar-track"><div class="bar-fill" style="width:${Math.min(100,(fs.p/150)*100)}%;background:var(--emerald);"></div></div>
+                <div class="bar-track"><div class="bar-fill" style="width:${Math.min(100,(fs.p/155)*100)}%;background:var(--emerald);"></div></div>
               </div>
               <div>
                 <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:4px;">
@@ -1877,7 +2292,6 @@
           </div>
         </div>
 
-        <!-- Measured Fats Guardrail -->
         <div class="card" style="padding:11px 14px;border-color:var(--amber-bd);background:rgba(245,158,11,0.06);">
           <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;">
             <span style="font-size:11px;font-weight:800;color:var(--amber);text-transform:uppercase;">⚖️ Measured Fats Guardrail</span>
@@ -1889,7 +2303,6 @@
           </div>
         </div>
 
-        <!-- Meals -->
         ${day.meals.map(m => {
           const k = `${day.id}_${m.id}`;
           const eaten = !!state.mealsEaten[k];
@@ -1901,7 +2314,7 @@
               <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
                 <div style="min-width:0;">
                   <div class="pills" style="margin-bottom:4px;">
-                    <span class="pill">${m.slot}</span>
+                    <span class="pill tab-nums">${m.slot} · ${m.time}</span>
                     <span class="pill p-violet">${m.note}</span>
                   </div>
                   <div style="font-size:15px;font-weight:800;color:#fff;">${item.name}</div>
@@ -1924,13 +2337,12 @@
           `;
         }).join('')}
 
-        <!-- Synced Daily Essentials -->
         ${renderEssentialsCard(day)}
       `;
     }
 
     // =========================================================================
-    // 10. TAB 4 — 🛒 SHOP (SYNCED 48H REWE & HALAL BUTCHER)
+    // 11. TAB 5 — 🛒 SHOP (SYNCED 48H REWE & HALAL BUTCHER)
     // =========================================================================
     function renderShopTab(day) {
       const isSat = day.id === 'sat';
@@ -1938,7 +2350,7 @@
 
       const block = (title, items, prefix) => `
         <div style="display:flex;flex-direction:column;gap:6px;">
-          <div style="font-size:11.5px;font-weight:800;color:var(--emerald);text-transform:uppercase;letter-spacing:0.04em;">${title}</div>
+          <div style="font-size:11.5px;font-weight:800;color:var(--violet);text-transform:uppercase;letter-spacing:0.04em;">${title}</div>
           ${items.map((txt, i) => {
             const k = `${day.id}_${prefix}_${i}`;
             const on = !!state.shopChecks[k];
@@ -1957,12 +2369,17 @@
           <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
             <div>
               <h2 class="h2">48h REWE &amp; Halal Butcher</h2>
-              <p class="sub">Sized for: <strong style="color:#fff;">${day.shopFor}</strong></p>
+              <p class="sub">Sized for: <strong style="color:#fff;">${day.shopFor}</strong> · REWE closes 22:00</p>
             </div>
             <div style="display:flex;gap:6px;">
               <button class="btn btn-emerald btn-sm" onclick="copyShopList()">📋 Copy for Keep</button>
-              <button class="btn btn-soft btn-sm" onclick="clearShopChecked('${day.id}')">Clear Checked</button>
+              <button class="btn btn-soft btn-sm" onclick="clearShopChecked('${day.id}')">Clear</button>
             </div>
+          </div>
+
+          <div class="seg-toggle">
+            <button class="seg-btn ${state.reweTime === '18:00' ? 'on-violet' : ''}" onclick="setReweTime('18:00')">REWE Run at 18:00</button>
+            <button class="seg-btn ${state.reweTime === '21:30' ? 'on-violet' : ''}" onclick="setReweTime('21:30')">REWE Run at 21:30</button>
           </div>
 
           ${isSat ? `
@@ -1972,12 +2389,12 @@
           ` : ''}
 
           ${isSun ? `
-            <div class="subcard" style="background:var(--violet-bg);border-color:var(--violet-bd);color:#ddd6fe;font-size:12.5px;font-weight:700;">
-              🛑 Berlin Supermarkets Closed Today: You already prepped your Tunisian Chicken Tajine on Saturday. Below is your Monday evening preview list.
+            <div class="subcard" style="background:var(--rose-bg);border-color:var(--rose-bd);color:#fecdd3;font-size:12.5px;font-weight:700;">
+              🛑 Berlin Supermarkets Closed Today: Leftover Tunisian Tajine &amp; pantry dinner ready. Below is your Monday evening preview.
             </div>
           ` : ''}
 
-          ${block('🥩 Halal Butcher', day.shopButcher, 'b')}
+          ${block('🥩 Halal Butcher (Around the Corner)', day.shopButcher, 'b')}
           ${block('🛒 REWE Fresh & Dairy', day.shopRewe, 'r')}
           ${block('🏠 Quick Pantry Check (Only if Low)', PANTRY_CHECK, 'p')}
         </div>
@@ -1985,7 +2402,7 @@
     }
 
     // =========================================================================
-    // 11. TAB 5 — 📊 TRACK (35-PRAYER HEATMAP, RECOMP CHART & BACKUP)
+    // 12. TAB 6 — 📊 TRACK (35-PRAYER HEATMAP, RECOMP CHART & BACKUP)
     // =========================================================================
     function renderDualTrendSVG(list) {
       if (!list || list.length < 2) {
@@ -2008,7 +2425,7 @@
             <span style="color:var(--emerald);">● Waist (cm)</span>
           </div>
           <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;">
-            <polyline fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${pts(ws, minW, maxW)}"/>
+            <polyline fill="none" stroke="#06b6d4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${pts(ws, minW, maxW)}"/>
             <polyline fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${pts(was, minWa, maxWa)}"/>
           </svg>
         </div>
@@ -2016,7 +2433,6 @@
     }
 
     function renderTrackTab(day) {
-      // 35-Prayer Heatmap stats
       let totalDone = 0, fullDays = 0;
       DAYS.forEach(d => {
         const c = getPrayerCount(d.id);
@@ -2030,7 +2446,6 @@
       const todayStr = new Date().toISOString().slice(0, 10);
 
       return `
-        <!-- 35-Prayer Weekly Heatmap -->
         <div class="card" style="display:flex;flex-direction:column;gap:10px;">
           <div style="display:flex;justify-content:space-between;align-items:center;">
             <div>
@@ -2048,13 +2463,12 @@
               ${DAYS.map(d => {
                 const st = getPrayerStatus(d.id, pk);
                 const cls = st === 1 ? 'on' : st === 2 ? 'qada' : '';
-                return `<button class="hm-cell ${cls}" onclick="cyclePrayer('${d.id}','${pk}')" title="${d.name} ${PRAYER_LABELS[pk]}">${st === 1 ? '✓' : st === 2 ? '↺' : ''}</button>`;
+                return `<button class="hm-cell ${cls}" onclick="cyclePrayer('${d.id}','${pk}')">${st === 1 ? '✓' : st === 2 ? '↺' : ''}</button>`;
               }).join('')}
             `).join('')}
           </div>
         </div>
 
-        <!-- Weekly Recomp Check-In & Dual-Line Chart -->
         <div class="card" style="display:flex;flex-direction:column;gap:10px;">
           <h3 class="h3">Weekly Recomp Check-In</h3>
           ${renderDualTrendSVG(ci)}
@@ -2088,42 +2502,31 @@
           </div>
         </div>
 
-        <!-- Recomp & Longevity Blueprint + 7-Day Master Matrix -->
-        <div class="card" style="display:flex;flex-direction:column;gap:10px;">
+        <div class="card" style="display:flex;flex-direction:column;gap:8px;">
           <h3 class="h3">Recomp &amp; Longevity Blueprint</h3>
           <div class="pills">
-            <span class="pill">38yo · 176 cm · ~76 kg</span>
-            <span class="pill p-amber">~2,200 kcal · 150g+ P</span>
+            <span class="pill">38yo · 176 cm · 76 kg</span>
+            <span class="pill p-amber">~2,200 kcal · 150–160g P</span>
             <span class="pill p-emerald">100% Halal · Omega-3 2×/wk</span>
             <span class="pill p-cyan">Priority: Shoulders · Biceps · Thighs · Calves</span>
           </div>
-
-          <div style="display:flex;flex-direction:column;gap:5px;margin-top:4px;">
-            ${DAYS.map((d, i) => `
-              <button class="subcard" style="padding:8px 10px;display:flex;justify-content:space-between;align-items:center;text-align:left;" onclick="selectDay(${i});switchTab('life')">
-                <span style="font-size:12px;font-weight:800;color:#fff;min-width:44px;">${d.abbr}</span>
-                <span style="font-size:11.5px;color:var(--muted);flex:1;">${d.work} · ${d.shortGym} (${d.time})</span>
-                <span class="tab-nums" style="font-size:11px;font-weight:800;color:var(--emerald);">${getPrayerCount(d.id)}/5 🕌</span>
-              </button>
-            `).join('')}
-          </div>
+          <p class="sub" style="margin-top:2px;">5 Pillars: 5 Daily Prayers · Double Progression Lifting · Zone 2 Aerobic Base · 100% Halal Whole-Food Protein · 7.5h Sleep.</p>
         </div>
 
-        <!-- Backup & Reset Day -->
         <div class="card" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
           <span style="font-size:12px;font-weight:700;color:var(--muted);">Data &amp; Backup</span>
           <div style="display:flex;flex-wrap:wrap;gap:6px;">
             <button class="btn btn-soft btn-sm" onclick="exportJSON()">⬇ Export JSON</button>
             <button class="btn btn-soft btn-sm" onclick="document.getElementById('imp-json').click()">⬆ Import JSON</button>
             <input id="imp-json" type="file" accept="application/json" style="display:none;" onchange="importJSON(event)"/>
-            <button class="btn btn-rose btn-sm" onclick="resetDay('${day.id}')">Reset ${day.abbr}</button>
+            <button class="btn btn-rose btn-sm" onclick="resetDay('${day.id}')">Clear ${day.abbr}</button>
           </div>
         </div>
       `;
     }
 
     // =========================================================================
-    // 12. MAIN RENDER & EVENT HANDLERS
+    // 13. MAIN RENDER & EVENT HANDLERS
     // =========================================================================
     function render() {
       updateHeaderNextPrayer();
@@ -2131,7 +2534,8 @@
       document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === activeTab));
       const day = DAYS[selIdx];
       const root = document.getElementById('app-root');
-      if (activeTab === 'life') root.innerHTML = renderLifeTab(day);
+      if (activeTab === 'today') root.innerHTML = renderTodayTab(day);
+      else if (activeTab === 'salah') root.innerHTML = renderSalahTab(day);
       else if (activeTab === 'gym') root.innerHTML = renderGymTab(day);
       else if (activeTab === 'food') root.innerHTML = renderFoodTab(day);
       else if (activeTab === 'shop') root.innerHTML = renderShopTab(day);
@@ -2140,6 +2544,28 @@
 
     function selectDay(i) { selIdx = i; render(); }
     function switchTab(t) { activeTab = t; render(); }
+    function setFilter(f) { timelineFilter = f; render(); }
+
+    function setReweTime(t) {
+      state.reweTime = t;
+      saveState();
+      render();
+      showToast(`REWE run moved to ${t}`);
+    }
+
+    function togRoutine(id) {
+      state.routineChecks[id] = !state.routineChecks[id];
+      saveState();
+      render();
+    }
+
+    function handleUpNextAction(type, dId, id, pKey) {
+      if (type === 'gym') switchTab('gym');
+      else if (type === 'shop') switchTab('shop');
+      else if (type === 'salah') cyclePrayer(dId, pKey);
+      else if (type === 'food') togMeal(id);
+      else if (type === 'routine') togRoutine(id);
+    }
 
     // Prayers
     function cyclePrayer(dId, k) {
@@ -2240,13 +2666,14 @@
       delete state.creatine[dId];
       delete state.vitD[dId];
       delete state.espresso[dId];
+      Object.keys(state.routineChecks).forEach(k => { if (k.startsWith(dId + '_')) delete state.routineChecks[k]; });
       Object.keys(state.mealsEaten).forEach(k => { if (k.startsWith(dId + '_')) delete state.mealsEaten[k]; });
       Object.keys(state.mobChecks).forEach(k => { if (k.startsWith(dId + '_')) delete state.mobChecks[k]; });
       const dayObj = DAYS.find(d => d.id === dId);
       if (dayObj && dayObj.exercises) {
         dayObj.exercises.forEach(ex => { if (state.sets[ex.id]) state.sets[ex.id].forEach(s => { s.done = false; }); });
       }
-      saveState(); render(); showToast(`${dayObj ? dayObj.name : 'Day'} checkmarks reset!`);
+      saveState(); render(); showToast(`${dayObj ? dayObj.name : 'Day'} cleared!`);
     }
 
     // Zone 2 Timer
@@ -2311,7 +2738,10 @@
 
     window.addEventListener('DOMContentLoaded', () => {
       render();
-      setInterval(updateHeaderNextPrayer, 1000);
+      setInterval(() => {
+        updateHeaderNextPrayer();
+        if (activeTab === 'today') render();
+      }, 30000);
     });
   </script>
 </body>

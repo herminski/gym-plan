@@ -1,95 +1,94 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>RecompOS — Weekly Training Hub</title>
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Inter Font -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-          },
-          colors: {
-            obsidian: '#090D16',
-            card: '#111827',
-            cardBorder: '#1F2937',
-            limeAccent: '#A3E635',
-            cyanAccent: '#38BDF8',
-            amberAccent: '#F59E0B',
-            emeraldAccent: '#10B981',
-          }
-        }
-      }
-    }
-  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="RecompOS" />
+  <meta name="theme-color" content="#0b0f17" />
+  <title>RecompOS — Training &amp; Halal Nutrition Hub</title>
+
+  <!-- Inline SVG App Icon & Favicon for Home Screen Pinning -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%230b0f17'/%3E%3Crect x='6' y='6' width='116' height='116' rx='22' fill='none' stroke='%2310b981' stroke-width='4' stroke-opacity='0.45'/%3E%3Cpath d='M72 22L36 70h26l-6 36 36-48H66l6-36z' fill='%2310b981'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%230b0f17'/%3E%3Crect x='10' y='10' width='160' height='160' rx='32' fill='%23131a26' stroke='%2310b981' stroke-width='6'/%3E%3Cpath d='M100 32L52 98h36l-8 50 48-66H92l8-50z' fill='%2310b981'/%3E%3C/svg%3E" />
+
   <style>
-    body {
-      background-color: #090D16;
-      color: #F3F4F6;
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      -webkit-tap-highlight-color: transparent;
-      overflow-x: hidden;
+    /* =====================================================================
+       DESIGN TOKENS & RESET (Zero External Dependencies — Instant Offline Load)
+       ===================================================================== */
+    :root {
+      --bg: #0b0f17;
+      --bg-elevated: #131a26;
+      --bg-soft: #1a2333;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #f3f4f6;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+
+      --emerald: #10b981;
+      --emerald-bg: rgba(16, 185, 129, 0.14);
+      --emerald-border: rgba(16, 185, 129, 0.38);
+
+      --amber: #f59e0b;
+      --amber-bg: rgba(245, 158, 11, 0.14);
+      --amber-border: rgba(245, 158, 11, 0.38);
+
+      --sky: #38bdf8;
+      --sky-bg: rgba(56, 189, 248, 0.14);
+      --sky-border: rgba(56, 189, 248, 0.38);
+
+      --violet: #a78bfa;
+      --violet-bg: rgba(167, 139, 250, 0.14);
+      --violet-border: rgba(167, 139, 250, 0.38);
+
+      --rose: #fb7185;
+      --rose-bg: rgba(251, 113, 133, 0.14);
+
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
     }
 
-    .tabular-nums {
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.45;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    body {
+      padding-bottom: calc(96px + var(--safe-bottom));
+    }
+
+    .tabular {
       font-variant-numeric: tabular-nums;
     }
 
-    /* Hide scrollbar for week strip on mobile */
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
+    button, input {
+      font-family: inherit;
+      color: inherit;
     }
 
-    /* Glowing SVG Muscle Highlights */
-    .muscle-primary {
-      fill: #A3E635;
-      filter: drop-shadow(0 0 6px rgba(163, 230, 53, 0.65));
-      transition: all 0.35s ease;
-    }
-    .muscle-secondary {
-      fill: rgba(56, 189, 248, 0.55);
-      filter: drop-shadow(0 0 4px rgba(56, 189, 248, 0.35));
-      transition: all 0.35s ease;
-    }
-    .muscle-inactive {
-      fill: #1E293B;
-      transition: all 0.35s ease;
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
     }
 
-    /* Pulsing Zone 2 Heart Rate Ring */
-    @keyframes pulseRing {
-      0% { transform: scale(0.95); opacity: 0.7; }
-      50% { transform: scale(1.06); opacity: 0.25; }
-      100% { transform: scale(0.95); opacity: 0.7; }
-    }
-    .animate-pulse-ring {
-      transform-origin: center;
-      animation: pulseRing 2.2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-    }
-
-    /* Smooth fade-in for view transitions */
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .animate-fade-up {
-      animation: fadeUp 0.28s ease-out forwards;
-    }
-
-    /* Custom number input cleanup */
     input[type="number"]::-webkit-inner-spin-button,
     input[type="number"]::-webkit-outer-spin-button {
       -webkit-appearance: none;
@@ -98,1703 +97,2181 @@
     input[type="number"] {
       -moz-appearance: textfield;
     }
+
+    /* =====================================================================
+       LAYOUT & STICKY CHROME
+       ===================================================================== */
+    .container {
+      width: 100%;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 0 14px;
+    }
+
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 15, 23, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding-top: var(--safe-top);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--emerald-bg);
+      border: 1px solid var(--emerald-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--emerald);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin: 0;
+      line-height: 1.1;
+    }
+
+    .brand-title span {
+      color: var(--emerald);
+    }
+
+    .target-pill {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      padding: 4px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-btn {
+      padding: 7px 11px;
+      border-radius: 10px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.18s, border-color 0.18s;
+      flex-shrink: 0;
+    }
+
+    .header-btn:hover {
+      background: var(--bg-soft);
+      border-color: var(--border-strong);
+    }
+
+    /* Sticky 7-Day Strip + Segmented Tab Bar */
+    .sticky-nav {
+      position: sticky;
+      top: calc(55px + var(--safe-top));
+      z-index: 40;
+      background: rgba(11, 15, 23, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 0 10px;
+    }
+
+    .week-strip {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+      margin-bottom: 9px;
+    }
+
+    .day-pill {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 2px 6px;
+      border-radius: 12px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      transition: all 0.2s ease;
+      min-width: 0;
+    }
+
+    .day-pill.active {
+      background: var(--emerald-bg);
+      border-color: var(--emerald);
+      box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.25);
+    }
+
+    .day-pill.active.cardio {
+      background: var(--sky-bg);
+      border-color: var(--sky);
+    }
+
+    .day-pill.active.rest {
+      background: var(--violet-bg);
+      border-color: var(--violet);
+    }
+
+    .today-dot {
+      position: absolute;
+      top: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--emerald);
+      color: #062118;
+      font-size: 8px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      padding: 1px 5px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .day-abbr {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .day-pill.active .day-abbr {
+      color: #fff;
+    }
+
+    .day-ring-wrap {
+      position: relative;
+      width: 26px;
+      height: 26px;
+      margin: 3px 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .day-ring-pct {
+      position: absolute;
+      font-size: 8px;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+
+    .day-badge {
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    .day-loc {
+      font-size: 8px;
+      color: var(--text-dim);
+      font-weight: 600;
+      margin-top: 1px;
+    }
+
+    /* Segmented Tab Bar */
+    .tab-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      padding: 4px;
+      border-radius: 13px;
+    }
+
+    .tab-btn {
+      padding: 8px 4px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      transition: all 0.18s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+
+    .tab-btn.active {
+      background: var(--emerald);
+      color: #052016;
+      box-shadow: 0 2px 10px rgba(16, 185, 129, 0.28);
+    }
+
+    /* =====================================================================
+       CARDS, BADGES, TYPOGRAPHY
+       ===================================================================== */
+    .main-view {
+      padding-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      animation: fadeUp 0.22s ease-out;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+    }
+
+    .card-soft {
+      background: rgba(11, 15, 23, 0.65);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+    }
+
+    .section-title {
+      font-size: 17px;
+      font-weight: 800;
+      margin: 0 0 4px;
+      letter-spacing: -0.015em;
+    }
+
+    .section-sub {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 9px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--bg-soft);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    .pill-emerald { background: var(--emerald-bg); color: var(--emerald); border-color: var(--emerald-border); }
+    .pill-amber   { background: var(--amber-bg);   color: var(--amber);   border-color: var(--amber-border); }
+    .pill-sky     { background: var(--sky-bg);     color: var(--sky);     border-color: var(--sky-border); }
+    .pill-violet  { background: var(--violet-bg);  color: var(--violet);  border-color: var(--violet-border); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 14px;
+      border-radius: 11px;
+      font-size: 13px;
+      font-weight: 700;
+      transition: all 0.18s ease;
+    }
+
+    .btn-emerald { background: var(--emerald); color: #052016; }
+    .btn-emerald:hover { filter: brightness(1.08); }
+    .btn-sky { background: var(--sky); color: #062030; }
+    .btn-soft { background: var(--bg-soft); color: var(--text); border: 1px solid var(--border); }
+    .btn-soft:hover { border-color: var(--border-strong); }
+    .btn-amber-soft { background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber-border); }
+    .btn-sm { padding: 6px 10px; font-size: 11.5px; border-radius: 9px; }
+
+    /* =====================================================================
+       WORKOUT TAB: MUSCLE MAP, MODE TOGGLE, EXERCISE CARDS
+       ===================================================================== */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .hero-grid {
+        grid-template-columns: 1.25fr 0.95fr;
+        align-items: center;
+      }
+    }
+
+    .muscle-box {
+      background: rgba(11, 15, 23, 0.7);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .muscle-svgs {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .muscle-primary {
+      fill: var(--emerald);
+      filter: drop-shadow(0 0 6px rgba(16, 185, 129, 0.6));
+      transition: all 0.3s ease;
+    }
+
+    .muscle-priority {
+      fill: var(--amber);
+      filter: drop-shadow(0 0 6px rgba(245, 158, 11, 0.65));
+      transition: all 0.3s ease;
+    }
+
+    .muscle-inactive {
+      fill: #1e293b;
+      transition: all 0.3s ease;
+    }
+
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 4px;
+      border-radius: 12px;
+    }
+
+    .mode-btn {
+      padding: 9px 8px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      transition: all 0.18s;
+    }
+
+    .mode-btn.active-full {
+      background: var(--emerald);
+      color: #052016;
+    }
+
+    .mode-btn.active-express {
+      background: var(--amber);
+      color: #241502;
+    }
+
+    .ex-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      transition: border-color 0.2s;
+    }
+
+    .ex-card.completed {
+      border-color: var(--emerald-border);
+    }
+
+    .ex-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .ex-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: var(--bg-soft);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .ex-card.completed .ex-num {
+      background: var(--emerald-bg);
+      color: var(--emerald);
+    }
+
+    .set-table {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .set-row {
+      display: grid;
+      grid-template-columns: 38px 1fr 1fr 40px;
+      gap: 8px;
+      align-items: center;
+      padding: 6px 8px;
+      border-radius: 10px;
+      background: rgba(11, 15, 23, 0.72);
+      border: 1px solid var(--border);
+    }
+
+    .set-row.done {
+      background: rgba(16, 185, 129, 0.1);
+      border-color: var(--emerald-border);
+    }
+
+    .set-input {
+      width: 100%;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+      outline: none;
+      text-align: center;
+    }
+
+    .set-input:focus {
+      border-color: var(--emerald);
+    }
+
+    .set-check {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--bg-soft);
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-left: auto;
+      transition: all 0.18s;
+    }
+
+    .set-check.checked {
+      background: var(--emerald);
+      color: #052016;
+    }
+
+    .levelup-banner {
+      margin-top: 10px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: var(--emerald-bg);
+      border: 1px solid var(--emerald-border);
+      color: #6ee7b7;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Pulsing Zone 2 Gauge */
+    @keyframes pulseHR {
+      0%   { transform: scale(0.95); opacity: 0.75; }
+      50%  { transform: scale(1.06); opacity: 0.3; }
+      100% { transform: scale(0.95); opacity: 0.75; }
+    }
+    .pulse-hr {
+      transform-origin: center;
+      animation: pulseHR 2.1s ease-in-out infinite;
+    }
+
+    /* =====================================================================
+       FOOD TAB: MACRO RING, BARS, MEALS, HYDRATION
+       ===================================================================== */
+    .macro-grid {
+      display: grid;
+      grid-template-columns: 124px 1fr;
+      gap: 16px;
+      align-items: center;
+    }
+
+    @media (max-width: 380px) {
+      .macro-grid {
+        grid-template-columns: 1fr;
+        justify-items: center;
+      }
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 8px;
+      background: var(--bg-soft);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .meal-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      transition: all 0.2s;
+    }
+
+    .meal-card.eaten {
+      border-color: var(--emerald-border);
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.08), var(--bg-elevated));
+    }
+
+    .water-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    @media (min-width: 560px) {
+      .water-grid {
+        grid-template-columns: repeat(10, 1fr);
+      }
+    }
+
+    .water-cup {
+      padding: 10px 4px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-dim);
+      transition: all 0.18s;
+    }
+
+    .water-cup.filled {
+      background: var(--sky-bg);
+      border-color: var(--sky-border);
+      color: var(--sky);
+    }
+
+    /* =====================================================================
+       SHOPPING & RECOMP TABS
+       ===================================================================== */
+    .check-item {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 11px 12px;
+      border-radius: 11px;
+      background: rgba(11, 15, 23, 0.65);
+      border: 1px solid var(--border);
+      transition: all 0.18s;
+    }
+
+    .check-item.checked {
+      background: rgba(16, 185, 129, 0.09);
+      border-color: var(--emerald-border);
+    }
+
+    .check-box {
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+      color: transparent;
+    }
+
+    .check-item.checked .check-box {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #052016;
+    }
+
+    .check-item.checked .check-title {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .schedule-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 8px;
+    }
+
+    /* =====================================================================
+       FLOATING REST TIMER & TOAST
+       ===================================================================== */
+    .rest-bar {
+      position: fixed;
+      left: 50%;
+      bottom: calc(14px + var(--safe-bottom));
+      transform: translate(-50%, 140px);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 70;
+      width: calc(100% - 24px);
+      max-width: 440px;
+      background: rgba(19, 26, 38, 0.96);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--emerald-border);
+      border-radius: 16px;
+      padding: 11px 14px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .rest-bar.visible {
+      transform: translate(-50%, 0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .toast {
+      position: fixed;
+      top: calc(68px + var(--safe-top));
+      left: 50%;
+      transform: translate(-50%, -20px);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 80;
+      background: #064e3b;
+      border: 1px solid var(--emerald);
+      color: #d1fae5;
+      padding: 9px 15px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      transition: all 0.25s ease;
+    }
+
+    .toast.show {
+      transform: translate(-50%, 0);
+      opacity: 1;
+    }
   </style>
 </head>
-<body class="min-h-screen pb-28 selection:bg-limeAccent/30 selection:text-limeAccent">
+<body>
 
-  <!-- Top App Header -->
-  <header class="sticky top-0 z-40 bg-obsidian/90 backdrop-blur-md border-b border-cardBorder">
-    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
-      <!-- Brand -->
-      <div class="flex items-center gap-2.5">
-        <div class="w-9 h-9 rounded-xl bg-limeAccent/15 border border-limeAccent/30 flex items-center justify-center text-limeAccent shadow-sm">
-          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+  <!-- ==================== TOP HEADER ==================== -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
           </svg>
         </div>
-        <div>
-          <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white leading-none">Recomp<span class="text-limeAccent">OS</span></h1>
-          <p class="text-[11px] text-slate-400 font-medium tracking-wide mt-0.5">WEEKLY TRAINING HUB</p>
+        <div style="min-width:0;">
+          <h1 class="brand-title">Recomp<span>OS</span></h1>
+          <div class="target-pill" style="margin-top:3px;">76 kg • Recomp • 2,200 kcal • 150g P</div>
         </div>
       </div>
 
-      <!-- Top View Switcher -->
-      <div class="flex bg-card border border-cardBorder p-1 rounded-xl">
-        <button id="tab-daily" onclick="switchMainView('daily')" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all duration-200 bg-limeAccent text-obsidian shadow-sm">
-          Daily Plan
-        </button>
-        <button id="tab-overview" onclick="switchMainView('overview')" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all duration-200 text-slate-400 hover:text-white">
-          Week Overview
-        </button>
-      </div>
+      <button class="header-btn" onclick="switchTab('recomp')" title="Open Blueprint &amp; Check-In">
+        <span>📊</span>
+        <span>Blueprint</span>
+      </button>
     </div>
   </header>
 
-  <!-- Main Container -->
-  <main class="max-w-5xl mx-auto px-4 pt-4">
-
-    <!-- ==================== DAILY PLAN VIEW ==================== -->
-    <section id="view-daily" class="space-y-4">
-
-      <!-- 7-Day Week Strip + Prev/Next Controls -->
-      <div class="flex items-center gap-2">
-        <button onclick="navigateDay(-1)" aria-label="Previous day" class="hidden sm:flex shrink-0 w-9 h-14 rounded-xl bg-card border border-cardBorder items-center justify-center text-slate-400 hover:text-white hover:border-slate-600 transition">
-          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
-          </svg>
-        </button>
-
-        <div id="week-strip" class="flex-1 grid grid-cols-7 gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar py-1">
-          <!-- Populated dynamically by JS -->
-        </div>
-
-        <button onclick="navigateDay(1)" aria-label="Next day" class="hidden sm:flex shrink-0 w-9 h-14 rounded-xl bg-card border border-cardBorder items-center justify-center text-slate-400 hover:text-white hover:border-slate-600 transition">
-          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-          </svg>
-        </button>
+  <!-- ==================== STICKY 7-DAY STRIP + TABS ==================== -->
+  <nav class="sticky-nav" aria-label="Weekly Navigation">
+    <div class="container">
+      <div id="week-strip" class="week-strip"></div>
+      <div class="tab-bar" role="tablist">
+        <button id="tab-btn-workout" class="tab-btn active" onclick="switchTab('workout')">🏋️ Workout</button>
+        <button id="tab-btn-food" class="tab-btn" onclick="switchTab('food')">🥗 Food</button>
+        <button id="tab-btn-shop" class="tab-btn" onclick="switchTab('shop')">🛒 REWE</button>
+        <button id="tab-btn-recomp" class="tab-btn" onclick="switchTab('recomp')">📊 Recomp</button>
       </div>
+    </div>
+  </nav>
 
-      <!-- Day Content Container -->
-      <div id="day-content" class="space-y-4 animate-fade-up">
-        <!-- Populated dynamically by JS -->
-      </div>
-    </section>
-
-    <!-- ==================== WEEK OVERVIEW VIEW ==================== -->
-    <section id="view-overview" class="hidden space-y-6 animate-fade-up">
-      <!-- Populated dynamically by JS -->
-    </section>
-
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="container">
+    <div id="app-content" class="main-view"></div>
   </main>
 
-  <!-- ==================== FLOATING REST TIMER BAR ==================== -->
-  <div id="rest-timer-bar" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-2rem)] max-w-md bg-card/95 backdrop-blur-lg border border-cardBorder shadow-2xl rounded-2xl p-3.5 transition-all duration-300 translate-y-32 opacity-0 pointer-events-none">
-    <div class="flex items-center justify-between gap-3">
-      <!-- Circular Progress Ring + Time -->
-      <div class="flex items-center gap-3">
-        <div class="relative w-12 h-12 flex items-center justify-center shrink-0">
-          <svg class="w-12 h-12 -rotate-90" viewBox="0 0 44 44">
-            <circle cx="22" cy="22" r="19" fill="none" stroke="#1F2937" stroke-width="3.5" />
-            <circle id="rest-ring-progress" cx="22" cy="22" r="19" fill="none" stroke="#A3E635" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="119.38" stroke-dashoffset="0" class="transition-all duration-300" />
-          </svg>
-          <span id="rest-timer-display" class="absolute text-xs font-bold tabular-nums text-white">01:30</span>
-        </div>
-        <div>
-          <div class="flex items-center gap-1.5">
-            <span class="w-2 h-2 rounded-full bg-limeAccent animate-pulse"></span>
-            <p class="text-xs font-bold uppercase tracking-wider text-limeAccent">Rest Timer</p>
-          </div>
-          <p id="rest-timer-label" class="text-xs text-slate-400 truncate max-w-[140px]">Recover for next set</p>
-        </div>
+  <!-- ==================== FLOATING REST TIMER ==================== -->
+  <div id="rest-bar" class="rest-bar" role="status" aria-live="polite">
+    <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+      <div style="position:relative;width:44px;height:44px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+        <svg width="44" height="44" viewBox="0 0 44 44" style="transform:rotate(-90deg);">
+          <circle cx="22" cy="22" r="19" fill="none" stroke="#1f2937" stroke-width="3.5" />
+          <circle id="rest-ring" cx="22" cy="22" r="19" fill="none" stroke="#10b981" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="119.38" stroke-dashoffset="0" />
+        </svg>
+        <span id="rest-time" class="tabular" style="position:absolute;font-size:11px;font-weight:800;">01:30</span>
       </div>
-
-      <!-- Controls -->
-      <div class="flex items-center gap-1.5">
-        <button onclick="adjustRestTimer(-15)" class="px-2 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 tabular-nums transition">-15s</button>
-        <button onclick="adjustRestTimer(15)" class="px-2 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 tabular-nums transition">+15s</button>
-        <button id="rest-sound-btn" onclick="toggleRestSound()" title="Toggle Chime" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-limeAccent transition">
-          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
-          </svg>
-        </button>
-        <button onclick="stopRestTimer()" class="px-2.5 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-xs font-semibold text-rose-400 transition">Skip</button>
+      <div style="min-width:0;">
+        <div style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;color:var(--emerald);">Rest Timer</div>
+        <div id="rest-label" style="font-size:12px;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Next set</div>
       </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:5px;flex-shrink:0;">
+      <button class="btn btn-soft btn-sm tabular" onclick="adjustRest(-15)">-15s</button>
+      <button class="btn btn-soft btn-sm tabular" onclick="adjustRest(15)">+15s</button>
+      <button class="btn btn-sm" style="background:var(--rose-bg);color:var(--rose);" onclick="stopRest()">Skip</button>
     </div>
   </div>
 
-  <!-- Toast Notification -->
-  <div id="toast-box" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-emerald-500/15 border border-emerald-500/40 backdrop-blur-md text-emerald-300 text-xs sm:text-sm font-semibold shadow-xl transition-all duration-300 -translate-y-8 opacity-0 pointer-events-none flex items-center gap-2">
-    <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-    </svg>
-    <span id="toast-text">Saved!</span>
-  </div>
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="toast">Saved!</div>
 
   <script>
     // =========================================================================
-    // 1. COMPLETE WEEKLY TRAINING PLAN DATA
+    // 1. MASTER DATA: 7-DAY TRAINING PLAN
     // =========================================================================
-    const TRAINING_PLAN = [
+    const DAYS = [
       {
-        id: 'mon',
-        dayIndex: 1, // JS Date.getDay(): 1 = Mon
-        abbr: 'Mon',
-        name: 'Monday',
-        shortLabel: 'Gym A',
-        type: 'lifting',
-        tag: 'WFH',
-        time: '7:00 AM',
-        title: 'Gym Workout A: Legs, Shoulders & Calves',
-        durationStandard: '45 min',
-        durationExpress: '20–25 min',
-        venue: 'Deen Fitness Club / Fitness First Steglitz',
-        warmup: '3-min light cycling or movement + 1–2 ramp-up sets on Leg Press.',
-        warmupExpress: '3-min light movement + 1 quick ramp-up set on Leg Press. Strict 45–60s rest, sets near failure.',
-        musclesPrimary: ['quads', 'side_delts', 'calves', 'front_delts'],
-        musclesSecondary: ['hamstrings', 'glutes', 'core'],
-        musclePills: [
-          { label: 'Quads', primary: true },
-          { label: 'Side Delts', primary: true },
-          { label: 'Front Delts', primary: true },
-          { label: 'Calves', primary: true },
-          { label: 'Hamstrings', primary: false },
-          { label: 'Glutes', primary: false },
-          { label: 'Core', primary: false }
+        id: 'mon', jsDay: 1, abbr: 'Mon', name: 'Monday', badge: 'GYM A', loc: 'WFH',
+        type: 'lifting', mealType: 'training',
+        time: '7:00 AM', venue: 'Deen Fitness Club / Fitness First Steglitz',
+        title: 'Gym A: Legs, Shoulders & Calves',
+        warmup: [
+          '2 min light cycling or dynamic leg swings',
+          '1–2 light ramp-up sets on Leg Press (10–12 reps)',
+          'Shoulder circles & band pull-aparts (30s)'
         ],
+        musclesPrimary: ['quads', 'hamstrings', 'core'],
+        musclesPriority: ['side_delts', 'front_delts', 'calves', 'quads'],
         exercises: [
-          {
-            id: 'mon_leg_press',
-            name: 'Leg Press Machine',
-            sets: 3,
-            repsText: '8–12',
-            minReps: 8,
-            maxReps: 12,
-            restSec: 120,
-            category: 'compound',
-            muscles: 'Quads, Glutes',
-            cue: 'Feet shoulder-width, controlled 2s descent, full drive without locking knees.'
-          },
-          {
-            id: 'mon_shoulder_press',
-            name: 'Seated Dumbbell or Machine Shoulder Press',
-            sets: 3,
-            repsText: '8–12',
-            minReps: 8,
-            maxReps: 12,
-            restSec: 90,
-            category: 'compound',
-            muscles: 'Front & Side Delts',
-            cue: 'Slight forward elbow angle, press smoothly overhead without arching lower back.'
-          },
-          {
-            id: 'mon_leg_curls',
-            name: 'Seated or Lying Leg Curls',
-            sets: 3,
-            repsText: '10–12',
-            minReps: 10,
-            maxReps: 12,
-            restSec: 90,
-            category: 'isolation',
-            muscles: 'Hamstrings',
-            cue: 'Pause 1 second at peak squeeze, slow controlled return.'
-          },
-          {
-            id: 'mon_lat_raises',
-            name: 'Dumbbell or Cable Lateral Raises',
-            sets: 4,
-            repsText: '12–15',
-            minReps: 12,
-            maxReps: 15,
-            restSec: 60,
-            category: 'isolation',
-            priority: true,
-            muscles: 'Side Delts (Priority)',
-            cue: 'Lead with elbows to shoulder height, light lean forward, zero swinging.'
-          },
-          {
-            id: 'mon_calf_raises',
-            name: 'Calf Raises (Standing or Leg Press)',
-            sets: 4,
-            repsText: '10–15',
-            minReps: 10,
-            maxReps: 15,
-            restSec: 60,
-            category: 'isolation',
-            priority: true,
-            muscles: 'Calves (Priority)',
-            cue: 'Full deep stretch at bottom, 1-second hard pause at top.'
-          },
-          {
-            id: 'mon_planks',
-            name: 'Planks',
-            sets: 2,
-            repsText: '45–60 sec',
-            minReps: null,
-            maxReps: null,
-            isTimed: true,
-            restSec: 45,
-            category: 'core',
-            muscles: 'Core',
-            cue: 'Brace abs hard, squeeze glutes, straight line from head to heels.'
-          }
+          { id: 'mon_legpress', name: 'Leg Press Machine', sets: 3, reps: '8–12', minR: 8, maxR: 12, rest: 120, target: 'Thighs', inc: '+5 kg', priority: true, cue: 'Feet shoulder-width, controlled 2s descent, drive through mid-foot without locking knees.' },
+          { id: 'mon_shpress', name: 'Seated DB or Machine Shoulder Press', sets: 3, reps: '8–12', minR: 8, maxR: 12, rest: 90, target: 'Shoulders', inc: '+2.5 kg', priority: true, cue: 'Slight forward elbow angle, press smoothly overhead without lower-back arch.' },
+          { id: 'mon_legcurl', name: 'Seated or Lying Leg Curls', sets: 3, reps: '10–12', minR: 10, maxR: 12, rest: 90, target: 'Hamstrings', inc: '+2.5 kg', priority: false, cue: 'Pause 1s at peak squeeze, slow controlled 2s return.' },
+          { id: 'mon_latraise', name: 'DB or Cable Lateral Raises', sets: 4, reps: '12–15', minR: 12, maxR: 15, rest: 60, target: 'Side Delts (Priority)', inc: '+1–2 kg', priority: true, cue: 'Lead with elbows to shoulder height, light lean forward, zero body swing.' },
+          { id: 'mon_calf', name: 'Standing or Seated Calf Raises', sets: 4, reps: '10–15', minR: 10, maxR: 15, rest: 60, target: 'Calves (Priority)', inc: '+2.5 kg', priority: true, cue: 'Deep stretch at bottom, 1-second hard pause at top.' },
+          { id: 'mon_plank', name: 'Forearm Plank', sets: 2, reps: '45–60s', minR: null, maxR: null, isTimed: true, rest: 60, target: 'Core', inc: '', priority: false, cue: 'Brace abs hard, squeeze glutes, straight line from head to heels.' }
         ],
-        expressExercises: [
-          {
-            id: 'mon_leg_press',
-            name: 'Leg Press Machine',
-            sets: 3,
-            repsText: '8–12',
-            minReps: 8,
-            maxReps: 12,
-            restSec: 60,
-            category: 'compound',
-            muscles: 'Quads, Glutes',
-            cue: 'Feet shoulder-width, controlled 2s descent, full drive without locking knees.'
-          },
-          {
-            id: 'mon_shoulder_press',
-            name: 'Seated Dumbbell/Machine Shoulder Press',
-            sets: 3,
-            repsText: '8–12',
-            minReps: 8,
-            maxReps: 12,
-            restSec: 60,
-            category: 'compound',
-            muscles: 'Front & Side Delts',
-            cue: 'Slight forward elbow angle, press smoothly overhead without arching lower back.'
-          },
-          {
-            id: 'mon_exp_superset_lat',
-            name: 'Superset A: Lateral Raises',
-            sets: 3,
-            repsText: '12–15',
-            minReps: 12,
-            maxReps: 15,
-            restSec: 0,
-            isSuperset: 'A',
-            category: 'isolation',
-            priority: true,
-            muscles: 'Side Delts (Priority)',
-            cue: 'Go straight into Calf Raises with zero rest. Lead with elbows, zero swinging.'
-          },
-          {
-            id: 'mon_exp_superset_calf',
-            name: 'Superset B: Calf Raises',
-            sets: 3,
-            repsText: '10–15',
-            minReps: 10,
-            maxReps: 15,
-            restSec: 45,
-            isSuperset: 'B',
-            category: 'isolation',
-            priority: true,
-            muscles: 'Calves (Priority)',
-            cue: 'Full deep stretch at bottom, 1-second hard pause at top. Rest 45s after pair.'
-          }
+        express: [
+          { id: 'mon_legpress', name: 'Leg Press Machine', sets: 3, reps: '8–12', minR: 8, maxR: 12, rest: 60, target: 'Thighs (Priority)', inc: '+5 kg', priority: true, cue: 'Strict 45–60s rest, push sets near failure.' },
+          { id: 'mon_shpress', name: 'Seated DB / Machine Shoulder Press', sets: 3, reps: '8–12', minR: 8, maxR: 12, rest: 60, target: 'Shoulders (Priority)', inc: '+2.5 kg', priority: true, cue: 'Strict 45–60s rest, push sets near failure.' },
+          { id: 'mon_exp_lat', name: 'Superset A: Lateral Raises', sets: 3, reps: '12–15', minR: 12, maxR: 15, rest: 0, isSuperset: 'A', target: 'Side Delts (Priority)', inc: '+1–2 kg', priority: true, cue: 'Go straight into Calf Raises with zero rest.' },
+          { id: 'mon_exp_calf', name: 'Superset B: Calf Raises', sets: 3, reps: '10–15', minR: 10, maxR: 15, rest: 45, isSuperset: 'B', target: 'Calves (Priority)', inc: '+2.5 kg', priority: true, cue: 'Deep stretch, 1s squeeze. Rest 45s after pair.' }
         ]
       },
       {
-        id: 'tue',
-        dayIndex: 2,
-        abbr: 'Tue',
-        name: 'Tuesday',
-        shortLabel: 'Zone 2',
-        type: 'cardio',
-        tag: 'Office',
-        time: '8:30 PM',
-        title: 'Zone 2 Cardio (Indoor Bike)',
-        durationStandard: '25 min',
-        venue: 'Home',
-        protocol: '25 minutes steady Zone 2 indoor cycling at a conversational pace (~65–75% max HR, ~120–135 bpm).',
-        cues: [
-          'Nose-breathing or full-sentence conversational pace',
-          'Smooth cadence 75–85 RPM, light-to-moderate resistance',
-          'Builds aerobic base & accelerates lifting recovery without taxing legs'
-        ]
+        id: 'tue', jsDay: 2, abbr: 'Tue', name: 'Tuesday', badge: 'BIKE', loc: 'Office',
+        type: 'cardio', mealType: 'office',
+        time: '8:30 PM', venue: 'Home Indoor Bike',
+        title: 'Zone 2 Indoor Bike',
+        protocol: '25 min steady conversational pace (125–140 BPM). Express: 15 min.'
       },
       {
-        id: 'wed',
-        dayIndex: 3,
-        abbr: 'Wed',
-        name: 'Wednesday',
-        shortLabel: 'Gym B',
-        type: 'lifting',
-        tag: 'WFH',
-        time: '7:00 AM',
-        title: 'Gym Workout B: Upper Body, Biceps & Shoulders',
-        durationStandard: '45 min',
-        durationExpress: '20–25 min',
-        venue: 'Deen Fitness Club / Fitness First Steglitz',
-        warmup: '3-min light movement & shoulder circles + 1 ramp-up set on Incline Press.',
-        warmupExpress: '3-min shoulder circles + 1 ramp-up set on Incline Press. Strict 45–60s rest, sets near failure.',
-        musclesPrimary: ['biceps', 'side_delts', 'chest', 'back'],
-        musclesSecondary: ['front_delts'],
-        musclePills: [
-          { label: 'Biceps', primary: true },
-          { label: 'Side Delts', primary: true },
-          { label: 'Upper Chest', primary: true },
-          { label: 'Lats & Mid-Back', primary: true },
-          { label: 'Front Delts', primary: false }
+        id: 'wed', jsDay: 3, abbr: 'Wed', name: 'Wednesday', badge: 'GYM B', loc: 'WFH',
+        type: 'lifting', mealType: 'training',
+        time: '7:00 AM', venue: 'Deen Fitness Club / Fitness First Steglitz',
+        title: 'Gym B: Upper, Biceps & Shoulders',
+        warmup: [
+          '2 min arm swings & thoracic rotations',
+          '1 light ramp-up set on Incline Chest Press (12 reps)',
+          '1 light ramp-up set on Lat Pulldown (12 reps)'
         ],
+        musclesPrimary: ['chest', 'back'],
+        musclesPriority: ['biceps', 'side_delts', 'front_delts'],
         exercises: [
-          {
-            id: 'wed_incline_press',
-            name: 'Incline Dumbbell Press or Chest Press Machine',
-            sets: 3,
-            repsText: '8–12',
-            minReps: 8,
-            maxReps: 12,
-            restSec: 90,
-            category: 'compound',
-            muscles: 'Upper Chest, Front Delts',
-            cue: '30° bench angle, lower with control, press up and slightly inward.'
-          },
-          {
-            id: 'wed_lat_pulldown',
-            name: 'Lat Pulldown',
-            sets: 3,
-            repsText: '8–12',
-            minReps: 8,
-            maxReps: 12,
-            restSec: 90,
-            category: 'compound',
-            muscles: 'Lats, Upper Back',
-            cue: 'Pull elbows down toward ribs, chest proud, control the stretch up.'
-          },
-          {
-            id: 'wed_cable_row',
-            name: 'Seated Cable Row or Chest-Supported Machine Row',
-            sets: 3,
-            repsText: '8–12',
-            minReps: 8,
-            maxReps: 12,
-            restSec: 90,
-            category: 'compound',
-            muscles: 'Mid-Back',
-            cue: 'Squeeze shoulder blades together for 1s at the torso, no lower-back rocking.'
-          },
-          {
-            id: 'wed_incline_curls',
-            name: 'Incline Dumbbell Curls',
-            sets: 3,
-            repsText: '10–12',
-            minReps: 10,
-            maxReps: 12,
-            restSec: 60,
-            category: 'isolation',
-            priority: true,
-            muscles: 'Biceps (Long Head, Priority)',
-            cue: 'Elbows pinned slightly behind torso for deep stretch, smooth curl.'
-          },
-          {
-            id: 'wed_hammer_curls',
-            name: 'Hammer Curls',
-            sets: 3,
-            repsText: '10–12',
-            minReps: 10,
-            maxReps: 12,
-            restSec: 60,
-            category: 'isolation',
-            priority: true,
-            muscles: 'Biceps, Brachialis (Priority)',
-            cue: 'Neutral thumbs-up grip, strict elbows, zero momentum.'
-          },
-          {
-            id: 'wed_lat_raises',
-            name: 'Lateral Raises',
-            sets: 3,
-            repsText: '12–15',
-            minReps: 12,
-            maxReps: 15,
-            restSec: 60,
-            category: 'isolation',
-            priority: true,
-            muscles: 'Side Delts (Priority)',
-            cue: 'Controlled raise to shoulder level, slow eccentric.'
-          }
+          { id: 'wed_incline', name: 'Incline DB Press or Chest Press Machine', sets: 3, reps: '8–12', minR: 8, maxR: 12, rest: 90, target: 'Upper Chest', inc: '+2.5 kg', priority: false, cue: '30° bench angle, controlled descent, press up smoothly.' },
+          { id: 'wed_pulldown', name: 'Lat Pulldown', sets: 3, reps: '8–12', minR: 8, maxR: 12, rest: 90, target: 'Back', inc: '+2.5 kg', priority: false, cue: 'Pull elbows down toward ribs, chest proud, full stretch at top.' },
+          { id: 'wed_row', name: 'Seated Cable Row or Chest-Supported Row', sets: 3, reps: '8–12', minR: 8, maxR: 12, rest: 90, target: 'Back', inc: '+2.5 kg', priority: false, cue: 'Squeeze shoulder blades together for 1s, no lower-back rocking.' },
+          { id: 'wed_inclinecurl', name: 'Incline Dumbbell Curls', sets: 3, reps: '10–12', minR: 10, maxR: 12, rest: 60, target: 'Biceps (Priority)', inc: '+1–2 kg', priority: true, cue: 'Elbows pinned slightly behind torso for deep long-head stretch.' },
+          { id: 'wed_hammer', name: 'Hammer Curls', sets: 3, reps: '10–12', minR: 10, maxR: 12, rest: 60, target: 'Biceps / Forearms (Priority)', inc: '+1–2 kg', priority: true, cue: 'Neutral thumbs-up grip, strict elbows, zero momentum.' },
+          { id: 'wed_latraise', name: 'DB or Cable Lateral Raises', sets: 3, reps: '12–15', minR: 12, maxR: 15, rest: 60, target: 'Side Delts (Priority)', inc: '+1–2 kg', priority: true, cue: 'Controlled raise to shoulder level, slow eccentric.' }
         ],
-        expressExercises: [
-          {
-            id: 'wed_incline_press',
-            name: 'Incline Chest Press',
-            sets: 3,
-            repsText: '8–12',
-            minReps: 8,
-            maxReps: 12,
-            restSec: 60,
-            category: 'compound',
-            muscles: 'Upper Chest, Front Delts',
-            cue: '30° bench angle, lower with control, press up and slightly inward.'
-          },
-          {
-            id: 'wed_lat_pulldown',
-            name: 'Lat Pulldown',
-            sets: 3,
-            repsText: '8–12',
-            minReps: 8,
-            maxReps: 12,
-            restSec: 60,
-            category: 'compound',
-            muscles: 'Lats, Upper Back',
-            cue: 'Pull elbows down toward ribs, chest proud, control the stretch up.'
-          },
-          {
-            id: 'wed_exp_superset_curls',
-            name: 'Superset A: Incline Dumbbell Curls',
-            sets: 3,
-            repsText: '10–12',
-            minReps: 10,
-            maxReps: 12,
-            restSec: 0,
-            isSuperset: 'A',
-            category: 'isolation',
-            priority: true,
-            muscles: 'Biceps (Priority)',
-            cue: 'Go straight into Lateral Raises. Elbows pinned slightly behind torso.'
-          },
-          {
-            id: 'wed_exp_superset_lat',
-            name: 'Superset B: Lateral Raises',
-            sets: 3,
-            repsText: '12–15',
-            minReps: 12,
-            maxReps: 15,
-            restSec: 45,
-            isSuperset: 'B',
-            category: 'isolation',
-            priority: true,
-            muscles: 'Side Delts (Priority)',
-            cue: 'Controlled raise to shoulder level, slow eccentric. Rest 45s after pair.'
-          }
+        express: [
+          { id: 'wed_incline', name: 'Incline Chest Press', sets: 3, reps: '8–12', minR: 8, maxR: 12, rest: 60, target: 'Upper Chest', inc: '+2.5 kg', priority: false, cue: 'Strict 45–60s rest, push sets near failure.' },
+          { id: 'wed_pulldown', name: 'Lat Pulldown', sets: 3, reps: '8–12', minR: 8, maxR: 12, rest: 60, target: 'Back', inc: '+2.5 kg', priority: false, cue: 'Strict 45–60s rest, push sets near failure.' },
+          { id: 'wed_exp_curl', name: 'Superset A: Incline / Hammer Curls', sets: 3, reps: '10–12', minR: 10, maxR: 12, rest: 0, isSuperset: 'A', target: 'Biceps (Priority)', inc: '+1–2 kg', priority: true, cue: 'Go straight into Lateral Raises with zero rest.' },
+          { id: 'wed_exp_lat', name: 'Superset B: Lateral Raises', sets: 3, reps: '12–15', minR: 12, maxR: 15, rest: 45, isSuperset: 'B', target: 'Side Delts (Priority)', inc: '+1–2 kg', priority: true, cue: 'Controlled raise, rest 45s after pair.' }
         ]
       },
       {
-        id: 'thu',
-        dayIndex: 4,
-        abbr: 'Thu',
-        name: 'Thursday',
-        shortLabel: 'Zone 2',
-        type: 'cardio',
-        tag: 'Office',
-        time: '8:30 PM',
-        title: 'Zone 2 Cardio (Indoor Bike)',
-        durationStandard: '25 min',
-        venue: 'Home',
-        protocol: '25 minutes steady Zone 2 indoor cycling at a conversational pace (~65–75% max HR, ~120–135 bpm).',
-        cues: [
-          'Nose-breathing or full-sentence conversational pace',
-          'Smooth cadence 75–85 RPM, light-to-moderate resistance',
-          'Flushes upper-body soreness from Wednesday & supports fat oxidation'
-        ]
+        id: 'thu', jsDay: 4, abbr: 'Thu', name: 'Thursday', badge: 'BIKE', loc: 'Office',
+        type: 'cardio', mealType: 'office',
+        time: '8:30 PM', venue: 'Home Indoor Bike',
+        title: 'Zone 2 Indoor Bike',
+        protocol: '25 min steady conversational pace (125–140 BPM). Express: 15 min.'
       },
       {
-        id: 'fri',
-        dayIndex: 5,
-        abbr: 'Fri',
-        name: 'Friday',
-        shortLabel: 'Rest',
-        type: 'rest',
-        tag: 'WFH',
-        time: 'Active Recovery',
-        title: 'Rest & Active Recovery',
-        venue: 'Home / Outdoors',
-        stepGoal: '8,000–10,000 steps',
-        summary: 'Focus on sleep recovery, light walking, and hitting ~2,200 kcal & ~150g halal protein.',
-        checklistTitle: 'Optional 8-Minute Mobility Flow',
+        id: 'fri', jsDay: 5, abbr: 'Fri', name: 'Friday', badge: 'REST', loc: 'WFH',
+        type: 'rest', mealType: 'recovery',
+        time: 'Active Recovery', venue: 'Home / Outdoors',
+        title: 'Active Recovery & Mobility',
+        stepGoal: 9000, stepRange: '8,000–10,000 steps',
         checklist: [
-          { id: 'fri_m1', text: 'Thoracic Openers', detail: '2 min — Open upper back & posture after WFH desk week' },
-          { id: 'fri_m2', text: 'Hip Flexor Stretch', detail: '2 min — 60s per side, squeeze glute on kneeling leg' },
-          { id: 'fri_m3', text: 'Wall Calf Stretch', detail: '2 min — Straight & bent-knee holds for ankle mobility' },
-          { id: 'fri_m4', text: 'Shoulder Pass-Throughs', detail: '2 min — Towel or band, slow controlled arcs' }
+          { id: 'fri_c1', title: 'Hit 8,000–10,000 Steps', detail: 'Brisk morning or post-lunch walk to aid fat loss & recovery' },
+          { id: 'fri_c2', title: 'Hip Flexor & Glute Mobility (5 min)', detail: '60s kneeling hip flexor stretch per side + glute bridges' },
+          { id: 'fri_c3', title: 'Shoulder & Thoracic Openers (5 min)', detail: 'Wall slides & band pass-throughs after WFH desk week' }
         ]
       },
       {
-        id: 'sat',
-        dayIndex: 6,
-        abbr: 'Sat',
-        name: 'Saturday',
-        shortLabel: 'Home C',
-        type: 'lifting',
-        tag: 'Weekend',
-        time: 'Flexible Morning',
-        title: 'Home Workout C: Full Body Priority Volume',
-        durationStandard: '40–45 min',
-        durationExpress: '20–25 min',
-        venue: 'Home (Dumbbells / Home Weights)',
-        warmup: '3-min light movement & bodyweight squats.',
-        warmupExpress: '3-min light movement & bodyweight squats. Strict 45–60s rest, priority volume protected.',
-        musclesPrimary: ['quads', 'calves', 'side_delts', 'biceps'],
-        musclesSecondary: ['hamstrings', 'glutes', 'chest', 'core'],
-        musclePills: [
-          { label: 'Quads & Glutes', primary: true },
-          { label: 'Calves', primary: true },
-          { label: 'Side Delts', primary: true },
-          { label: 'Biceps', primary: true },
-          { label: 'Hamstrings', primary: false },
-          { label: 'Chest & Core', primary: false }
+        id: 'sat', jsDay: 6, abbr: 'Sat', name: 'Saturday', badge: 'HOME C', loc: 'Home',
+        type: 'lifting', mealType: 'training',
+        time: 'Flexible Morning', venue: 'Home (Dumbbells / Bands)',
+        title: 'Home C: Full Body Priority Volume',
+        warmup: [
+          '2 min bodyweight squats & lunges',
+          'Shoulder circles & light bicep band curls (1 min)'
         ],
+        musclesPrimary: ['hamstrings', 'glutes', 'chest'],
+        musclesPriority: ['quads', 'calves', 'side_delts', 'biceps'],
         exercises: [
-          {
-            id: 'sat_bss',
-            name: 'Bulgarian Split Squats',
-            sets: 3,
-            repsText: '10–12 / leg',
-            minReps: 10,
-            maxReps: 12,
-            restSec: 90,
-            category: 'compound',
-            priority: true,
-            muscles: 'Quads, Glutes (Priority)',
-            cue: 'Rear foot elevated, slight forward torso lean, drive through front heel.'
-          },
-          {
-            id: 'sat_rdl',
-            name: 'Dumbbell Romanian Deadlifts (RDLs)',
-            sets: 3,
-            repsText: '10–12',
-            minReps: 10,
-            maxReps: 12,
-            restSec: 90,
-            category: 'compound',
-            muscles: 'Hamstrings, Glutes',
-            cue: 'Soft knee bend, push hips straight back, keep dumbbells close to legs.'
-          },
-          {
-            id: 'sat_calf',
-            name: 'Single-Leg Standing Calf Raises',
-            sets: 4,
-            repsText: '12–15 / leg',
-            minReps: 12,
-            maxReps: 15,
-            restSec: 45,
-            category: 'isolation',
-            priority: true,
-            muscles: 'Calves (Priority)',
-            cue: 'Hold a wall/chair for balance, full stretch at bottom, pause at top.'
-          },
-          {
-            id: 'sat_superset_lat',
-            name: 'Superset A: Dumbbell Lateral Raises',
-            sets: 3,
-            repsText: '15–20',
-            minReps: 15,
-            maxReps: 20,
-            restSec: 0,
-            isSuperset: 'A',
-            category: 'isolation',
-            priority: true,
-            muscles: 'Side Delts (Priority)',
-            cue: 'High-rep constant tension, light weight, strict form. Go straight to B.'
-          },
-          {
-            id: 'sat_superset_curls',
-            name: 'Superset B: Dumbbell Curls',
-            sets: 3,
-            repsText: '12–15',
-            minReps: 12,
-            maxReps: 15,
-            restSec: 60,
-            isSuperset: 'B',
-            category: 'isolation',
-            priority: true,
-            muscles: 'Biceps (Priority)',
-            cue: 'Full extension at bottom, hard squeeze at top. Rest 60s after pair.'
-          },
-          {
-            id: 'sat_pushups',
-            name: 'Push-Ups',
-            sets: 3,
-            repsText: 'Near Failure',
-            minReps: null,
-            maxReps: null,
-            restSec: 60,
-            category: 'compound',
-            muscles: 'Chest, Triceps, Core',
-            cue: 'Tight plank body, chest to floor, leave 1–2 reps in reserve on sets 1–2.'
-          }
+          { id: 'sat_bss', name: 'Bulgarian Split Squats', sets: 3, reps: '10–12 / leg', minR: 10, maxR: 12, rest: 90, target: 'Thighs (Priority)', inc: '+2.5 kg', priority: true, cue: 'Rear foot elevated, slight forward torso lean, drive through front heel.' },
+          { id: 'sat_rdl', name: 'Dumbbell Romanian Deadlifts', sets: 3, reps: '10–12', minR: 10, maxR: 12, rest: 90, target: 'Hamstrings / Glutes', inc: '+2.5 kg', priority: false, cue: 'Soft knees, hinge hips straight back, keep dumbbells close to shins.' },
+          { id: 'sat_calf', name: 'Single-Leg Standing Calf Raises', sets: 4, reps: '12–15 / leg', minR: 12, maxR: 15, rest: 45, target: 'Calves (Priority)', inc: '+2.5 kg', priority: true, cue: 'Hold wall for balance, full stretch at bottom, 1s pause at top.' },
+          { id: 'sat_lat', name: 'Superset A: Dumbbell Lateral Raises', sets: 3, reps: '15–20', minR: 15, maxR: 20, rest: 45, isSuperset: 'A', target: 'Shoulders (Priority)', inc: '+1–2 kg', priority: true, cue: 'High-rep constant tension, strict form, go straight to Bicep Curls.' },
+          { id: 'sat_curl', name: 'Superset B: Dumbbell Bicep Curls', sets: 3, reps: '12–15', minR: 12, maxR: 15, rest: 60, isSuperset: 'B', target: 'Biceps (Priority)', inc: '+1–2 kg', priority: true, cue: 'Full extension at bottom, hard squeeze at top. Rest 60s after pair.' },
+          { id: 'sat_pushup', name: 'Push-Ups', sets: 3, reps: 'Near Failure', minR: null, maxR: null, rest: 60, target: 'Chest / Triceps', inc: '', priority: false, cue: 'Tight plank body, chest to floor, leave 1–2 reps in reserve on sets 1–2.' }
         ],
-        expressExercises: [
-          {
-            id: 'sat_bss',
-            name: 'Bulgarian Split Squats',
-            sets: 3,
-            repsText: '10–12 / leg',
-            minReps: 10,
-            maxReps: 12,
-            restSec: 60,
-            category: 'compound',
-            priority: true,
-            muscles: 'Quads, Glutes (Priority)',
-            cue: 'Rear foot elevated, slight forward torso lean, drive through front heel.'
-          },
-          {
-            id: 'sat_calf',
-            name: 'Single-Leg Standing Calf Raises',
-            sets: 3,
-            repsText: '12–15 / leg',
-            minReps: 12,
-            maxReps: 15,
-            restSec: 45,
-            category: 'isolation',
-            priority: true,
-            muscles: 'Calves (Priority)',
-            cue: 'Hold a wall/chair for balance, full stretch at bottom, pause at top.'
-          },
-          {
-            id: 'sat_superset_lat',
-            name: 'Superset A: Dumbbell Lateral Raises',
-            sets: 3,
-            repsText: '15–20',
-            minReps: 15,
-            maxReps: 20,
-            restSec: 0,
-            isSuperset: 'A',
-            category: 'isolation',
-            priority: true,
-            muscles: 'Side Delts (Priority)',
-            cue: 'High-rep constant tension, light weight, strict form. Go straight to B.'
-          },
-          {
-            id: 'sat_superset_curls',
-            name: 'Superset B: Dumbbell Curls',
-            sets: 3,
-            repsText: '12–15',
-            minReps: 12,
-            maxReps: 15,
-            restSec: 45,
-            isSuperset: 'B',
-            category: 'isolation',
-            priority: true,
-            muscles: 'Biceps (Priority)',
-            cue: 'Full extension at bottom, hard squeeze at top. Rest 45s after pair.'
-          }
+        express: [
+          { id: 'sat_bss', name: 'Bulgarian Split Squats', sets: 3, reps: '10–12 / leg', minR: 10, maxR: 12, rest: 60, target: 'Thighs (Priority)', inc: '+2.5 kg', priority: true, cue: 'Strict 45–60s rest, push sets near failure.' },
+          { id: 'sat_lat', name: 'Superset A: Lateral Raises', sets: 3, reps: '15–20', minR: 15, maxR: 20, rest: 0, isSuperset: 'A', target: 'Shoulders (Priority)', inc: '+1–2 kg', priority: true, cue: 'Go straight into Dumbbell Curls.' },
+          { id: 'sat_curl', name: 'Superset B: Dumbbell Curls', sets: 3, reps: '12–15', minR: 12, maxR: 15, rest: 45, isSuperset: 'B', target: 'Biceps (Priority)', inc: '+1–2 kg', priority: true, cue: 'Rest 45s after pair.' },
+          { id: 'sat_calf', name: 'Single-Leg Calf Raises', sets: 3, reps: '12–15 / leg', minR: 12, maxR: 15, rest: 45, target: 'Calves (Priority)', inc: '+2.5 kg', priority: true, cue: 'Full stretch, 1s pause at top.' }
         ]
       },
       {
-        id: 'sun',
-        dayIndex: 0,
-        abbr: 'Sun',
-        name: 'Sunday',
-        shortLabel: 'Rest',
-        type: 'rest',
-        tag: 'Weekend',
-        time: 'Full Recharge',
+        id: 'sun', jsDay: 0, abbr: 'Sun', name: 'Sunday', badge: 'REST', loc: 'Family',
+        type: 'rest', mealType: 'recovery',
+        time: 'Full Rest & Family Day', venue: 'Home / Family Walk',
         title: 'Full Rest & Recharge',
-        venue: 'Home / Family Walk',
-        stepGoal: '8,000–10,000 steps',
-        summary: 'Full nervous system & muscle recovery ahead of Monday 7:00 AM Gym A. Stay close to ~150g halal protein.',
-        checklistTitle: 'Sunday Prep & Recovery Anchors',
+        stepGoal: 7000, stepRange: '6,000–8,000 steps',
         checklist: [
-          { id: 'sun_r1', text: 'Family Walk / Light Steps', detail: 'Target 8,000–10,000 relaxed steps outdoors' },
-          { id: 'sun_r2', text: 'Halal Protein Anchor (~150g)', detail: 'Saturday REWE shop covers Sunday + Monday morning' },
-          { id: 'sun_r3', text: 'Gym Bag & Clothes Ready', detail: 'Zero-friction start for Monday 7:00 AM Gym A' },
-          { id: 'sun_r4', text: 'Lights Out by 11:00 PM', detail: '7.5h sleep window (11:00 PM – 6:30 AM)' }
+          { id: 'sun_c1', title: '6,000–8,000 Light Family Walk', detail: 'Relaxed outdoor steps — zero intensity stress' },
+          { id: 'sun_c2', title: 'Hit ~150g Halal Protein Anchor', detail: 'Covered by Saturday REWE + Halal Butcher run' },
+          { id: 'sun_c3', title: 'Prep Gym Bag for Monday 7:00 AM', detail: 'Clothes & shoes ready so Monday Gym A is automatic' }
         ]
       }
     ];
 
     // =========================================================================
-    // 2. STATE & LOCAL STORAGE
+    // 2. MASTER DATA: 100% HALAL MEAL TEMPLATES + 1-TAP MACRO-MATCHED SWAPS
     // =========================================================================
-    const STORAGE_KEY = 'recompos_training_hub_v1';
+    const MEAL_PLANS = {
+      training: [
+        {
+          id: 'pre', time: '6:40 AM (or 30m pre-Home C)', label: 'Pre-Workout Fuel', tag: 'Quick Energy',
+          options: [
+            { title: 'Espresso + 1 Banana', kcal: 110, p: 1, c: 28, f: 0 },
+            { title: 'Espresso + 3 Medjool Dates', kcal: 120, p: 1, c: 30, f: 0 },
+            { title: 'Espresso + 1 Orange + 1 Rice Cake', kcal: 105, p: 2, c: 25, f: 0 }
+          ]
+        },
+        {
+          id: 'bkf', time: '8:30 AM', label: 'Breakfast', tag: 'Measured Butter 5g',
+          options: [
+            { title: '3 Eggs (5g butter) + 2 slices Sourdough/Whole-Grain Bread + Tomato + Harissa', kcal: 555, p: 30, c: 52, f: 23 },
+            { title: '3 Eggs (5g butter) + 200g Cooked Basmati Rice + Tomato + Harissa', kcal: 560, p: 26, c: 58, f: 22 },
+            { title: '3 Eggs (5g butter) + 300g Roasted Potatoes + Tomato + Harissa', kcal: 545, p: 27, c: 54, f: 22 }
+          ]
+        },
+        {
+          id: 'lun', time: '1:00 PM', label: 'Lunch', tag: 'High Protein',
+          options: [
+            { title: '200g Halal Chicken Breast (5g olive oil) + 2 slices Bread + ½ Avocado + Tomato + Harissa', kcal: 660, p: 56, c: 56, f: 21 },
+            { title: '200g Lean Halal Beef/Turkey (5g olive oil) + 2 slices Bread + ½ Avocado + Tomato', kcal: 675, p: 54, c: 56, f: 23 },
+            { title: '200g Halal Chicken Breast (5g olive oil) + 200g Basmati Rice + ½ Avocado + Harissa', kcal: 665, p: 54, c: 60, f: 20 }
+          ]
+        },
+        {
+          id: 'snk', time: '4:30 PM', label: 'Afternoon Snack', tag: 'Measured PB 15g',
+          options: [
+            { title: '250g Skyr Natur + 1 Mango + 15g 100% Peanut Butter', kcal: 375, p: 33, c: 43, f: 9 },
+            { title: '250g 2% Greek Yogurt + 1 Banana + 15g 100% Peanut Butter', kcal: 385, p: 29, c: 42, f: 11 },
+            { title: '250g Skyr Natur + 150g Mixed Berries + 15g 100% Peanut Butter', kcal: 335, p: 33, c: 31, f: 9 }
+          ]
+        },
+        {
+          id: 'din', time: '7:30 PM', label: 'Dinner', tag: 'Measured Oil 10g',
+          options: [
+            { title: '1 can Tuna in own juice (150g) + 10g Olive Oil + 1.5 slices Bread + Tomatoes/Greens + 1 Orange', kcal: 510, p: 46, c: 57, f: 13 },
+            { title: '180g Halal Chicken Breast + 10g Olive Oil + 1.5 slices Bread + Greens + 1 Orange', kcal: 525, p: 49, c: 57, f: 14 },
+            { title: '150g Grilled Salmon + 1.5 slices Bread + Tomatoes/Greens + 1 Orange (skip extra oil)', kcal: 520, p: 38, c: 57, f: 16 }
+          ]
+        }
+      ],
+      office: [
+        {
+          id: 'bkf', time: '7:15 AM', label: 'Breakfast', tag: 'Measured Butter 5g',
+          options: [
+            { title: '3 Eggs (5g butter) + 2 slices Sourdough Bread + Tomato + Harissa + Espresso', kcal: 560, p: 30, c: 53, f: 23 },
+            { title: '3 Eggs (5g butter) + 300g Roasted Potatoes + Tomato + Harissa + Espresso', kcal: 550, p: 27, c: 54, f: 22 }
+          ]
+        },
+        {
+          id: 'lun', time: '12:30 PM', label: 'Office Lunch', tag: 'Office-Safe • No Fish Smell',
+          prepTip: 'Pan-sear 200g halal chicken breast the night before in 5g olive oil so your office lunch is grab-and-go.',
+          options: [
+            { title: '200g Halal Chicken Breast (pre-seared, 5g oil) + 2 slices Bread + ½ Avocado + Tomato + Harissa', kcal: 660, p: 56, c: 56, f: 21 },
+            { title: '200g Lean Halal Beef Strips (5g oil) + 2 slices Bread + ½ Avocado + Tomato + Harissa', kcal: 675, p: 54, c: 56, f: 23 },
+            { title: '200g Halal Chicken Breast (5g oil) + 200g Basmati Rice + ½ Avocado + Harissa', kcal: 665, p: 54, c: 60, f: 20 }
+          ]
+        },
+        {
+          id: 'snk', time: '4:30 PM', label: 'Afternoon Snack', tag: 'Measured PB 15g',
+          options: [
+            { title: '250g Skyr Natur + 1 Banana + 15g 100% Peanut Butter', kcal: 360, p: 33, c: 40, f: 9 },
+            { title: '250g 2% Greek Yogurt + 1 Mango + 15g 100% Peanut Butter', kcal: 380, p: 29, c: 44, f: 11 },
+            { title: '250g Skyr Natur + 150g Berries + 15g 100% Peanut Butter', kcal: 335, p: 33, c: 31, f: 9 }
+          ]
+        },
+        {
+          id: 'din', time: '7:00 PM', label: 'Pre-Bike Dinner', tag: 'Measured Oil 10g',
+          options: [
+            { title: '1 can Tuna in own juice (150g) + 10g Olive Oil + 2 slices Bread + Tomatoes/Greens + 1 Orange', kcal: 585, p: 48, c: 70, f: 14 },
+            { title: '180g Halal Chicken Breast + 10g Olive Oil + 2 slices Bread + Tomatoes/Greens + 1 Orange', kcal: 600, p: 51, c: 70, f: 15 },
+            { title: '150g Grilled Salmon + 2 slices Bread + Tomatoes/Greens + 1 Orange (skip extra oil)', kcal: 595, p: 40, c: 70, f: 17 }
+          ]
+        }
+      ],
+      recovery: [
+        {
+          id: 'bkf', time: '8:00 AM', label: 'Breakfast', tag: 'Measured Butter 5g',
+          options: [
+            { title: '3 Eggs (5g butter) + 2 slices Bread + ½ Avocado + Tomato + Harissa + Espresso', kcal: 680, p: 31, c: 59, f: 34 },
+            { title: '3 Eggs (5g butter) + 300g Roasted Potatoes + ½ Avocado + Tomato + Harissa', kcal: 670, p: 28, c: 60, f: 33 }
+          ]
+        },
+        {
+          id: 'lun', time: '1:00 PM', label: 'Lunch', tag: 'Measured Oil 10g',
+          options: [
+            { title: '1 can Tuna in own juice (150g) + 10g Olive Oil + 2 slices Bread + Tomatoes + Harissa + 1 Orange', kcal: 585, p: 48, c: 70, f: 14 },
+            { title: '180g Halal Chicken Breast + 10g Olive Oil + 2 slices Bread + Tomatoes + Harissa + 1 Orange', kcal: 600, p: 51, c: 70, f: 15 }
+          ]
+        },
+        {
+          id: 'snk', time: '4:30 PM', label: 'Afternoon Snack', tag: 'Measured PB 15g',
+          options: [
+            { title: '250g Skyr Natur + 1 Mango + 15g 100% Peanut Butter', kcal: 375, p: 33, c: 43, f: 9 },
+            { title: '250g 2% Greek Yogurt + 1 Banana + 15g 100% Peanut Butter', kcal: 385, p: 29, c: 42, f: 11 }
+          ]
+        },
+        {
+          id: 'din', time: '7:30 PM', label: 'Dinner', tag: 'Lean Halal Protein',
+          options: [
+            { title: '200g Halal Chicken Breast (5g olive oil) + 1.5 slices Bread + Roasted Tomatoes & Greens', kcal: 490, p: 52, c: 44, f: 10 },
+            { title: '200g Lean Halal Beef/Turkey (5g olive oil) + 200g Basmati Rice + Roasted Tomatoes & Greens', kcal: 515, p: 50, c: 48, f: 12 }
+          ]
+        }
+      ]
+    };
+
+    // =========================================================================
+    // 3. STATE & PERSISTENCE (localStorage)
+    // =========================================================================
+    const STORE_KEY = 'recompos_hub_v2';
 
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        const raw = localStorage.getItem(STORE_KEY);
         if (raw) return JSON.parse(raw);
-      } catch (e) {
-        console.warn('LocalStorage unavailable:', e);
-      }
+      } catch (e) {}
       return {
-        modes: { mon: 'standard', wed: 'standard', sat: 'standard' },
-        sets: {},        // { [exerciseId]: [ { weight: '', reps: '', done: false }, ... ] }
-        cardioDone: {},  // { tue: false, thu: false }
-        checklist: {},   // { fri_m1: false, ... }
-        soundEnabled: true
+        modes: { mon: 'full', wed: 'full', sat: 'full' },
+        sets: {},          // { exId: [{ w, r, done }, ...] }
+        warmups: {},       // { mon_0: true }
+        cardioDone: {},    // { tue: false, thu: false }
+        restChecks: {},    // { fri_c1: false }
+        mealsEaten: {},    // { mon_bkf: true }
+        mealSwaps: {},     // { mon_bkf: 0 }
+        water: {},         // { mon: 0..10 }
+        espresso: {},      // { mon: 1 }
+        shopChecks: {},    // { itemKey: true }
+        checkins: [
+          { date: new Date().toISOString().slice(0, 10), weight: 76.0, waist: 86.0 }
+        ]
       };
     }
 
-    let appState = loadState();
-    let currentView = 'daily';
-    const todayJsIndex = new Date().getDay(); // 0=Sun, 1=Mon...
-    let selectedDayIdx = TRAINING_PLAN.findIndex(d => d.dayIndex === todayJsIndex);
-    if (selectedDayIdx === -1) selectedDayIdx = 0;
-
-    // Cardio timer state (per-session in memory)
-    let cardioTimer = {
-      running: false,
-      totalSec: 25 * 60,
-      remainingSec: 25 * 60,
-      mode: 25, // 25 or 15
-      intervalId: null
-    };
-
-    // Floating Rest Timer state
-    let restTimer = {
-      active: false,
-      totalSec: 90,
-      remainingSec: 90,
-      intervalId: null,
-      label: 'Recover for next set'
-    };
-
+    let state = loadState();
     function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
-      } catch (e) {
-        console.warn('Could not save state:', e);
-      }
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
     }
 
+    // Current Navigation State
+    const todayJs = new Date().getDay();
+    let selectedDayIdx = DAYS.findIndex(d => d.jsDay === todayJs);
+    if (selectedDayIdx < 0) selectedDayIdx = 0;
+    let activeTab = 'workout'; // 'workout' | 'food' | 'shop' | 'recomp'
+    let showFatTip = false;
+    let forceSatShop = false;
+
+    // Cardio Timer State (In-Memory)
+    let cardio = { running: false, mode: 25, total: 1500, rem: 1500, id: null };
+    // Floating Rest Timer State
+    let rest = { active: false, total: 90, rem: 90, label: '', id: null };
+
     // =========================================================================
-    // 3. WEB AUDIO CHIME (No External URLs)
+    // 4. UTILITIES (Audio Chime, Toast, Formatting, Completion)
     // =========================================================================
+    function fmtTime(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+    }
+
     function playChime() {
-      if (!appState.soundEnabled) return;
       try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        const ctx = new AudioCtx();
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        const ctx = new Ctx();
         const now = ctx.currentTime;
-        const freqs = [587.33, 880]; // D5 -> A5 crisp athletic chime
-        freqs.forEach((freq, i) => {
+        [587.33, 880].forEach((freq, i) => {
           const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
+          const g = ctx.createGain();
           osc.type = 'sine';
-          osc.frequency.setValueAtTime(freq, now + i * 0.12);
-          gain.gain.setValueAtTime(0.001, now + i * 0.12);
-          gain.gain.exponentialRampToValueAtTime(0.18, now + i * 0.12 + 0.02);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.12 + 0.35);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(now + i * 0.12);
-          osc.stop(now + i * 0.12 + 0.36);
+          osc.frequency.setValueAtTime(freq, now + i * 0.13);
+          g.gain.setValueAtTime(0.001, now + i * 0.13);
+          g.gain.exponentialRampToValueAtTime(0.18, now + i * 0.13 + 0.02);
+          g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.13 + 0.34);
+          osc.connect(g);
+          g.connect(ctx.destination);
+          osc.start(now + i * 0.13);
+          osc.stop(now + i * 0.13 + 0.35);
         });
-      } catch (e) {
-        // Ignore if audio context blocked
-      }
+      } catch (e) {}
     }
 
-    // =========================================================================
-    // 4. HELPER FUNCTIONS
-    // =========================================================================
-    function formatMMSS(seconds) {
-      const s = Math.max(0, Math.floor(seconds));
-      const m = Math.floor(s / 60);
-      const rem = s % 60;
-      return `${String(m).padStart(2, '0')}:${String(rem).padStart(2, '0')}`;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove('show'), 2300);
     }
 
-    function showToast(message) {
-      const box = document.getElementById('toast-box');
-      const txt = document.getElementById('toast-text');
-      txt.textContent = message;
-      box.classList.remove('-translate-y-8', 'opacity-0', 'pointer-events-none');
-      clearTimeout(box._timeout);
-      box._timeout = setTimeout(() => {
-        box.classList.add('-translate-y-8', 'opacity-0', 'pointer-events-none');
-      }, 2400);
-    }
-
-    function getExercisesForDay(day) {
+    function getExercises(day) {
       if (day.type !== 'lifting') return [];
-      const mode = appState.modes[day.id] || 'standard';
-      return mode === 'express' ? day.expressExercises : day.exercises;
+      return (state.modes[day.id] === 'express') ? day.express : day.exercises;
     }
 
-    function ensureSetArray(ex) {
-      if (!appState.sets[ex.id]) {
-        appState.sets[ex.id] = Array.from({ length: ex.sets }, () => ({
-          weight: '',
-          reps: '',
-          done: false
-        }));
-      } else if (appState.sets[ex.id].length < ex.sets) {
-        while (appState.sets[ex.id].length < ex.sets) {
-          appState.sets[ex.id].push({ weight: '', reps: '', done: false });
-        }
+    function ensureSets(ex) {
+      if (!state.sets[ex.id]) {
+        state.sets[ex.id] = Array.from({ length: ex.sets }, () => ({ w: '', r: '', done: false }));
       }
-      return appState.sets[ex.id];
+      while (state.sets[ex.id].length < ex.sets) {
+        state.sets[ex.id].push({ w: '', r: '', done: false });
+      }
+      return state.sets[ex.id];
     }
 
-    function getDayCompletion(day) {
+    function getWorkoutPct(day) {
       if (day.type === 'lifting') {
-        const exList = getExercisesForDay(day);
-        let total = 0;
-        let done = 0;
-        exList.forEach(ex => {
-          const arr = ensureSetArray(ex);
+        const list = getExercises(day);
+        let tot = 0, done = 0;
+        list.forEach(ex => {
+          const arr = ensureSets(ex);
           for (let i = 0; i < ex.sets; i++) {
-            total++;
+            tot++;
             if (arr[i] && arr[i].done) done++;
           }
         });
-        return total === 0 ? 0 : Math.round((done / total) * 100);
+        return tot ? Math.round((done / tot) * 100) : 0;
       }
-      if (day.type === 'cardio') {
-        return appState.cardioDone[day.id] ? 100 : 0;
-      }
+      if (day.type === 'cardio') return state.cardioDone[day.id] ? 100 : 0;
       if (day.type === 'rest') {
         const items = day.checklist || [];
-        if (!items.length) return 0;
-        const done = items.filter(item => appState.checklist[item.id]).length;
-        return Math.round((done / items.length) * 100);
+        const done = items.filter(c => state.restChecks[c.id]).length;
+        return items.length ? Math.round((done / items.length) * 100) : 0;
       }
       return 0;
     }
 
-    // Automatic Double Progression Engine
-    function evaluateProgression(ex) {
-      if (!ex.minReps || !ex.maxReps) return null;
-      const arr = ensureSetArray(ex).slice(0, ex.sets);
-      let allHitTop = true;
-      let maxWeight = 0;
+    function getFoodPct(day) {
+      const meals = MEAL_PLANS[day.mealType] || [];
+      if (!meals.length) return 0;
+      const done = meals.filter(m => state.mealsEaten[`${day.id}_${m.id}`]).length;
+      return Math.round((done / meals.length) * 100);
+    }
 
+    function getCombinedPct(day) {
+      return Math.round((getWorkoutPct(day) + getFoodPct(day)) / 2);
+    }
+
+    function checkDoubleProgression(ex) {
+      if (!ex.minR || !ex.maxR) return null;
+      const arr = ensureSets(ex).slice(0, ex.sets);
       for (let i = 0; i < arr.length; i++) {
-        const w = parseFloat(arr[i].weight);
-        const r = parseFloat(arr[i].reps);
-        if (isNaN(w) || w <= 0 || isNaN(r) || r < ex.maxReps) {
-          allHitTop = false;
-          break;
-        }
-        if (w > maxWeight) maxWeight = w;
+        const r = parseFloat(arr[i].r);
+        if (isNaN(r) || r < ex.maxR) return null;
       }
-
-      if (!allHitTop) return null;
-
-      const isCompound = ex.category === 'compound';
-      const incText = isCompound ? '+2.5 to +5 kg' : '+1 to +2 kg';
-      const suggestedWeight = isCompound ? (maxWeight + 2.5) : (maxWeight + 1);
-      return {
-        incText,
-        suggestedWeight,
-        resetReps: ex.minReps
-      };
+      return `Level Up! Next week target: ${ex.inc || '+2.5 kg'} & reset to ${ex.minR} reps.`;
     }
 
     // =========================================================================
-    // 5. INLINE SVG ICONS & ANATOMICAL MUSCLE MAP
+    // 5. ANATOMICAL FRONT + BACK SVG MUSCLE MAP
     // =========================================================================
-    function getSessionIconSVG(type, classes = 'w-4 h-4') {
-      if (type === 'lifting') {
-        return `<svg class="${classes}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M6.5 6.5h2v11h-2zM15.5 6.5h2v11h-2zM3.5 9h3v6h-3zM17.5 9h3v6h-3zM8.5 12h7" />
-        </svg>`;
-      }
-      if (type === 'cardio') {
-        return `<svg class="${classes}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-          <circle cx="5.5" cy="17.5" r="3.5" />
-          <circle cx="18.5" cy="17.5" r="3.5" />
-          <path stroke-linecap="round" stroke-linejoin="round" d="M15 6a1 1 0 100-2 1 1 0 000 2zm-3 11.5V14l-3-3 4-3 2 3h2" />
-        </svg>`;
-      }
-      return `<svg class="${classes}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
-      </svg>`;
-    }
-
-    function renderMuscleMapSVG(primaryList = [], secondaryList = []) {
-      const cls = (key) => {
-        if (primaryList.includes(key)) return 'muscle-primary';
-        if (secondaryList.includes(key)) return 'muscle-secondary';
+    function renderMuscleSVG(primary = [], priority = []) {
+      const cls = (k) => {
+        if (priority.includes(k)) return 'muscle-priority';
+        if (primary.includes(k)) return 'muscle-primary';
         return 'muscle-inactive';
       };
 
       return `
-        <div class="flex items-center justify-center gap-4 sm:gap-8 py-2">
-          <!-- FRONT VIEW -->
-          <div class="flex flex-col items-center">
-            <svg viewBox="0 0 140 245" class="w-28 sm:w-32 h-auto">
-              <!-- Head & Neck -->
-              <circle cx="70" cy="20" r="12" fill="#1E293B" />
-              <rect x="64" y="32" width="12" height="10" rx="4" fill="#1E293B" />
-              <!-- Shoulders (Front & Side Delts) -->
-              <ellipse cx="42" cy="52" rx="11" ry="13" class="${cls('side_delts')}" />
-              <ellipse cx="98" cy="52" rx="11" ry="13" class="${cls('side_delts')}" />
-              <circle cx="48" cy="50" r="7" class="${cls('front_delts')}" />
-              <circle cx="92" cy="50" r="7" class="${cls('front_delts')}" />
-              <!-- Chest -->
-              <path d="M49 45 Q70 43 91 45 L88 68 Q70 72 52 68 Z" class="${cls('chest')}" />
-              <!-- Biceps -->
-              <rect x="31" y="65" width="12" height="28" rx="6" class="${cls('biceps')}" />
-              <rect x="97" y="65" width="12" height="28" rx="6" class="${cls('biceps')}" />
-              <!-- Forearms -->
-              <rect x="28" y="95" width="10" height="30" rx="5" fill="#1E293B" />
-              <rect x="102" y="95" width="10" height="30" rx="5" fill="#1E293B" />
-              <!-- Core / Abs -->
-              <rect x="54" y="72" width="32" height="44" rx="7" class="${cls('core')}" />
-              <!-- Pelvis -->
-              <path d="M51 118 L89 118 L84 134 L56 134 Z" fill="#1E293B" />
-              <!-- Quads -->
-              <path d="M51 132 L68 132 L65 184 L50 184 Z" rx="6" class="${cls('quads')}" />
-              <path d="M72 132 L89 132 L90 184 L75 184 Z" rx="6" class="${cls('quads')}" />
-              <!-- Calves (Front Tibialis / Lower Leg) -->
-              <rect x="52" y="189" width="12" height="42" rx="6" class="${cls('calves')}" />
-              <rect x="76" y="189" width="12" height="42" rx="6" class="${cls('calves')}" />
+        <div class="muscle-svgs">
+          <div style="text-align:center;">
+            <svg width="96" height="168" viewBox="0 0 140 245">
+              <circle cx="70" cy="20" r="12" fill="#1e293b"/>
+              <rect x="64" y="32" width="12" height="10" rx="4" fill="#1e293b"/>
+              <ellipse cx="42" cy="52" rx="11" ry="13" class="${cls('side_delts')}"/>
+              <ellipse cx="98" cy="52" rx="11" ry="13" class="${cls('side_delts')}"/>
+              <circle cx="48" cy="50" r="7" class="${cls('front_delts')}"/>
+              <circle cx="92" cy="50" r="7" class="${cls('front_delts')}"/>
+              <path d="M49 45 Q70 43 91 45 L88 68 Q70 72 52 68 Z" class="${cls('chest')}"/>
+              <rect x="31" y="65" width="12" height="28" rx="6" class="${cls('biceps')}"/>
+              <rect x="97" y="65" width="12" height="28" rx="6" class="${cls('biceps')}"/>
+              <rect x="28" y="95" width="10" height="30" rx="5" fill="#1e293b"/>
+              <rect x="102" y="95" width="10" height="30" rx="5" fill="#1e293b"/>
+              <rect x="54" y="72" width="32" height="44" rx="7" class="${cls('core')}"/>
+              <path d="M51 118 L89 118 L84 134 L56 134 Z" fill="#1e293b"/>
+              <path d="M51 132 L68 132 L65 184 L50 184 Z" class="${cls('quads')}"/>
+              <path d="M72 132 L89 132 L90 184 L75 184 Z" class="${cls('quads')}"/>
+              <rect x="52" y="189" width="12" height="42" rx="6" class="${cls('calves')}"/>
+              <rect x="76" y="189" width="12" height="42" rx="6" class="${cls('calves')}"/>
             </svg>
-            <span class="text-[10px] font-bold uppercase tracking-widest text-slate-500 mt-1">Front</span>
+            <div style="font-size:9px;font-weight:800;color:var(--text-dim);letter-spacing:0.08em;text-transform:uppercase;">Front</div>
           </div>
-
-          <!-- BACK VIEW -->
-          <div class="flex flex-col items-center">
-            <svg viewBox="0 0 140 245" class="w-28 sm:w-32 h-auto">
-              <!-- Head & Neck -->
-              <circle cx="70" cy="20" r="12" fill="#1E293B" />
-              <rect x="64" y="32" width="12" height="10" rx="4" fill="#1E293B" />
-              <!-- Rear/Side Delts -->
-              <ellipse cx="42" cy="52" rx="11" ry="13" class="${cls('side_delts')}" />
-              <ellipse cx="98" cy="52" rx="11" ry="13" class="${cls('side_delts')}" />
-              <!-- Upper Back & Lats -->
-              <path d="M48 44 L92 44 L86 96 L54 96 Z" class="${cls('back')}" />
-              <!-- Triceps / Arms -->
-              <rect x="31" y="65" width="12" height="28" rx="6" fill="#1E293B" />
-              <rect x="97" y="65" width="12" height="28" rx="6" fill="#1E293B" />
-              <!-- Forearms -->
-              <rect x="28" y="95" width="10" height="30" rx="5" fill="#1E293B" />
-              <rect x="102" y="95" width="10" height="30" rx="5" fill="#1E293B" />
-              <!-- Lower Back -->
-              <rect x="56" y="98" width="28" height="16" rx="4" fill="#1E293B" />
-              <!-- Glutes -->
-              <ellipse cx="59" cy="126" rx="12" ry="13" class="${cls('glutes')}" />
-              <ellipse cx="81" cy="126" rx="12" ry="13" class="${cls('glutes')}" />
-              <!-- Hamstrings -->
-              <rect x="50" y="140" width="16" height="44" rx="7" class="${cls('hamstrings')}" />
-              <rect x="74" y="140" width="16" height="44" rx="7" class="${cls('hamstrings')}" />
-              <!-- Calves -->
-              <ellipse cx="58" cy="208" rx="8" ry="20" class="${cls('calves')}" />
-              <ellipse cx="82" cy="208" rx="8" ry="20" class="${cls('calves')}" />
+          <div style="text-align:center;">
+            <svg width="96" height="168" viewBox="0 0 140 245">
+              <circle cx="70" cy="20" r="12" fill="#1e293b"/>
+              <rect x="64" y="32" width="12" height="10" rx="4" fill="#1e293b"/>
+              <ellipse cx="42" cy="52" rx="11" ry="13" class="${cls('side_delts')}"/>
+              <ellipse cx="98" cy="52" rx="11" ry="13" class="${cls('side_delts')}"/>
+              <path d="M48 44 L92 44 L86 96 L54 96 Z" class="${cls('back')}"/>
+              <rect x="31" y="65" width="12" height="28" rx="6" fill="#1e293b"/>
+              <rect x="97" y="65" width="12" height="28" rx="6" fill="#1e293b"/>
+              <rect x="28" y="95" width="10" height="30" rx="5" fill="#1e293b"/>
+              <rect x="102" y="95" width="10" height="30" rx="5" fill="#1e293b"/>
+              <rect x="56" y="98" width="28" height="16" rx="4" fill="#1e293b"/>
+              <ellipse cx="59" cy="126" rx="12" ry="13" class="${cls('glutes')}"/>
+              <ellipse cx="81" cy="126" rx="12" ry="13" class="${cls('glutes')}"/>
+              <rect x="50" y="140" width="16" height="44" rx="7" class="${cls('hamstrings')}"/>
+              <rect x="74" y="140" width="16" height="44" rx="7" class="${cls('hamstrings')}"/>
+              <ellipse cx="58" cy="208" rx="8" ry="20" class="${cls('calves')}"/>
+              <ellipse cx="82" cy="208" rx="8" ry="20" class="${cls('calves')}"/>
             </svg>
-            <span class="text-[10px] font-bold uppercase tracking-widest text-slate-500 mt-1">Back</span>
+            <div style="font-size:9px;font-weight:800;color:var(--text-dim);letter-spacing:0.08em;text-transform:uppercase;">Back</div>
           </div>
+        </div>
+        <div style="display:flex;gap:12px;margin-top:8px;font-size:10px;color:var(--text-muted);font-weight:600;">
+          <span style="display:flex;align-items:center;gap:4px;"><span style="width:8px;height:8px;border-radius:99px;background:var(--amber);"></span>Priority Zone</span>
+          <span style="display:flex;align-items:center;gap:4px;"><span style="width:8px;height:8px;border-radius:99px;background:var(--emerald);"></span>Primary Focus</span>
         </div>
       `;
     }
 
     // =========================================================================
-    // 6. RENDER WEEK STRIP
+    // 6. RENDER STICKY 7-DAY STRIP
     // =========================================================================
     function renderWeekStrip() {
       const strip = document.getElementById('week-strip');
-      strip.innerHTML = TRAINING_PLAN.map((day, idx) => {
-        const isSelected = idx === selectedDayIdx;
-        const isToday = day.dayIndex === todayJsIndex;
-        const pct = getDayCompletion(day);
-        const circ = 2 * Math.PI * 10; // r=10 -> 62.83
+      const circ = 2 * Math.PI * 10; // 62.83
+      strip.innerHTML = DAYS.map((d, idx) => {
+        const active = idx === selectedDayIdx;
+        const isToday = d.jsDay === todayJs;
+        const pct = getCombinedPct(d);
         const offset = circ - (pct / 100) * circ;
-
-        let accentColor = '#A3E635';
-        if (day.type === 'cardio') accentColor = '#38BDF8';
-        if (day.type === 'rest') accentColor = '#94A3B8';
-        if (pct === 100) accentColor = '#10B981';
-
-        const activeBorder = isSelected
-          ? (day.type === 'cardio' ? 'border-cyanAccent bg-cyanAccent/10' : day.type === 'rest' ? 'border-slate-400 bg-slate-800/80' : 'border-limeAccent bg-limeAccent/10')
-          : 'border-cardBorder bg-card hover:border-slate-700';
+        const ringColor = pct === 100 ? '#10b981' : d.type === 'cardio' ? '#38bdf8' : d.type === 'rest' ? '#a78bfa' : '#10b981';
 
         return `
-          <button onclick="selectDay(${idx})" class="relative flex flex-col items-center justify-between p-2 rounded-xl border transition-all duration-200 ${activeBorder} min-w-[46px]">
-            ${isToday ? `<span class="absolute -top-2 left-1/2 -translate-x-1/2 px-1.5 py-0.5 rounded-full bg-limeAccent text-obsidian text-[8px] font-extrabold tracking-wider uppercase shadow">TODAY</span>` : ''}
-            <span class="text-[11px] font-bold ${isSelected ? 'text-white' : 'text-slate-400'}">${day.abbr}</span>
-
-            <!-- Circular Completion Ring + Icon -->
-            <div class="relative w-7 h-7 my-1 flex items-center justify-center">
-              <svg class="w-7 h-7 -rotate-90" viewBox="0 0 24 24">
-                <circle cx="12" cy="12" r="10" fill="none" stroke="#1F2937" stroke-width="2" />
-                <circle cx="12" cy="12" r="10" fill="none" stroke="${accentColor}" stroke-width="2" stroke-linecap="round" stroke-dasharray="${circ}" stroke-dashoffset="${offset}" />
+          <button class="day-pill ${active ? 'active ' + d.type : ''}" onclick="selectDay(${idx})">
+            ${isToday ? '<span class="today-dot">Today</span>' : ''}
+            <span class="day-abbr">${d.abbr}</span>
+            <div class="day-ring-wrap">
+              <svg width="26" height="26" viewBox="0 0 24 24" style="transform:rotate(-90deg);">
+                <circle cx="12" cy="12" r="10" fill="none" stroke="#1e293b" stroke-width="2.3"/>
+                <circle cx="12" cy="12" r="10" fill="none" stroke="${ringColor}" stroke-width="2.3" stroke-linecap="round" stroke-dasharray="${circ}" stroke-dashoffset="${offset}"/>
               </svg>
-              <div class="absolute ${pct === 100 ? 'text-emeraldAccent' : isSelected ? 'text-white' : 'text-slate-400'}">
-                ${pct === 100
-                  ? `<svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>`
-                  : getSessionIconSVG(day.type, 'w-3.5 h-3.5')
-                }
-              </div>
+              <span class="day-ring-pct tabular">${pct === 100 ? '✓' : pct}</span>
             </div>
-
-            <span class="text-[10px] font-semibold truncate max-w-full ${isSelected ? 'text-white' : 'text-slate-300'}">${day.shortLabel}</span>
-            <span class="text-[9px] text-slate-500 font-medium hidden sm:block">${day.tag}</span>
+            <span class="day-badge">${d.badge}</span>
+            <span class="day-loc">${d.loc}</span>
           </button>
         `;
       }).join('');
     }
 
     // =========================================================================
-    // 7. RENDER DAILY CONTENT
+    // 7. TAB 1: WORKOUT VIEW
     // =========================================================================
-    function renderDayContent() {
-      const day = TRAINING_PLAN[selectedDayIdx];
-      const container = document.getElementById('day-content');
-
+    function renderWorkoutTab(day) {
       if (day.type === 'lifting') {
-        container.innerHTML = renderLiftingDay(day);
-      } else if (day.type === 'cardio') {
-        container.innerHTML = renderCardioDay(day);
-      } else {
-        container.innerHTML = renderRestDay(day);
-      }
-    }
+        const isExp = state.modes[day.id] === 'express';
+        const list = getExercises(day);
+        const pct = getWorkoutPct(day);
 
-    function renderLiftingDay(day) {
-      const mode = appState.modes[day.id] || 'standard';
-      const isExpress = mode === 'express';
-      const exercises = getExercisesForDay(day);
-      const pct = getDayCompletion(day);
-
-      return `
-        <!-- Hero Card: Session Header + Muscle Map -->
-        <div class="bg-card border border-cardBorder rounded-2xl p-4 sm:p-5 shadow-lg">
-          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-            <!-- Left Info -->
-            <div class="space-y-2.5 flex-1">
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="px-2.5 py-1 rounded-lg bg-limeAccent/15 text-limeAccent text-xs font-bold">${day.time}</span>
-                <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-semibold">${day.tag} Day</span>
-                <span class="px-2.5 py-1 rounded-lg ${isExpress ? 'bg-amberAccent/15 text-amberAccent' : 'bg-slate-800 text-slate-300'} text-xs font-semibold">
-                  ${isExpress ? day.durationExpress : day.durationStandard}
-                </span>
-              </div>
-              <h2 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight">${day.title}</h2>
-              <p class="text-xs sm:text-sm text-slate-400 flex items-center gap-1.5">
-                <svg class="w-4 h-4 text-slate-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                </svg>
-                <span>${day.venue}</span>
-              </p>
-
-              <!-- Muscle Pills -->
-              <div class="flex flex-wrap gap-1.5 pt-1">
-                ${day.musclePills.map(m => `
-                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${m.primary
-                    ? 'bg-limeAccent/15 border-limeAccent/40 text-limeAccent'
-                    : 'bg-cyanAccent/10 border-cyanAccent/30 text-cyanAccent'}">
-                    ${m.label}
-                  </span>
-                `).join('')}
-              </div>
-
-              <!-- Warm-up Box -->
-              <div class="mt-3 p-3 rounded-xl bg-obsidian/70 border border-cardBorder text-xs text-slate-300">
-                <span class="font-bold text-white uppercase tracking-wider text-[10px] block mb-0.5">Warm-Up Protocol</span>
-                ${isExpress ? day.warmupExpress : day.warmup}
-              </div>
-            </div>
-
-            <!-- Right Visual: Anatomical Muscle Map -->
-            <div class="bg-obsidian/60 border border-cardBorder rounded-2xl p-3 sm:px-6 flex flex-col items-center justify-center shrink-0">
-              ${renderMuscleMapSVG(day.musclesPrimary, day.musclesSecondary)}
-              <div class="flex items-center gap-3 mt-1 text-[10px] text-slate-400">
-                <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-limeAccent"></span>Primary</span>
-                <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-cyanAccent/70"></span>Secondary</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Session Progress Bar -->
-          <div class="mt-5 pt-4 border-t border-cardBorder">
-            <div class="flex items-center justify-between text-xs mb-1.5">
-              <span class="font-semibold text-slate-300">Session Progress</span>
-              <span class="font-bold tabular-nums ${pct === 100 ? 'text-emeraldAccent' : 'text-limeAccent'}">${pct}% Completed</span>
-            </div>
-            <div class="w-full h-2.5 rounded-full bg-slate-800 overflow-hidden">
-              <div class="h-full rounded-full transition-all duration-300 ${pct === 100 ? 'bg-emeraldAccent' : 'bg-limeAccent'}" style="width: ${pct}%"></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Mode Toggle: Full Plan vs Express Mode -->
-        <div class="bg-card border border-cardBorder rounded-2xl p-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div class="grid grid-cols-2 gap-1.5 flex-1">
-            <button onclick="setDayMode('${day.id}', 'standard')" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all ${!isExpress ? 'bg-limeAccent text-obsidian shadow' : 'text-slate-400 hover:text-white'}">
-              Full Plan (45 min)
-            </button>
-            <button onclick="setDayMode('${day.id}', 'express')" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all ${isExpress ? 'bg-amberAccent text-obsidian shadow' : 'text-slate-400 hover:text-white'}">
-              Express / Tired (20–25m)
-            </button>
-          </div>
-          <button onclick="resetDayCheckmarks('${day.id}')" class="px-3 py-2 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-xs font-semibold text-slate-300 transition shrink-0">
-            Reset Checkmarks (Keep Weights)
-          </button>
-        </div>
-
-        ${isExpress ? `
-          <div class="p-3.5 rounded-2xl bg-amberAccent/10 border border-amberAccent/30 flex items-start gap-3">
-            <div class="p-1.5 rounded-lg bg-amberAccent/20 text-amberAccent shrink-0 mt-0.5">
-              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
-              </svg>
-            </div>
-            <div class="text-xs text-amber-200/90 leading-relaxed">
-              <strong class="text-amberAccent">Express Mode Active:</strong> Strict 45–60s rest, push sets near failure. Protects your priority hypertrophy volume (shoulders, biceps, thighs, calves) in half the time.
-            </div>
-          </div>
-        ` : ''}
-
-        <!-- Exercise Cards -->
-        <div class="space-y-3">
-          ${exercises.map((ex, i) => renderExerciseCard(ex, i + 1)).join('')}
-        </div>
-      `;
-    }
-
-    function renderExerciseCard(ex, number) {
-      const setsArr = ensureSetArray(ex).slice(0, ex.sets);
-      const completedCount = setsArr.filter(s => s.done).length;
-      const allDone = completedCount === ex.sets;
-      const progression = evaluateProgression(ex);
-
-      return `
-        <div class="bg-card border ${allDone ? 'border-emeraldAccent/50' : 'border-cardBorder'} rounded-2xl p-4 transition-all duration-200">
-          <!-- Card Header -->
-          <div class="flex items-start justify-between gap-3">
-            <div class="flex items-start gap-3">
-              <div class="w-8 h-8 rounded-xl ${allDone ? 'bg-emeraldAccent/20 text-emeraldAccent' : ex.priority ? 'bg-limeAccent/15 text-limeAccent' : 'bg-slate-800 text-slate-300'} flex items-center justify-center font-extrabold text-sm shrink-0">
-                ${allDone ? '✓' : number}
-              </div>
-              <div>
-                <div class="flex flex-wrap items-center gap-1.5">
-                  <h3 class="text-sm sm:text-base font-bold text-white">${ex.name}</h3>
-                  ${ex.priority ? `<span class="px-2 py-0.5 rounded-md bg-limeAccent/15 text-limeAccent text-[10px] font-bold uppercase tracking-wider">Priority</span>` : ''}
-                  ${ex.isSuperset ? `<span class="px-2 py-0.5 rounded-md bg-amberAccent/15 text-amberAccent text-[10px] font-bold uppercase tracking-wider">Superset ${ex.isSuperset}</span>` : ''}
+        return `
+          <!-- Hero Card -->
+          <div class="card">
+            <div class="hero-grid">
+              <div style="display:flex;flex-direction:column;gap:10px;">
+                <div class="pill-row">
+                  <span class="pill pill-emerald">${day.time}</span>
+                  <span class="pill">${day.loc}</span>
+                  <span class="pill ${isExp ? 'pill-amber' : ''}">${isExp ? '20–25 min Express' : '45 min Full'}</span>
                 </div>
-                <p class="text-xs text-slate-400 mt-0.5">${ex.muscles}</p>
+                <div>
+                  <h2 class="section-title" style="font-size:20px;">${day.title}</h2>
+                  <p class="section-sub">📍 ${day.venue}</p>
+                </div>
+
+                <!-- 3-Min Warm-Up Checklist -->
+                <div class="card-soft">
+                  <div style="font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;color:var(--text-muted);margin-bottom:6px;">3-Minute Warm-Up</div>
+                  <div style="display:flex;flex-direction:column;gap:5px;">
+                    ${day.warmup.map((w, i) => {
+                      const k = `${day.id}_w${i}`;
+                      const chk = !!state.warmups[k];
+                      return `
+                        <button onclick="toggleWarmup('${k}')" style="display:flex;align-items:center;gap:8px;text-align:left;font-size:12px;color:${chk ? 'var(--emerald)' : 'var(--text-muted)'};text-decoration:${chk ? 'line-through' : 'none'};">
+                          <span style="width:16px;height:16px;border-radius:5px;border:1px solid ${chk ? 'var(--emerald)' : 'var(--border-strong)'};background:${chk ? 'var(--emerald)' : 'transparent'};color:#052016;display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;flex-shrink:0;">${chk ? '✓' : ''}</span>
+                          <span>${w}</span>
+                        </button>
+                      `;
+                    }).join('')}
+                  </div>
+                </div>
+              </div>
+
+              <!-- Muscle Map -->
+              <div class="muscle-box">
+                ${renderMuscleSVG(day.musclesPrimary, day.musclesPriority)}
               </div>
             </div>
 
-            <!-- Sets x Reps + Clickable Rest Pill -->
-            <div class="flex flex-wrap items-center justify-end gap-1.5 shrink-0">
-              <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200 text-xs font-bold tabular-nums">${ex.sets} × ${ex.repsText}</span>
-              ${ex.restSec > 0 ? `
-                <button onclick="startRestTimer(${ex.restSec}, '${ex.name.replace(/'/g, "\\'")}')" class="px-2.5 py-1 rounded-lg bg-cyanAccent/10 hover:bg-cyanAccent/20 border border-cyanAccent/30 text-cyanAccent text-xs font-bold tabular-nums flex items-center gap-1 transition" title="Start Rest Timer">
-                  <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                  </svg>
-                  ${ex.restSec}s
-                </button>
-              ` : `
-                <span class="px-2.5 py-1 rounded-lg bg-amberAccent/10 border border-amberAccent/30 text-amberAccent text-xs font-bold">0s → B</span>
-              `}
+            <!-- Progress Bar -->
+            <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);">
+              <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:6px;">
+                <span style="color:var(--text-muted);">Workout Progress</span>
+                <span class="tabular" style="color:var(--emerald);">${pct}% Done</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:var(--emerald);"></div></div>
             </div>
           </div>
 
-          <!-- Automatic Double Progression Banner -->
-          ${progression ? `
-            <div class="mt-3 p-2.5 rounded-xl bg-limeAccent/15 border border-limeAccent/40 flex items-center justify-between gap-2">
-              <div class="flex items-center gap-2 text-xs text-limeAccent font-bold">
-                <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
-                </svg>
-                <span>NEXT WEEK TARGET: ${progression.incText} (try ~${progression.suggestedWeight} kg × ${progression.resetReps} reps)</span>
-              </div>
+          ${day.id === 'sat' ? `
+            <div class="card" style="background:var(--amber-bg);border-color:var(--amber-border);padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;">
+              <div style="font-size:12.5px;color:#fde68a;"><strong>Berlin Sunday Reminder:</strong> REWE is closed tomorrow — tap <strong>🛒 REWE</strong> to grab Sunday + Monday morning groceries today.</div>
+              <button class="btn btn-amber-soft btn-sm" onclick="switchTab('shop')">Open List</button>
             </div>
           ` : ''}
 
-          <!-- Expandable Form Cue -->
-          <details class="mt-3 group">
-            <summary class="text-xs font-semibold text-slate-400 hover:text-slate-200 cursor-pointer list-none flex items-center gap-1 select-none">
-              <svg class="w-3.5 h-3.5 transition-transform group-open:rotate-90" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-              </svg>
-              Form Cue & Execution
-            </summary>
-            <p class="mt-1.5 pl-4 text-xs text-slate-300 leading-relaxed border-l-2 border-limeAccent/40">${ex.cue}</p>
-          </details>
-
-          <!-- Interactive Set Rows -->
-          <div class="mt-3.5 space-y-2">
-            <div class="grid grid-cols-12 gap-2 text-[10px] font-bold uppercase tracking-wider text-slate-500 px-1">
-              <div class="col-span-2">Set</div>
-              <div class="col-span-4">${ex.isTimed ? 'Load (opt)' : 'Weight (kg)'}</div>
-              <div class="col-span-4">${ex.isTimed ? 'Seconds' : 'Reps'}</div>
-              <div class="col-span-2 text-right">Done</div>
+          <!-- Full vs Express Mode Toggle -->
+          <div class="card" style="padding:10px;">
+            <div class="mode-switch">
+              <button class="mode-btn ${!isExp ? 'active-full' : ''}" onclick="setMode('${day.id}','full')">Full Plan (45 min)</button>
+              <button class="mode-btn ${isExp ? 'active-express' : ''}" onclick="setMode('${day.id}','express')">Express Mode (20–25 min)</button>
             </div>
-            ${setsArr.map((setObj, sIdx) => `
-              <div class="grid grid-cols-12 gap-2 items-center p-1.5 rounded-xl ${setObj.done ? 'bg-emeraldAccent/10 border border-emeraldAccent/30' : 'bg-obsidian/70 border border-cardBorder'}">
-                <div class="col-span-2 pl-2 text-xs font-bold tabular-nums ${setObj.done ? 'text-emeraldAccent' : 'text-slate-400'}">
-                  #${sIdx + 1}
-                </div>
-                <div class="col-span-4">
-                  <input type="number" step="0.5" min="0" placeholder="kg" value="${setObj.weight}"
-                    onchange="updateSetInput('${ex.id}', ${sIdx}, 'weight', this.value)"
-                    class="w-full bg-card border border-cardBorder focus:border-limeAccent rounded-lg px-2.5 py-1.5 text-xs sm:text-sm font-semibold text-white tabular-nums outline-none transition" />
-                </div>
-                <div class="col-span-4">
-                  <input type="number" step="1" min="0" placeholder="${ex.isTimed ? 'sec' : ex.repsText}" value="${setObj.reps}"
-                    onchange="updateSetInput('${ex.id}', ${sIdx}, 'reps', this.value)"
-                    class="w-full bg-card border border-cardBorder focus:border-limeAccent rounded-lg px-2.5 py-1.5 text-xs sm:text-sm font-semibold text-white tabular-nums outline-none transition" />
-                </div>
-                <div class="col-span-2 flex justify-end pr-1">
-                  <button onclick="toggleSetDone('${ex.id}', ${sIdx}, ${ex.restSec}, '${ex.name.replace(/'/g, "\\'")}')"
-                    class="w-8 h-8 rounded-lg flex items-center justify-center transition-all ${setObj.done
-                      ? 'bg-emeraldAccent text-obsidian shadow-sm'
-                      : 'bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white'}">
-                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.8">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-                    </svg>
-                  </button>
-                </div>
-              </div>
-            `).join('')}
-          </div>
-        </div>
-      `;
-    }
-
-    function renderCardioDay(day) {
-      const isDone = !!appState.cardioDone[day.id];
-      const progressPct = Math.round(((cardioTimer.totalSec - cardioTimer.remainingSec) / cardioTimer.totalSec) * 100);
-
-      return `
-        <div class="bg-card border border-cardBorder rounded-2xl p-5 sm:p-6 shadow-lg space-y-6">
-          <!-- Header -->
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <div class="space-y-1.5">
-              <div class="flex items-center gap-2">
-                <span class="px-2.5 py-1 rounded-lg bg-cyanAccent/15 text-cyanAccent text-xs font-bold">${day.time}</span>
-                <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-semibold">${day.tag} Day</span>
-                <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-semibold">${day.venue}</span>
-              </div>
-              <h2 class="text-xl sm:text-2xl font-extrabold text-white">${day.title}</h2>
-            </div>
-            <button onclick="toggleCardioDone('${day.id}')" class="px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all flex items-center gap-2 ${isDone
-              ? 'bg-emeraldAccent text-obsidian shadow-lg shadow-emeraldAccent/20'
-              : 'bg-cyanAccent/15 hover:bg-cyanAccent/25 border border-cyanAccent/40 text-cyanAccent'}">
-              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-              </svg>
-              ${isDone ? 'Session Completed' : 'Mark Session Done'}
-            </button>
+            ${isExp ? `<div style="margin-top:8px;font-size:11.5px;color:#fcd34d;padding:0 4px;">⚡ <strong>Express Mode:</strong> Strict 45–60s rest, push sets near failure. Protects priority volume (Shoulders, Biceps, Thighs, Calves).</div>` : ''}
           </div>
 
-          <!-- Pulsing Zone 2 Gauge + Interactive Timer -->
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-center bg-obsidian/70 border border-cardBorder rounded-2xl p-5">
-            <!-- Animated Pulsing HR Gauge -->
-            <div class="flex flex-col items-center justify-center py-4">
-              <div class="relative w-44 h-44 flex items-center justify-center">
-                <svg class="w-44 h-44" viewBox="0 0 180 180">
-                  <circle cx="90" cy="90" r="78" fill="none" stroke="#1E293B" stroke-width="8" />
-                  <circle cx="90" cy="90" r="78" fill="none" stroke="#38BDF8" stroke-width="8" stroke-dasharray="140 350" stroke-linecap="round" class="animate-pulse-ring" />
-                  <circle cx="90" cy="90" r="62" fill="rgba(56, 189, 248, 0.08)" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="1.5" />
-                </svg>
-                <div class="absolute text-center">
-                  <span class="text-[10px] font-extrabold uppercase tracking-widest text-cyanAccent block">Zone 2 Target</span>
-                  <span class="text-2xl font-extrabold text-white tabular-nums block mt-0.5">120–135</span>
-                  <span class="text-xs font-semibold text-slate-400">BPM • 65–75% Max</span>
-                </div>
-              </div>
-              <p class="text-xs text-slate-400 text-center mt-2 max-w-xs">${day.protocol}</p>
-            </div>
+          <!-- Exercise Cards -->
+          ${list.map((ex, idx) => {
+            const arr = ensureSets(ex).slice(0, ex.sets);
+            const doneCount = arr.filter(s => s.done).length;
+            const allDone = doneCount === ex.sets;
+            const progMsg = checkDoubleProgression(ex);
 
-            <!-- Interactive Countdown Timer -->
-            <div class="flex flex-col items-center justify-center space-y-4">
-              <div class="flex bg-card border border-cardBorder p-1 rounded-xl">
-                <button onclick="setCardioMode(25)" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition ${cardioTimer.mode === 25 ? 'bg-cyanAccent text-obsidian' : 'text-slate-400 hover:text-white'}">
-                  Standard (25 min)
-                </button>
-                <button onclick="setCardioMode(15)" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition ${cardioTimer.mode === 15 ? 'bg-amberAccent text-obsidian' : 'text-slate-400 hover:text-white'}">
-                  Quick Spin (15 min)
-                </button>
-              </div>
-
-              <div id="cardio-timer-display" class="text-5xl sm:text-6xl font-extrabold text-white tabular-nums tracking-tight">
-                ${formatMMSS(cardioTimer.remainingSec)}
-              </div>
-
-              <div class="w-full max-w-xs h-2 rounded-full bg-slate-800 overflow-hidden">
-                <div id="cardio-progress-bar" class="h-full bg-cyanAccent transition-all duration-300" style="width: ${progressPct}%"></div>
-              </div>
-
-              <div class="flex items-center gap-2.5">
-                <button id="cardio-toggle-btn" onclick="toggleCardioTimer()" class="px-6 py-2.5 rounded-xl bg-cyanAccent hover:bg-sky-300 text-obsidian font-extrabold text-sm transition shadow-lg shadow-cyanAccent/20">
-                  ${cardioTimer.running ? 'Pause' : 'Start Ride'}
-                </button>
-                <button onclick="resetCardioTimer()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-sm transition">
-                  Reset
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Pacing & Breathing Cues -->
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            ${day.cues.map((cue, idx) => `
-              <div class="p-3.5 rounded-xl bg-obsidian/60 border border-cardBorder flex items-start gap-2.5">
-                <span class="w-6 h-6 rounded-lg bg-cyanAccent/15 text-cyanAccent text-xs font-bold flex items-center justify-center shrink-0">${idx + 1}</span>
-                <p class="text-xs text-slate-300 leading-relaxed">${cue}</p>
-              </div>
-            `).join('')}
-          </div>
-        </div>
-      `;
-    }
-
-    function renderRestDay(day) {
-      const pct = getDayCompletion(day);
-
-      return `
-        <div class="bg-card border border-cardBorder rounded-2xl p-5 sm:p-6 shadow-lg space-y-6">
-          <!-- Header -->
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div class="space-y-1.5">
-              <div class="flex items-center gap-2">
-                <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-bold">${day.time}</span>
-                <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-semibold">${day.tag} Day</span>
-              </div>
-              <h2 class="text-xl sm:text-2xl font-extrabold text-white">${day.title}</h2>
-              <p class="text-sm text-slate-400">${day.summary}</p>
-            </div>
-
-            <!-- Step Goal Visual Pill -->
-            <div class="p-4 rounded-2xl bg-obsidian/70 border border-cardBorder flex items-center gap-3.5 shrink-0">
-              <div class="w-11 h-11 rounded-xl bg-emeraldAccent/15 text-emeraldAccent flex items-center justify-center">
-                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
-                </svg>
-              </div>
-              <div>
-                <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Daily Step Goal</p>
-                <p class="text-base font-extrabold text-white tabular-nums">${day.stepGoal}</p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Mobility / Recovery Checklist -->
-          <div class="space-y-3">
-            <div class="flex items-center justify-between">
-              <h3 class="text-sm font-bold text-white uppercase tracking-wider">${day.checklistTitle}</h3>
-              <span class="text-xs font-bold tabular-nums text-emeraldAccent">${pct}% Done</span>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              ${day.checklist.map(item => {
-                const checked = !!appState.checklist[item.id];
-                return `
-                  <button onclick="toggleChecklistItem('${item.id}')" class="text-left p-4 rounded-xl border transition-all flex items-start gap-3 ${checked
-                    ? 'bg-emeraldAccent/10 border-emeraldAccent/40'
-                    : 'bg-obsidian/60 border-cardBorder hover:border-slate-700'}">
-                    <div class="w-6 h-6 rounded-lg flex items-center justify-center shrink-0 mt-0.5 ${checked
-                      ? 'bg-emeraldAccent text-obsidian'
-                      : 'bg-slate-800 text-slate-500'}">
-                      <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-                      </svg>
-                    </div>
+            return `
+              <div class="ex-card ${allDone ? 'completed' : ''}">
+                <div class="ex-header">
+                  <div style="display:flex;gap:10px;align-items:flex-start;">
+                    <div class="ex-num">${allDone ? '✓' : idx + 1}</div>
                     <div>
-                      <p class="text-sm font-bold ${checked ? 'text-emerald-300 line-through' : 'text-white'}">${item.text}</p>
-                      <p class="text-xs text-slate-400 mt-0.5">${item.detail}</p>
+                      <div style="font-size:14.5px;font-weight:800;color:#fff;">${ex.name}</div>
+                      <div class="pill-row" style="margin-top:4px;">
+                        <span class="pill ${ex.priority ? 'pill-amber' : ''}">${ex.target}</span>
+                        <span class="pill tabular">${ex.sets} × ${ex.reps}</span>
+                        ${ex.rest > 0
+                          ? `<button class="pill pill-sky tabular" onclick="startRest(${ex.rest}, '${ex.name.replace(/'/g, "\\'")}')">⏱ ${ex.rest}s</button>`
+                          : `<span class="pill pill-amber">0s → B</span>`
+                        }
+                      </div>
                     </div>
-                  </button>
-                `;
-              }).join('')}
+                  </div>
+                </div>
+
+                ${progMsg ? `<div class="levelup-banner"><span>🚀</span><span>${progMsg}</span></div>` : ''}
+
+                <details style="margin-top:9px;">
+                  <summary style="font-size:11.5px;font-weight:700;color:var(--text-muted);cursor:pointer;user-select:none;">Form Cue</summary>
+                  <p style="margin:5px 0 0;font-size:12px;color:#cbd5e1;padding-left:10px;border-left:2px solid var(--emerald);">${ex.cue}</p>
+                </details>
+
+                <div class="set-table">
+                  <div style="display:grid;grid-template-columns:38px 1fr 1fr 40px;gap:8px;padding:0 8px;font-size:10px;font-weight:800;text-transform:uppercase;color:var(--text-dim);">
+                    <span>Set</span>
+                    <span style="text-align:center;">${ex.isTimed ? 'Load (opt)' : 'Weight (kg)'}</span>
+                    <span style="text-align:center;">${ex.isTimed ? 'Seconds' : 'Reps'}</span>
+                    <span style="text-align:right;">Done</span>
+                  </div>
+                  ${arr.map((s, si) => `
+                    <div class="set-row ${s.done ? 'done' : ''}">
+                      <span class="tabular" style="font-size:12px;font-weight:800;color:${s.done ? 'var(--emerald)' : 'var(--text-muted)'};">#${si + 1}</span>
+                      <input type="number" step="0.5" min="0" class="set-input tabular" placeholder="kg" value="${s.w}" onchange="updateSet('${ex.id}',${si},'w',this.value)" />
+                      <input type="number" step="1" min="0" class="set-input tabular" placeholder="${ex.isTimed ? 'sec' : ex.reps}" value="${s.r}" onchange="updateSet('${ex.id}',${si},'r',this.value)" />
+                      <button class="set-check ${s.done ? 'checked' : ''}" onclick="toggleSet('${ex.id}',${si},${ex.rest},'${ex.name.replace(/'/g, "\\'")}')">✓</button>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            `;
+          }).join('')}
+        `;
+      }
+
+      if (day.type === 'cardio') {
+        const done = !!state.cardioDone[day.id];
+        const pct = Math.round(((cardio.total - cardio.rem) / cardio.total) * 100);
+
+        return `
+          <div class="card" style="display:flex;flex-direction:column;gap:16px;">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+              <div>
+                <div class="pill-row" style="margin-bottom:6px;">
+                  <span class="pill pill-sky">${day.loc} Day • ${day.time}</span>
+                  <span class="pill">${day.venue}</span>
+                </div>
+                <h2 class="section-title" style="font-size:20px;">${day.title}</h2>
+                <p class="section-sub">${day.protocol}</p>
+              </div>
+              <button class="btn ${done ? 'btn-emerald' : 'btn-soft'}" onclick="toggleCardioDone('${day.id}')">
+                ${done ? '✓ Completed' : 'Mark Done'}
+              </button>
+            </div>
+
+            <div class="hero-grid card-soft" style="padding:18px;">
+              <!-- Pulsing Zone 2 Gauge -->
+              <div style="display:flex;flex-direction:column;align-items:center;">
+                <div style="position:relative;width:154px;height:154px;display:flex;align-items:center;justify-content:center;">
+                  <svg width="154" height="154" viewBox="0 0 180 180">
+                    <circle cx="90" cy="90" r="76" fill="none" stroke="#1e293b" stroke-width="8"/>
+                    <circle cx="90" cy="90" r="76" fill="none" stroke="#38bdf8" stroke-width="8" stroke-dasharray="140 340" stroke-linecap="round" class="pulse-hr"/>
+                    <circle cx="90" cy="90" r="60" fill="rgba(56,189,248,0.08)" stroke="rgba(56,189,248,0.35)" stroke-width="1.5"/>
+                  </svg>
+                  <div style="position:absolute;text-align:center;">
+                    <div style="font-size:10px;font-weight:800;letter-spacing:0.08em;color:var(--sky);text-transform:uppercase;">Zone 2 Pace</div>
+                    <div class="tabular" style="font-size:22px;font-weight:900;color:#fff;margin-top:2px;">125–140</div>
+                    <div style="font-size:11px;color:var(--text-muted);font-weight:600;">BPM • Conversational</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Interactive Countdown Timer -->
+              <div style="display:flex;flex-direction:column;align-items:center;gap:12px;">
+                <div class="mode-switch" style="width:100%;max-width:260px;">
+                  <button class="mode-btn ${cardio.mode === 25 ? 'active-full' : ''}" style="${cardio.mode === 25 ? 'background:var(--sky);color:#062030;' : ''}" onclick="setCardioMode(25)">Full (25 min)</button>
+                  <button class="mode-btn ${cardio.mode === 15 ? 'active-express' : ''}" onclick="setCardioMode(15)">Express (15 min)</button>
+                </div>
+                <div id="cardio-disp" class="tabular" style="font-size:48px;font-weight:900;letter-spacing:-0.03em;line-height:1;">${fmtTime(cardio.rem)}</div>
+                <div class="bar-track" style="max-width:240px;"><div id="cardio-bar" class="bar-fill" style="width:${pct}%;background:var(--sky);"></div></div>
+                <div style="display:flex;gap:8px;">
+                  <button class="btn btn-sky" onclick="toggleCardioTimer()">${cardio.running ? 'Pause' : 'Start Ride'}</button>
+                  <button class="btn btn-soft" onclick="resetCardioTimer()">Reset</button>
+                </div>
+              </div>
             </div>
           </div>
-        </div>
-      `;
-    }
+        `;
+      }
 
-    // =========================================================================
-    // 8. RENDER WEEK OVERVIEW TAB
-    // =========================================================================
-    function renderWeekOverview() {
-      const container = document.getElementById('view-overview');
-
-      const priorityVolume = [
-        { name: 'Shoulders (Side & Front)', standard: 13, express: 9, color: 'bg-limeAccent' },
-        { name: 'Thighs (Quads & Hams)', standard: 12, express: 6, color: 'bg-limeAccent' },
-        { name: 'Biceps (Long & Brachialis)', standard: 9, express: 6, color: 'bg-cyanAccent' },
-        { name: 'Calves (Standing & Press)', standard: 8, express: 6, color: 'bg-emeraldAccent' }
-      ];
-
-      container.innerHTML = `
-        <!-- 7-Day Visual Calendar Grid -->
-        <div>
-          <div class="flex items-center justify-between mb-3">
-            <h2 class="text-lg font-extrabold text-white">7-Day Training Schedule</h2>
-            <span class="text-xs text-slate-400">Tap any day to open</span>
+      // Rest / Active Recovery Day
+      const pct = getWorkoutPct(day);
+      return `
+        <div class="card" style="display:flex;flex-direction:column;gap:14px;">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+            <div>
+              <div class="pill-row" style="margin-bottom:6px;">
+                <span class="pill pill-violet">${day.time}</span>
+                <span class="pill">${day.loc}</span>
+              </div>
+              <h2 class="section-title" style="font-size:20px;">${day.title}</h2>
+              <p class="section-sub">Keep daily protein at ~150g &amp; let muscles rebuild stronger.</p>
+            </div>
+            <div class="card-soft" style="text-align:center;min-width:135px;">
+              <div style="font-size:10px;font-weight:800;text-transform:uppercase;color:var(--violet);">Step Goal</div>
+              <div class="tabular" style="font-size:15px;font-weight:900;margin-top:2px;">${day.stepRange}</div>
+            </div>
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-            ${TRAINING_PLAN.map((day, idx) => {
-              const pct = getDayCompletion(day);
-              const isToday = day.dayIndex === todayJsIndex;
-              const badgeColor = day.type === 'lifting' ? 'bg-limeAccent/15 text-limeAccent'
-                : day.type === 'cardio' ? 'bg-cyanAccent/15 text-cyanAccent'
-                : 'bg-slate-800 text-slate-400';
 
+          ${day.id === 'sun' ? `
+            <div class="card-soft" style="background:var(--amber-bg);border-color:var(--amber-border);font-size:12.5px;color:#fde68a;">
+              <strong>Berlin Sunday Note:</strong> Supermarkets are closed today. Your Saturday REWE + Halal Butcher run already covers today + Monday morning!
+            </div>
+          ` : ''}
+
+          <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;">
+            <span style="color:var(--text-muted);">Recovery Checklist</span>
+            <span class="tabular" style="color:var(--violet);">${pct}% Done</span>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            ${day.checklist.map(item => {
+              const chk = !!state.restChecks[item.id];
               return `
-                <button onclick="jumpToDay(${idx})" class="text-left bg-card hover:bg-slate-800/80 border ${isToday ? 'border-limeAccent/60' : 'border-cardBorder'} rounded-2xl p-4 transition-all flex flex-col justify-between gap-3">
+                <button class="check-item ${chk ? 'checked' : ''}" onclick="toggleRestCheck('${item.id}')">
+                  <div class="check-box">✓</div>
                   <div>
-                    <div class="flex items-center justify-between gap-2 mb-2">
-                      <span class="text-xs font-extrabold uppercase tracking-wider text-slate-300">${day.name}</span>
-                      <span class="px-2 py-0.5 rounded-md text-[10px] font-bold ${badgeColor}">${day.shortLabel}</span>
-                    </div>
-                    <h3 class="text-sm font-bold text-white leading-snug">${day.title}</h3>
-                    <p class="text-xs text-slate-400 mt-1">${day.time} • ${day.tag}</p>
-                  </div>
-                  <div class="pt-2 border-t border-cardBorder flex items-center justify-between">
-                    <span class="text-[11px] font-semibold text-slate-400">${day.durationStandard || 'Recovery'}</span>
-                    <span class="text-xs font-bold tabular-nums ${pct === 100 ? 'text-emeraldAccent' : 'text-slate-300'}">${pct}%</span>
+                    <div class="check-title" style="font-size:13.5px;font-weight:700;">${item.title}</div>
+                    <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">${item.detail}</div>
                   </div>
                 </button>
               `;
             }).join('')}
           </div>
         </div>
+      `;
+    }
 
-        <!-- Priority Muscle Volume + Recomp Targets -->
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          <!-- Weekly Priority Volume Bar Chart -->
-          <div class="bg-card border border-cardBorder rounded-2xl p-5 space-y-4">
+    // =========================================================================
+    // 8. TAB 2: FOOD & 100% HALAL NUTRITION VIEW
+    // =========================================================================
+    function renderFoodTab(day) {
+      const meals = MEAL_PLANS[day.mealType];
+      const targets = { kcal: 2200, p: 150, c: 235, f: 65 };
+      let eaten = { kcal: 0, p: 0, c: 0, f: 0 };
+
+      meals.forEach(m => {
+        const key = `${day.id}_${m.id}`;
+        if (state.mealsEaten[key]) {
+          const optIdx = state.mealSwaps[key] || 0;
+          const opt = m.options[optIdx % m.options.length];
+          eaten.kcal += opt.kcal;
+          eaten.p += opt.p;
+          eaten.c += opt.c;
+          eaten.f += opt.f;
+        }
+      });
+
+      const kcalCirc = 2 * Math.PI * 48; // 301.59
+      const kcalRatio = Math.min(1, eaten.kcal / targets.kcal);
+      const kcalOffset = kcalCirc * (1 - kcalRatio);
+      const remKcal = Math.max(0, targets.kcal - eaten.kcal);
+
+      const waterCount = state.water[day.id] || 0;
+      const espCount = state.espresso[day.id] || 0;
+
+      return `
+        <!-- Daily Macro Ring & Bars -->
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
             <div>
-              <h3 class="text-base font-extrabold text-white">Weekly Priority Muscle Volume</h3>
-              <p class="text-xs text-slate-400 mt-0.5">Direct working sets per week (Full Plan vs. Express Mode)</p>
+              <h2 class="section-title">100% Halal Daily Nutrition</h2>
+              <p class="section-sub">${day.name} • ${day.mealType === 'training' ? 'Training Day' : day.mealType === 'office' ? 'Office + Bike Day' : 'Recovery Day'}</p>
             </div>
-            <div class="space-y-3.5">
-              ${priorityVolume.map(m => {
-                const stdPct = Math.round((m.standard / 15) * 100);
-                const expPct = Math.round((m.express / 15) * 100);
-                return `
-                  <div class="space-y-1">
-                    <div class="flex items-center justify-between text-xs">
-                      <span class="font-semibold text-slate-200">${m.name}</span>
-                      <span class="tabular-nums text-slate-400"><strong class="text-white">${m.standard} sets</strong> <span class="text-amberAccent">(${m.express} Express)</span></span>
-                    </div>
-                    <div class="w-full h-2.5 rounded-full bg-slate-800 overflow-hidden relative">
-                      <div class="h-full ${m.color} rounded-full opacity-35" style="width: ${stdPct}%"></div>
-                      <div class="h-full ${m.color} rounded-full absolute top-0 left-0" style="width: ${expPct}%"></div>
-                    </div>
+            <span class="pill pill-emerald">Tap Eaten ✓</span>
+          </div>
+
+          <div class="macro-grid">
+            <!-- Animated Calorie Ring -->
+            <div style="position:relative;width:116px;height:116px;display:flex;align-items:center;justify-content:center;">
+              <svg width="116" height="116" viewBox="0 0 116 116" style="transform:rotate(-90deg);">
+                <circle cx="58" cy="58" r="48" fill="none" stroke="#1e293b" stroke-width="9"/>
+                <circle cx="58" cy="58" r="48" fill="none" stroke="#10b981" stroke-width="9" stroke-linecap="round" stroke-dasharray="${kcalCirc}" stroke-dashoffset="${kcalOffset}" style="transition:stroke-dashoffset 0.35s ease;"/>
+              </svg>
+              <div style="position:absolute;text-align:center;">
+                <div class="tabular" style="font-size:19px;font-weight:900;line-height:1;">${eaten.kcal}</div>
+                <div class="tabular" style="font-size:10px;color:var(--text-muted);font-weight:700;margin-top:2px;">/ 2,200 kcal</div>
+                <div class="tabular" style="font-size:9.5px;color:var(--emerald);font-weight:700;margin-top:2px;">${remKcal} left</div>
+              </div>
+            </div>
+
+            <!-- Macro Bars -->
+            <div style="width:100%;display:flex;flex-direction:column;gap:10px;">
+              <div>
+                <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:4px;">
+                  <span style="color:var(--emerald);">Protein</span>
+                  <span class="tabular">${eaten.p}g / ${targets.p}g</span>
+                </div>
+                <div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, (eaten.p / targets.p) * 100)}%;background:var(--emerald);"></div></div>
+              </div>
+              <div>
+                <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:4px;">
+                  <span style="color:var(--sky);">Carbs</span>
+                  <span class="tabular">${eaten.c}g / ${targets.c}g</span>
+                </div>
+                <div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, (eaten.c / targets.c) * 100)}%;background:var(--sky);"></div></div>
+              </div>
+              <div>
+                <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:4px;">
+                  <span style="color:var(--amber);">Fats (Measured)</span>
+                  <span class="tabular">${eaten.f}g / ${targets.f}g</span>
+                </div>
+                <div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, (eaten.f / targets.f) * 100)}%;background:var(--amber);"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Measured Fats Guardrail -->
+        <button class="card" onclick="toggleFatTip()" style="width:100%;text-align:left;padding:12px 14px;border-color:var(--amber-border);background:var(--amber-bg);">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+            <span style="font-size:11.5px;font-weight:800;color:var(--amber);text-transform:uppercase;letter-spacing:0.04em;">⚖️ Measured Fats Guardrail</span>
+            <div class="pill-row">
+              <span class="pill pill-amber">Butter 5g</span>
+              <span class="pill pill-amber">Olive Oil 10g</span>
+              <span class="pill pill-amber">PB 15g</span>
+            </div>
+          </div>
+          ${showFatTip ? `
+            <p style="margin:8px 0 0;font-size:12px;color:#fde68a;line-height:1.45;">
+              Free-pouring oil or heaping peanut butter silently adds +300–400 kcal/day — the #1 reason lower belly fat stalls during recomposition. Measure these 3 items and you stay effortlessly on target.
+            </p>
+          ` : ''}
+        </button>
+
+        <!-- Daily Meal Timeline -->
+        ${meals.map(m => {
+          const key = `${day.id}_${m.id}`;
+          const isEaten = !!state.mealsEaten[key];
+          const optIdx = state.mealSwaps[key] || 0;
+          const opt = m.options[optIdx % m.options.length];
+
+          return `
+            <div class="meal-card ${isEaten ? 'eaten' : ''}">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+                <div>
+                  <div class="pill-row" style="margin-bottom:5px;">
+                    <span class="pill">${m.time}</span>
+                    <span class="pill ${m.tag.includes('Office') ? 'pill-sky' : 'pill-emerald'}">${m.tag}</span>
                   </div>
-                `;
-              }).join('')}
+                  <div style="font-size:15px;font-weight:800;color:#fff;">${m.label}</div>
+                </div>
+                <button class="btn btn-sm ${isEaten ? 'btn-emerald' : 'btn-soft'}" onclick="toggleMeal('${key}')">
+                  ${isEaten ? 'Eaten ✓' : 'Mark Eaten'}
+                </button>
+              </div>
+
+              <p style="margin:8px 0;font-size:13.5px;color:#e2e8f0;font-weight:500;">${opt.title}</p>
+
+              ${m.prepTip ? `<div style="margin-bottom:8px;font-size:11.5px;color:var(--sky);background:var(--sky-bg);border:1px solid var(--sky-border);padding:7px 10px;border-radius:9px;">💡 <strong>Prep Tip:</strong> ${m.prepTip}</div>` : ''}
+
+              <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding-top:8px;border-top:1px solid var(--border);">
+                <div class="pill-row tabular" style="font-size:11.5px;font-weight:700;color:var(--text-muted);">
+                  <span style="color:#fff;">${opt.kcal} kcal</span> •
+                  <span style="color:var(--emerald);">${opt.p}g P</span> •
+                  <span style="color:var(--sky);">${opt.c}g C</span> •
+                  <span style="color:var(--amber);">${opt.f}g F</span>
+                </div>
+                ${m.options.length > 1 ? `
+                  <button class="btn btn-soft btn-sm" onclick="cycleSwap('${key}', ${m.options.length})">
+                    🔄 1-Tap Halal Swap (${(optIdx % m.options.length) + 1}/${m.options.length})
+                  </button>
+                ` : ''}
+              </div>
+            </div>
+          `;
+        }).join('')}
+
+        <!-- Hydration & Espresso Tracker -->
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <div>
+              <h3 class="section-title" style="font-size:15px;">💧 Hydration &amp; Espresso</h3>
+              <p class="section-sub tabular">${(waterCount * 0.25).toFixed(2)}L / 2.50L Water Target</p>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;">
+              <span style="font-size:12px;font-weight:700;color:var(--text-muted);">☕ Espresso:</span>
+              <button class="btn btn-soft btn-sm" onclick="adjEspresso('${day.id}', -1)">−</button>
+              <span class="tabular" style="font-size:14px;font-weight:800;min-width:18px;text-align:center;">${espCount}</span>
+              <button class="btn btn-soft btn-sm" onclick="adjEspresso('${day.id}', 1)">+</button>
             </div>
           </div>
 
-          <!-- Compact Recomp Daily Targets Card -->
-          <div class="bg-card border border-cardBorder rounded-2xl p-5 flex flex-col justify-between space-y-4">
-            <div>
-              <span class="px-2.5 py-1 rounded-lg bg-emeraldAccent/15 text-emeraldAccent text-[10px] font-extrabold uppercase tracking-wider">100% Halal Recomp</span>
-              <h3 class="text-base font-extrabold text-white mt-2">Daily Nutrition & Recovery Anchors</h3>
-            </div>
-            <div class="grid grid-cols-2 gap-3">
-              <div class="p-3 rounded-xl bg-obsidian/70 border border-cardBorder">
-                <p class="text-[10px] font-bold uppercase text-slate-400">Calories</p>
-                <p class="text-lg font-extrabold text-white tabular-nums mt-0.5">~2,200 kcal</p>
-              </div>
-              <div class="p-3 rounded-xl bg-obsidian/70 border border-cardBorder">
-                <p class="text-[10px] font-bold uppercase text-slate-400">Halal Protein</p>
-                <p class="text-lg font-extrabold text-limeAccent tabular-nums mt-0.5">~150g / day</p>
-              </div>
-              <div class="p-3 rounded-xl bg-obsidian/70 border border-cardBorder">
-                <p class="text-[10px] font-bold uppercase text-slate-400">Sleep Window</p>
-                <p class="text-sm font-extrabold text-white tabular-nums mt-1">11:00 PM – 6:30 AM</p>
-              </div>
-              <div class="p-3 rounded-xl bg-obsidian/70 border border-cardBorder">
-                <p class="text-[10px] font-bold uppercase text-slate-400">Progression Rule</p>
-                <p class="text-xs font-bold text-cyanAccent mt-1">+2–5 kg when top reps hit on all sets</p>
-              </div>
-            </div>
+          <div class="water-grid">
+            ${Array.from({ length: 10 }, (_, i) => `
+              <button class="water-cup ${i < waterCount ? 'filled' : ''}" onclick="setWater('${day.id}', ${i + 1 === waterCount ? i : i + 1})">
+                <span style="font-size:15px;">💧</span>
+                <span class="tabular">${(i + 1) * 250}</span>
+              </button>
+            `).join('')}
           </div>
         </div>
       `;
     }
 
     // =========================================================================
-    // 9. INTERACTIVE ACTIONS & TIMERS
+    // 9. TAB 3: REWE & HALAL BUTCHER 1–2 DAY SHOP
     // =========================================================================
-    function switchMainView(view) {
-      currentView = view;
-      const dailySec = document.getElementById('view-daily');
-      const overSec = document.getElementById('view-overview');
-      const tabDaily = document.getElementById('tab-daily');
-      const tabOver = document.getElementById('tab-overview');
+    function getShopData(dayIdx) {
+      const isSatMode = forceSatShop || DAYS[dayIdx].id === 'sat';
+      const next1 = DAYS[(dayIdx + 1) % 7];
+      const next2 = DAYS[(dayIdx + 2) % 7];
+      const label = isSatMode
+        ? 'Sunday + Monday Morning (Berlin Sunday Closure)'
+        : `${next1.name} + ${next2.name} (2-Day Run)`;
 
-      if (view === 'daily') {
-        dailySec.classList.remove('hidden');
-        overSec.classList.add('hidden');
-        tabDaily.className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all duration-200 bg-limeAccent text-obsidian shadow-sm';
-        tabOver.className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all duration-200 text-slate-400 hover:text-white';
-        renderWeekStrip();
-        renderDayContent();
-      } else {
-        dailySec.classList.add('hidden');
-        overSec.classList.remove('hidden');
-        tabOver.className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all duration-200 bg-limeAccent text-obsidian shadow-sm';
-        tabDaily.className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all duration-200 text-slate-400 hover:text-white';
-        renderWeekOverview();
+      const butcher = [
+        { id: 'b_chk', title: '400–450g Halal Chicken Breast (Hähnchenbrustfilet)', detail: 'Split across 2 days (optional: swap half for 200g lean halal beef/turkey)' }
+      ];
+
+      const rewe = [
+        { id: 'r_skyr', title: '1 × 500g Skyr Natur (or 2% Greek Yogurt)', detail: '250g per afternoon snack' },
+        { id: 'r_eggs', title: isSatMode ? '1 × 10-pack Eggs (covers Sun + Mon AM)' : '1 × 6-pack Eggs (Size M/L)', detail: '3 eggs each morning' },
+        { id: 'r_tuna', title: '2 cans Tuna in own juice (Thunfisch im eigenen Saft)', detail: '~150g drained each' },
+        { id: 'r_bread', title: '1 small packaged Sourdough / Whole-Grain Loaf (~500g)', detail: 'Halal tip: choose packaged clean-label loaf to avoid unlabeled animal E471/lard' },
+        { id: 'r_avo', title: '2 Avocados (1 ripe + 1 firmer)', detail: '½ avocado per day' },
+        { id: 'r_tom', title: '5–6 Medium Tomatoes + 1 bag Greens/Cucumber', detail: 'Plate volume & micronutrients' },
+        { id: 'r_ban', title: isSatMode ? '3 Bananas (includes Mon 6:40 AM pre-gym)' : '2 Bananas', detail: 'Pre-workout / afternoon snack' },
+        { id: 'r_fruit', title: '2 Oranges + 1 Ripe Mango', detail: 'Dinner & Skyr snack pairing' }
+      ];
+
+      const pantry = [
+        { id: 'p_esp', title: 'Espresso Beans', detail: 'Pre-gym & morning fuel' },
+        { id: 'p_har', title: 'Harissa', detail: 'Zero-calorie flavor anchor' },
+        { id: 'p_oil', title: 'Olive Oil & Butter', detail: 'Measure strictly (10g / 5g)' },
+        { id: 'p_pb', title: '100% Peanut Butter (e.g., REWE Bio)', detail: 'No added sugar/palm oil (15g)' }
+      ];
+
+      return { isSatMode, label, butcher, rewe, pantry };
+    }
+
+    function renderShopTab(day) {
+      const shop = getShopData(selectedDayIdx);
+
+      const renderGroup = (icon, title, sub, items) => `
+        <div class="card" style="display:flex;flex-direction:column;gap:8px;">
+          <div style="margin-bottom:4px;">
+            <h3 class="section-title" style="font-size:15px;">${icon} ${title}</h3>
+            <p class="section-sub">${sub}</p>
+          </div>
+          ${items.map(it => {
+            const chk = !!state.shopChecks[it.id];
+            return `
+              <button class="check-item ${chk ? 'checked' : ''}" onclick="toggleShop('${it.id}')">
+                <div class="check-box">✓</div>
+                <div>
+                  <div class="check-title" style="font-size:13px;font-weight:700;">${it.title}</div>
+                  <div style="font-size:11.5px;color:var(--text-muted);margin-top:2px;">${it.detail}</div>
+                </div>
+              </button>
+            `;
+          }).join('')}
+        </div>
+      `;
+
+      return `
+        <div class="card" style="display:flex;flex-direction:column;gap:12px;">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
+            <div>
+              <h2 class="section-title">1–2 Day REWE &amp; Butcher Run</h2>
+              <p class="section-sub">Sized for: <strong style="color:#fff;">${shop.label}</strong></p>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button class="btn btn-sm ${forceSatShop ? 'btn-amber-soft' : 'btn-soft'}" onclick="toggleSatShop()">
+                ${forceSatShop ? '✓ Sat → Sun+Mon AM' : 'Sat → Sun+Mon AM'}
+              </button>
+              <button class="btn btn-emerald btn-sm" onclick="copyShopList()">📋 Copy Checklist</button>
+              <button class="btn btn-soft btn-sm" onclick="clearShopChecks()">Clear</button>
+            </div>
+          </div>
+
+          ${shop.isSatMode ? `
+            <div class="card-soft" style="background:var(--amber-bg);border-color:var(--amber-border);font-size:12.5px;color:#fde68a;">
+              <strong>⚠️ Berlin Sunday Closure Alert:</strong> REWE is closed tomorrow — this list covers <strong>Sunday + Monday morning</strong> (including extra eggs &amp; Monday 6:40 AM pre-gym banana).
+            </div>
+          ` : ''}
+        </div>
+
+        ${renderGroup('🥩', 'Halal Butcher', 'Around the corner — fresh 2-day portion', shop.butcher)}
+        ${renderGroup('🛒', 'REWE', 'Closes 22:00 — ideal for 18:00 or 21:30 quick run', shop.rewe)}
+        ${renderGroup('🏠', 'Pantry Restock Check', 'Grab only if running low', shop.pantry)}
+      `;
+    }
+
+    // =========================================================================
+    // 10. TAB 4: RECOMP BLUEPRINT & PROGRESS TRACKER
+    // =========================================================================
+    function renderDualTrendSVG(list) {
+      if (!list || list.length < 2) {
+        return `<div class="card-soft" style="text-align:center;font-size:12px;color:var(--text-muted);padding:18px;">Log at least 2 weekly check-ins to display your Weight vs. Waist Recomposition Trend Chart.</div>`;
       }
+      const W = 320, H = 110, pad = 16;
+      const weights = list.map(x => x.weight);
+      const waists = list.map(x => x.waist);
+      const minW = Math.min(...weights) - 1, maxW = Math.max(...weights) + 1;
+      const minWa = Math.min(...waists) - 1, maxWa = Math.max(...waists) + 1;
+
+      const pts = (arr, minV, maxV) => arr.map((v, i) => {
+        const x = pad + (i / (arr.length - 1)) * (W - pad * 2);
+        const y = H - pad - ((v - minV) / Math.max(0.1, maxV - minV)) * (H - pad * 2);
+        return `${x.toFixed(1)},${y.toFixed(1)}`;
+      }).join(' ');
+
+      return `
+        <div class="card-soft">
+          <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:700;margin-bottom:6px;">
+            <span style="color:var(--sky);">● Weight (kg)</span>
+            <span style="color:var(--emerald);">● Waist (cm)</span>
+          </div>
+          <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;">
+            <polyline fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${pts(weights, minW, maxW)}"/>
+            <polyline fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${pts(waists, minWa, maxWa)}"/>
+          </svg>
+        </div>
+      `;
+    }
+
+    function getCoachNote(list) {
+      if (list.length < 2) return 'Baseline logged! Weigh in & measure waist at navel once per week (Friday or Monday morning fasted).';
+      const prev = list[list.length - 2];
+      const curr = list[list.length - 1];
+      const dw = +(curr.weight - prev.weight).toFixed(1);
+      const dwa = +(curr.waist - prev.waist).toFixed(1);
+
+      if (dwa < 0 && Math.abs(dw) <= 0.4) return '🔥 Waist dropping while weight holds steady = textbook body recomposition!';
+      if (dwa < 0 && dw < -0.4) return '✅ Lean fat loss trending nicely — keep protein at ~150g and push lifting progression.';
+      if (dwa > 0.5) return '⚠️ Waist crept up slightly — tighten measured fats (Butter 5g, Oil 10g, PB 15g) for 7 days.';
+      return '⚖️ Holding steady — stay consistent with 2,200 kcal, 150g protein, and progressive overload.';
+    }
+
+    function renderRecompTab() {
+      const checkins = state.checkins || [];
+      const latest = checkins[checkins.length - 1] || { weight: 76, waist: 86 };
+      const todayStr = new Date().toISOString().slice(0, 10);
+
+      return `
+        <!-- Profile & Blueprint -->
+        <div class="card" style="display:flex;flex-direction:column;gap:12px;">
+          <div>
+            <span class="pill pill-emerald" style="margin-bottom:6px;">100% Halal Body Recomposition</span>
+            <h2 class="section-title">Your Recomp Blueprint</h2>
+            <p class="section-sub">38y Male • 176 cm • ${latest.weight} kg • Trim Lower Belly + Build Shoulders, Biceps, Thighs &amp; Calves</p>
+          </div>
+
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px;">
+            <div class="card-soft">
+              <div style="font-size:10px;font-weight:800;color:var(--text-dim);text-transform:uppercase;">Daily Target</div>
+              <div class="tabular" style="font-size:16px;font-weight:900;margin-top:2px;">~2,200 kcal</div>
+              <div style="font-size:11px;color:var(--emerald);font-weight:700;">150g P • 235g C • 65g F</div>
+            </div>
+            <div class="card-soft">
+              <div style="font-size:10px;font-weight:800;color:var(--text-dim);text-transform:uppercase;">Schedule Rhythm</div>
+              <div style="font-size:13px;font-weight:800;margin-top:2px;">Wake 6:30 • Sleep 23:00</div>
+              <div style="font-size:11px;color:var(--text-muted);">WFH M/W/F • Office T/Th</div>
+            </div>
+            <div class="card-soft">
+              <div style="font-size:10px;font-weight:800;color:var(--text-dim);text-transform:uppercase;">Progression Rule</div>
+              <div style="font-size:13px;font-weight:800;margin-top:2px;color:var(--sky);">Double Progression</div>
+              <div style="font-size:11px;color:var(--text-muted);">Hit top reps → +2.5–5 kg</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Weekly Schedule Overview -->
+        <div class="card">
+          <h3 class="section-title" style="font-size:15px;margin-bottom:10px;">Weekly Schedule Overview</h3>
+          <div class="schedule-grid">
+            ${DAYS.map((d, idx) => `
+              <button class="card-soft" style="text-align:left;cursor:pointer;" onclick="jumpToDay(${idx})">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+                  <strong style="font-size:12px;">${d.name}</strong>
+                  <span class="pill ${d.type === 'lifting' ? 'pill-emerald' : d.type === 'cardio' ? 'pill-sky' : 'pill-violet'}" style="padding:2px 6px;font-size:9.5px;">${d.badge}</span>
+                </div>
+                <div style="font-size:11px;color:var(--text-muted);">${d.loc} • ${d.time}</div>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+
+        <!-- Weekly Weight & Waist Check-In Logger -->
+        <div class="card" style="display:flex;flex-direction:column;gap:12px;">
+          <div>
+            <h3 class="section-title" style="font-size:15px;">📏 Weekly Weight &amp; Waist Check-In</h3>
+            <p class="section-sub">Measure waist at navel fasted once per week.</p>
+          </div>
+
+          <div class="card-soft" style="background:var(--emerald-bg);border-color:var(--emerald-border);font-size:12.5px;color:#d1fae5;font-weight:600;">
+            ${getCoachNote(checkins)}
+          </div>
+
+          ${renderDualTrendSVG(checkins)}
+
+          <div style="display:grid;grid-template-columns:1.2fr 1fr 1fr auto;gap:6px;align-items:end;">
+            <div>
+              <label style="font-size:10px;font-weight:700;color:var(--text-muted);display:block;margin-bottom:3px;">Date</label>
+              <input id="ci-date" type="date" value="${todayStr}" class="set-input" style="font-size:11.5px;padding:8px 4px;"/>
+            </div>
+            <div>
+              <label style="font-size:10px;font-weight:700;color:var(--text-muted);display:block;margin-bottom:3px;">Weight (kg)</label>
+              <input id="ci-weight" type="number" step="0.1" placeholder="${latest.weight}" class="set-input tabular"/>
+            </div>
+            <div>
+              <label style="font-size:10px;font-weight:700;color:var(--text-muted);display:block;margin-bottom:3px;">Waist (cm)</label>
+              <input id="ci-waist" type="number" step="0.5" placeholder="${latest.waist}" class="set-input tabular"/>
+            </div>
+            <button class="btn btn-emerald btn-sm" style="height:35px;" onclick="addCheckin()">Log</button>
+          </div>
+        </div>
+
+        <!-- Quick Data Controls -->
+        <div class="card" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;">
+          <span style="font-size:12px;font-weight:700;color:var(--text-muted);">Data &amp; Backup</span>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            <button class="btn btn-soft btn-sm" onclick="exportBackup()">⬇ Export JSON</button>
+            <button class="btn btn-soft btn-sm" onclick="document.getElementById('import-file').click()">⬆ Import JSON</button>
+            <input id="import-file" type="file" accept="application/json" style="display:none;" onchange="importBackup(event)"/>
+            <button class="btn btn-sm" style="background:var(--rose-bg);color:var(--rose);" onclick="resetTodayChecks()">Reset Today's Checks</button>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 11. MAIN RENDER & INTERACTIONS
+    // =========================================================================
+    function renderApp() {
+      renderWeekStrip();
+      ['workout', 'food', 'shop', 'recomp'].forEach(t => {
+        const b = document.getElementById(`tab-btn-${t}`);
+        if (b) b.classList.toggle('active', t === activeTab);
+      });
+
+      const day = DAYS[selectedDayIdx];
+      const root = document.getElementById('app-content');
+      if (activeTab === 'workout') root.innerHTML = renderWorkoutTab(day);
+      else if (activeTab === 'food') root.innerHTML = renderFoodTab(day);
+      else if (activeTab === 'shop') root.innerHTML = renderShopTab(day);
+      else root.innerHTML = renderRecompTab();
     }
 
     function selectDay(idx) {
       selectedDayIdx = idx;
-      renderWeekStrip();
-      renderDayContent();
+      forceSatShop = false;
+      renderApp();
     }
 
     function jumpToDay(idx) {
       selectedDayIdx = idx;
-      switchMainView('daily');
+      activeTab = 'workout';
+      renderApp();
     }
 
-    function navigateDay(delta) {
-      selectedDayIdx = (selectedDayIdx + delta + 7) % 7;
-      renderWeekStrip();
-      renderDayContent();
+    function switchTab(tab) {
+      activeTab = tab;
+      renderApp();
     }
 
-    function setDayMode(dayId, mode) {
-      appState.modes[dayId] = mode;
+    function setMode(dayId, mode) {
+      state.modes[dayId] = mode;
       saveState();
-      renderWeekStrip();
-      renderDayContent();
+      renderApp();
     }
 
-    function updateSetInput(exId, setIdx, field, val) {
-      if (!appState.sets[exId]) appState.sets[exId] = [];
-      if (!appState.sets[exId][setIdx]) appState.sets[exId][setIdx] = { weight: '', reps: '', done: false };
-      appState.sets[exId][setIdx][field] = val;
+    function toggleWarmup(k) {
+      state.warmups[k] = !state.warmups[k];
       saveState();
-      renderDayContent();
+      renderApp();
     }
 
-    function toggleSetDone(exId, setIdx, restSec, exName) {
-      if (!appState.sets[exId]) appState.sets[exId] = [];
-      if (!appState.sets[exId][setIdx]) appState.sets[exId][setIdx] = { weight: '', reps: '', done: false };
-      const nowDone = !appState.sets[exId][setIdx].done;
-      appState.sets[exId][setIdx].done = nowDone;
+    function updateSet(exId, si, field, val) {
+      if (!state.sets[exId]) state.sets[exId] = [];
+      if (!state.sets[exId][si]) state.sets[exId][si] = { w: '', r: '', done: false };
+      state.sets[exId][si][field] = val;
       saveState();
-      renderWeekStrip();
-      renderDayContent();
-
-      if (nowDone && restSec > 0) {
-        startRestTimer(restSec, exName);
-      }
+      renderApp();
     }
 
-    function resetDayCheckmarks(dayId) {
-      const day = TRAINING_PLAN.find(d => d.id === dayId);
-      if (!day) return;
-      const allEx = [...(day.exercises || []), ...(day.expressExercises || [])];
-      allEx.forEach(ex => {
-        if (appState.sets[ex.id]) {
-          appState.sets[ex.id].forEach(s => { s.done = false; });
-        }
-      });
+    function toggleSet(exId, si, restSec, exName) {
+      if (!state.sets[exId]) state.sets[exId] = [];
+      if (!state.sets[exId][si]) state.sets[exId][si] = { w: '', r: '', done: false };
+      const nowDone = !state.sets[exId][si].done;
+      state.sets[exId][si].done = nowDone;
       saveState();
-      renderWeekStrip();
-      renderDayContent();
-      showToast('Checkmarks reset — weights kept for next week!');
+      renderApp();
+      if (nowDone && restSec > 0) startRest(restSec, exName);
     }
 
     function toggleCardioDone(dayId) {
-      appState.cardioDone[dayId] = !appState.cardioDone[dayId];
+      state.cardioDone[dayId] = !state.cardioDone[dayId];
       saveState();
-      renderWeekStrip();
-      renderDayContent();
-      if (appState.cardioDone[dayId]) showToast('Zone 2 session logged!');
+      renderApp();
+      if (state.cardioDone[dayId]) showToast('Zone 2 ride logged!');
     }
 
-    function toggleChecklistItem(itemId) {
-      appState.checklist[itemId] = !appState.checklist[itemId];
+    function toggleRestCheck(id) {
+      state.restChecks[id] = !state.restChecks[id];
       saveState();
-      renderWeekStrip();
-      renderDayContent();
+      renderApp();
     }
 
-    // --- Zone 2 Cardio Timer ---
-    function setCardioMode(minutes) {
-      clearInterval(cardioTimer.intervalId);
-      cardioTimer.running = false;
-      cardioTimer.mode = minutes;
-      cardioTimer.totalSec = minutes * 60;
-      cardioTimer.remainingSec = minutes * 60;
-      renderDayContent();
+    function toggleFatTip() {
+      showFatTip = !showFatTip;
+      renderApp();
+    }
+
+    function toggleMeal(key) {
+      state.mealsEaten[key] = !state.mealsEaten[key];
+      saveState();
+      renderApp();
+    }
+
+    function cycleSwap(key, total) {
+      state.mealSwaps[key] = ((state.mealSwaps[key] || 0) + 1) % total;
+      saveState();
+      renderApp();
+    }
+
+    function setWater(dayId, count) {
+      state.water[dayId] = count;
+      saveState();
+      renderApp();
+    }
+
+    function adjEspresso(dayId, delta) {
+      state.espresso[dayId] = Math.max(0, (state.espresso[dayId] || 0) + delta);
+      saveState();
+      renderApp();
+    }
+
+    function toggleShop(id) {
+      state.shopChecks[id] = !state.shopChecks[id];
+      saveState();
+      renderApp();
+    }
+
+    function toggleSatShop() {
+      forceSatShop = !forceSatShop;
+      renderApp();
+    }
+
+    function clearShopChecks() {
+      state.shopChecks = {};
+      saveState();
+      renderApp();
+      showToast('Shopping checks cleared');
+    }
+
+    function copyShopList() {
+      const shop = getShopData(selectedDayIdx);
+      const lines = [
+        `REWE & Halal Butcher (${shop.label})`,
+        '',
+        'HALAL BUTCHER:',
+        ...shop.butcher.map(i => `- [ ] ${i.title}`),
+        '',
+        'REWE:',
+        ...shop.rewe.map(i => `- [ ] ${i.title}`),
+        '',
+        'PANTRY CHECK:',
+        ...shop.pantry.map(i => `- [ ] ${i.title}`)
+      ].join('\n');
+
+      const ta = document.createElement('textarea');
+      ta.value = lines;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Copied checklist to clipboard!');
+      } catch (e) {
+        showToast('Could not copy automatically');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function addCheckin() {
+      const date = document.getElementById('ci-date').value;
+      const weight = parseFloat(document.getElementById('ci-weight').value);
+      const waist = parseFloat(document.getElementById('ci-waist').value);
+      if (!date || isNaN(weight) || isNaN(waist)) {
+        showToast('Enter weight & waist first');
+        return;
+      }
+      state.checkins.push({ date, weight, waist });
+      saveState();
+      renderApp();
+      showToast('Check-in logged!');
+    }
+
+    function exportBackup() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `recompos-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      showToast('Backup exported');
+    }
+
+    function importBackup(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (parsed && typeof parsed === 'object') {
+            state = parsed;
+            saveState();
+            renderApp();
+            showToast('Backup restored!');
+          }
+        } catch (err) {
+          showToast('Invalid JSON file');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function resetTodayChecks() {
+      const day = DAYS[selectedDayIdx];
+      if (day.type === 'lifting') {
+        [...(day.exercises || []), ...(day.express || [])].forEach(ex => {
+          if (state.sets[ex.id]) state.sets[ex.id].forEach(s => { s.done = false; });
+        });
+      }
+      if (day.type === 'cardio') state.cardioDone[day.id] = false;
+      if (day.type === 'rest') (day.checklist || []).forEach(c => { state.restChecks[c.id] = false; });
+      (MEAL_PLANS[day.mealType] || []).forEach(m => { state.mealsEaten[`${day.id}_${m.id}`] = false; });
+      saveState();
+      renderApp();
+      showToast(`${day.name} checks reset (weights kept)`);
+    }
+
+    // --- Cardio Timer ---
+    function setCardioMode(min) {
+      clearInterval(cardio.id);
+      cardio = { running: false, mode: min, total: min * 60, rem: min * 60, id: null };
+      renderApp();
     }
 
     function toggleCardioTimer() {
-      if (cardioTimer.running) {
-        clearInterval(cardioTimer.intervalId);
-        cardioTimer.running = false;
+      if (cardio.running) {
+        clearInterval(cardio.id);
+        cardio.running = false;
       } else {
-        if (cardioTimer.remainingSec <= 0) cardioTimer.remainingSec = cardioTimer.totalSec;
-        cardioTimer.running = true;
-        cardioTimer.intervalId = setInterval(() => {
-          cardioTimer.remainingSec--;
-          const disp = document.getElementById('cardio-timer-display');
-          const bar = document.getElementById('cardio-progress-bar');
-          if (disp) disp.textContent = formatMMSS(cardioTimer.remainingSec);
-          if (bar) {
-            const pct = Math.round(((cardioTimer.totalSec - cardioTimer.remainingSec) / cardioTimer.totalSec) * 100);
-            bar.style.width = `${pct}%`;
-          }
-          if (cardioTimer.remainingSec <= 0) {
-            clearInterval(cardioTimer.intervalId);
-            cardioTimer.running = false;
+        if (cardio.rem <= 0) cardio.rem = cardio.total;
+        cardio.running = true;
+        cardio.id = setInterval(() => {
+          cardio.rem--;
+          const d = document.getElementById('cardio-disp');
+          const b = document.getElementById('cardio-bar');
+          if (d) d.textContent = fmtTime(cardio.rem);
+          if (b) b.style.width = `${Math.round(((cardio.total - cardio.rem) / cardio.total) * 100)}%`;
+          if (cardio.rem <= 0) {
+            clearInterval(cardio.id);
+            cardio.running = false;
             playChime();
-            showToast('Zone 2 Ride Complete!');
-            renderDayContent();
+            showToast('Zone 2 ride complete!');
+            renderApp();
           }
         }, 1000);
       }
-      renderDayContent();
+      renderApp();
     }
 
     function resetCardioTimer() {
-      clearInterval(cardioTimer.intervalId);
-      cardioTimer.running = false;
-      cardioTimer.remainingSec = cardioTimer.totalSec;
-      renderDayContent();
+      clearInterval(cardio.id);
+      cardio.running = false;
+      cardio.rem = cardio.total;
+      renderApp();
     }
 
     // --- Floating Rest Timer ---
-    function startRestTimer(seconds, label = 'Recover for next set') {
-      clearInterval(restTimer.intervalId);
-      restTimer.active = true;
-      restTimer.totalSec = seconds;
-      restTimer.remainingSec = seconds;
-      restTimer.label = label;
-
-      const bar = document.getElementById('rest-timer-bar');
-      bar.classList.remove('translate-y-32', 'opacity-0', 'pointer-events-none');
-      updateRestTimerUI();
-
-      restTimer.intervalId = setInterval(() => {
-        restTimer.remainingSec--;
-        updateRestTimerUI();
-        if (restTimer.remainingSec <= 0) {
-          clearInterval(restTimer.intervalId);
+    function startRest(sec, label) {
+      clearInterval(rest.id);
+      rest = { active: true, total: sec, rem: sec, label: label || 'Next set', id: null };
+      document.getElementById('rest-bar').classList.add('visible');
+      updateRestUI();
+      rest.id = setInterval(() => {
+        rest.rem--;
+        updateRestUI();
+        if (rest.rem <= 0) {
+          clearInterval(rest.id);
           playChime();
           showToast('Rest finished — next set!');
-          setTimeout(() => stopRestTimer(), 1200);
+          setTimeout(stopRest, 1000);
         }
       }, 1000);
     }
 
-    function updateRestTimerUI() {
-      const disp = document.getElementById('rest-timer-display');
-      const lbl = document.getElementById('rest-timer-label');
-      const ring = document.getElementById('rest-ring-progress');
-      const circ = 2 * Math.PI * 19; // 119.38
-
-      disp.textContent = formatMMSS(restTimer.remainingSec);
-      lbl.textContent = restTimer.label;
-      const ratio = Math.max(0, restTimer.remainingSec / Math.max(1, restTimer.totalSec));
-      ring.style.strokeDashoffset = circ * (1 - ratio);
+    function updateRestUI() {
+      document.getElementById('rest-time').textContent = fmtTime(rest.rem);
+      document.getElementById('rest-label').textContent = rest.label;
+      const circ = 2 * Math.PI * 19;
+      const ratio = Math.max(0, rest.rem / Math.max(1, rest.total));
+      document.getElementById('rest-ring').style.strokeDashoffset = circ * (1 - ratio);
     }
 
-    function adjustRestTimer(delta) {
-      restTimer.remainingSec = Math.max(5, restTimer.remainingSec + delta);
-      if (restTimer.remainingSec > restTimer.totalSec) restTimer.totalSec = restTimer.remainingSec;
-      updateRestTimerUI();
+    function adjustRest(delta) {
+      rest.rem = Math.max(5, rest.rem + delta);
+      if (rest.rem > rest.total) rest.total = rest.rem;
+      updateRestUI();
     }
 
-    function stopRestTimer() {
-      clearInterval(restTimer.intervalId);
-      restTimer.active = false;
-      const bar = document.getElementById('rest-timer-bar');
-      bar.classList.add('translate-y-32', 'opacity-0', 'pointer-events-none');
+    function stopRest() {
+      clearInterval(rest.id);
+      rest.active = false;
+      document.getElementById('rest-bar').classList.remove('visible');
     }
 
-    function toggleRestSound() {
-      appState.soundEnabled = !appState.soundEnabled;
-      saveState();
-      const btn = document.getElementById('rest-sound-btn');
-      btn.classList.toggle('text-limeAccent', appState.soundEnabled);
-      btn.classList.toggle('text-slate-500', !appState.soundEnabled);
-      showToast(appState.soundEnabled ? 'Rest chime enabled' : 'Rest chime muted');
-    }
-
-    // Keyboard Left/Right Arrow Day Navigation
+    // Keyboard Left/Right Arrow Navigation
     document.addEventListener('keydown', (e) => {
-      if (currentView !== 'daily') return;
       if (document.activeElement && document.activeElement.tagName === 'INPUT') return;
-      if (e.key === 'ArrowLeft') navigateDay(-1);
-      if (e.key === 'ArrowRight') navigateDay(1);
+      if (e.key === 'ArrowLeft') selectDay((selectedDayIdx + 6) % 7);
+      if (e.key === 'ArrowRight') selectDay((selectedDayIdx + 1) % 7);
     });
 
-    // =========================================================================
-    // 10. INITIALIZE APP
-    // =========================================================================
-    window.addEventListener('DOMContentLoaded', () => {
-      renderWeekStrip();
-      renderDayContent();
-    });
+    // Init
+    window.addEventListener('DOMContentLoaded', renderApp);
   </script>
 </body>
 </html>

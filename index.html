@@ -1,0 +1,1800 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>RecompOS — Weekly Training Hub</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#090D16',
+            card: '#111827',
+            cardBorder: '#1F2937',
+            limeAccent: '#A3E635',
+            cyanAccent: '#38BDF8',
+            amberAccent: '#F59E0B',
+            emeraldAccent: '#10B981',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #090D16;
+      color: #F3F4F6;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Hide scrollbar for week strip on mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Glowing SVG Muscle Highlights */
+    .muscle-primary {
+      fill: #A3E635;
+      filter: drop-shadow(0 0 6px rgba(163, 230, 53, 0.65));
+      transition: all 0.35s ease;
+    }
+    .muscle-secondary {
+      fill: rgba(56, 189, 248, 0.55);
+      filter: drop-shadow(0 0 4px rgba(56, 189, 248, 0.35));
+      transition: all 0.35s ease;
+    }
+    .muscle-inactive {
+      fill: #1E293B;
+      transition: all 0.35s ease;
+    }
+
+    /* Pulsing Zone 2 Heart Rate Ring */
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); opacity: 0.7; }
+      50% { transform: scale(1.06); opacity: 0.25; }
+      100% { transform: scale(0.95); opacity: 0.7; }
+    }
+    .animate-pulse-ring {
+      transform-origin: center;
+      animation: pulseRing 2.2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+
+    /* Smooth fade-in for view transitions */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeUp 0.28s ease-out forwards;
+    }
+
+    /* Custom number input cleanup */
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] {
+      -moz-appearance: textfield;
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-28 selection:bg-limeAccent/30 selection:text-limeAccent">
+
+  <!-- Top App Header -->
+  <header class="sticky top-0 z-40 bg-obsidian/90 backdrop-blur-md border-b border-cardBorder">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <!-- Brand -->
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-limeAccent/15 border border-limeAccent/30 flex items-center justify-center text-limeAccent shadow-sm">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white leading-none">Recomp<span class="text-limeAccent">OS</span></h1>
+          <p class="text-[11px] text-slate-400 font-medium tracking-wide mt-0.5">WEEKLY TRAINING HUB</p>
+        </div>
+      </div>
+
+      <!-- Top View Switcher -->
+      <div class="flex bg-card border border-cardBorder p-1 rounded-xl">
+        <button id="tab-daily" onclick="switchMainView('daily')" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all duration-200 bg-limeAccent text-obsidian shadow-sm">
+          Daily Plan
+        </button>
+        <button id="tab-overview" onclick="switchMainView('overview')" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all duration-200 text-slate-400 hover:text-white">
+          Week Overview
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-5xl mx-auto px-4 pt-4">
+
+    <!-- ==================== DAILY PLAN VIEW ==================== -->
+    <section id="view-daily" class="space-y-4">
+
+      <!-- 7-Day Week Strip + Prev/Next Controls -->
+      <div class="flex items-center gap-2">
+        <button onclick="navigateDay(-1)" aria-label="Previous day" class="hidden sm:flex shrink-0 w-9 h-14 rounded-xl bg-card border border-cardBorder items-center justify-center text-slate-400 hover:text-white hover:border-slate-600 transition">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+          </svg>
+        </button>
+
+        <div id="week-strip" class="flex-1 grid grid-cols-7 gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar py-1">
+          <!-- Populated dynamically by JS -->
+        </div>
+
+        <button onclick="navigateDay(1)" aria-label="Next day" class="hidden sm:flex shrink-0 w-9 h-14 rounded-xl bg-card border border-cardBorder items-center justify-center text-slate-400 hover:text-white hover:border-slate-600 transition">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Day Content Container -->
+      <div id="day-content" class="space-y-4 animate-fade-up">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </section>
+
+    <!-- ==================== WEEK OVERVIEW VIEW ==================== -->
+    <section id="view-overview" class="hidden space-y-6 animate-fade-up">
+      <!-- Populated dynamically by JS -->
+    </section>
+
+  </main>
+
+  <!-- ==================== FLOATING REST TIMER BAR ==================== -->
+  <div id="rest-timer-bar" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-2rem)] max-w-md bg-card/95 backdrop-blur-lg border border-cardBorder shadow-2xl rounded-2xl p-3.5 transition-all duration-300 translate-y-32 opacity-0 pointer-events-none">
+    <div class="flex items-center justify-between gap-3">
+      <!-- Circular Progress Ring + Time -->
+      <div class="flex items-center gap-3">
+        <div class="relative w-12 h-12 flex items-center justify-center shrink-0">
+          <svg class="w-12 h-12 -rotate-90" viewBox="0 0 44 44">
+            <circle cx="22" cy="22" r="19" fill="none" stroke="#1F2937" stroke-width="3.5" />
+            <circle id="rest-ring-progress" cx="22" cy="22" r="19" fill="none" stroke="#A3E635" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="119.38" stroke-dashoffset="0" class="transition-all duration-300" />
+          </svg>
+          <span id="rest-timer-display" class="absolute text-xs font-bold tabular-nums text-white">01:30</span>
+        </div>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-limeAccent animate-pulse"></span>
+            <p class="text-xs font-bold uppercase tracking-wider text-limeAccent">Rest Timer</p>
+          </div>
+          <p id="rest-timer-label" class="text-xs text-slate-400 truncate max-w-[140px]">Recover for next set</p>
+        </div>
+      </div>
+
+      <!-- Controls -->
+      <div class="flex items-center gap-1.5">
+        <button onclick="adjustRestTimer(-15)" class="px-2 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 tabular-nums transition">-15s</button>
+        <button onclick="adjustRestTimer(15)" class="px-2 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 tabular-nums transition">+15s</button>
+        <button id="rest-sound-btn" onclick="toggleRestSound()" title="Toggle Chime" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-limeAccent transition">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+          </svg>
+        </button>
+        <button onclick="stopRestTimer()" class="px-2.5 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-xs font-semibold text-rose-400 transition">Skip</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-box" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-emerald-500/15 border border-emerald-500/40 backdrop-blur-md text-emerald-300 text-xs sm:text-sm font-semibold shadow-xl transition-all duration-300 -translate-y-8 opacity-0 pointer-events-none flex items-center gap-2">
+    <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+    </svg>
+    <span id="toast-text">Saved!</span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. COMPLETE WEEKLY TRAINING PLAN DATA
+    // =========================================================================
+    const TRAINING_PLAN = [
+      {
+        id: 'mon',
+        dayIndex: 1, // JS Date.getDay(): 1 = Mon
+        abbr: 'Mon',
+        name: 'Monday',
+        shortLabel: 'Gym A',
+        type: 'lifting',
+        tag: 'WFH',
+        time: '7:00 AM',
+        title: 'Gym Workout A: Legs, Shoulders & Calves',
+        durationStandard: '45 min',
+        durationExpress: '20–25 min',
+        venue: 'Deen Fitness Club / Fitness First Steglitz',
+        warmup: '3-min light cycling or movement + 1–2 ramp-up sets on Leg Press.',
+        warmupExpress: '3-min light movement + 1 quick ramp-up set on Leg Press. Strict 45–60s rest, sets near failure.',
+        musclesPrimary: ['quads', 'side_delts', 'calves', 'front_delts'],
+        musclesSecondary: ['hamstrings', 'glutes', 'core'],
+        musclePills: [
+          { label: 'Quads', primary: true },
+          { label: 'Side Delts', primary: true },
+          { label: 'Front Delts', primary: true },
+          { label: 'Calves', primary: true },
+          { label: 'Hamstrings', primary: false },
+          { label: 'Glutes', primary: false },
+          { label: 'Core', primary: false }
+        ],
+        exercises: [
+          {
+            id: 'mon_leg_press',
+            name: 'Leg Press Machine',
+            sets: 3,
+            repsText: '8–12',
+            minReps: 8,
+            maxReps: 12,
+            restSec: 120,
+            category: 'compound',
+            muscles: 'Quads, Glutes',
+            cue: 'Feet shoulder-width, controlled 2s descent, full drive without locking knees.'
+          },
+          {
+            id: 'mon_shoulder_press',
+            name: 'Seated Dumbbell or Machine Shoulder Press',
+            sets: 3,
+            repsText: '8–12',
+            minReps: 8,
+            maxReps: 12,
+            restSec: 90,
+            category: 'compound',
+            muscles: 'Front & Side Delts',
+            cue: 'Slight forward elbow angle, press smoothly overhead without arching lower back.'
+          },
+          {
+            id: 'mon_leg_curls',
+            name: 'Seated or Lying Leg Curls',
+            sets: 3,
+            repsText: '10–12',
+            minReps: 10,
+            maxReps: 12,
+            restSec: 90,
+            category: 'isolation',
+            muscles: 'Hamstrings',
+            cue: 'Pause 1 second at peak squeeze, slow controlled return.'
+          },
+          {
+            id: 'mon_lat_raises',
+            name: 'Dumbbell or Cable Lateral Raises',
+            sets: 4,
+            repsText: '12–15',
+            minReps: 12,
+            maxReps: 15,
+            restSec: 60,
+            category: 'isolation',
+            priority: true,
+            muscles: 'Side Delts (Priority)',
+            cue: 'Lead with elbows to shoulder height, light lean forward, zero swinging.'
+          },
+          {
+            id: 'mon_calf_raises',
+            name: 'Calf Raises (Standing or Leg Press)',
+            sets: 4,
+            repsText: '10–15',
+            minReps: 10,
+            maxReps: 15,
+            restSec: 60,
+            category: 'isolation',
+            priority: true,
+            muscles: 'Calves (Priority)',
+            cue: 'Full deep stretch at bottom, 1-second hard pause at top.'
+          },
+          {
+            id: 'mon_planks',
+            name: 'Planks',
+            sets: 2,
+            repsText: '45–60 sec',
+            minReps: null,
+            maxReps: null,
+            isTimed: true,
+            restSec: 45,
+            category: 'core',
+            muscles: 'Core',
+            cue: 'Brace abs hard, squeeze glutes, straight line from head to heels.'
+          }
+        ],
+        expressExercises: [
+          {
+            id: 'mon_leg_press',
+            name: 'Leg Press Machine',
+            sets: 3,
+            repsText: '8–12',
+            minReps: 8,
+            maxReps: 12,
+            restSec: 60,
+            category: 'compound',
+            muscles: 'Quads, Glutes',
+            cue: 'Feet shoulder-width, controlled 2s descent, full drive without locking knees.'
+          },
+          {
+            id: 'mon_shoulder_press',
+            name: 'Seated Dumbbell/Machine Shoulder Press',
+            sets: 3,
+            repsText: '8–12',
+            minReps: 8,
+            maxReps: 12,
+            restSec: 60,
+            category: 'compound',
+            muscles: 'Front & Side Delts',
+            cue: 'Slight forward elbow angle, press smoothly overhead without arching lower back.'
+          },
+          {
+            id: 'mon_exp_superset_lat',
+            name: 'Superset A: Lateral Raises',
+            sets: 3,
+            repsText: '12–15',
+            minReps: 12,
+            maxReps: 15,
+            restSec: 0,
+            isSuperset: 'A',
+            category: 'isolation',
+            priority: true,
+            muscles: 'Side Delts (Priority)',
+            cue: 'Go straight into Calf Raises with zero rest. Lead with elbows, zero swinging.'
+          },
+          {
+            id: 'mon_exp_superset_calf',
+            name: 'Superset B: Calf Raises',
+            sets: 3,
+            repsText: '10–15',
+            minReps: 10,
+            maxReps: 15,
+            restSec: 45,
+            isSuperset: 'B',
+            category: 'isolation',
+            priority: true,
+            muscles: 'Calves (Priority)',
+            cue: 'Full deep stretch at bottom, 1-second hard pause at top. Rest 45s after pair.'
+          }
+        ]
+      },
+      {
+        id: 'tue',
+        dayIndex: 2,
+        abbr: 'Tue',
+        name: 'Tuesday',
+        shortLabel: 'Zone 2',
+        type: 'cardio',
+        tag: 'Office',
+        time: '8:30 PM',
+        title: 'Zone 2 Cardio (Indoor Bike)',
+        durationStandard: '25 min',
+        venue: 'Home',
+        protocol: '25 minutes steady Zone 2 indoor cycling at a conversational pace (~65–75% max HR, ~120–135 bpm).',
+        cues: [
+          'Nose-breathing or full-sentence conversational pace',
+          'Smooth cadence 75–85 RPM, light-to-moderate resistance',
+          'Builds aerobic base & accelerates lifting recovery without taxing legs'
+        ]
+      },
+      {
+        id: 'wed',
+        dayIndex: 3,
+        abbr: 'Wed',
+        name: 'Wednesday',
+        shortLabel: 'Gym B',
+        type: 'lifting',
+        tag: 'WFH',
+        time: '7:00 AM',
+        title: 'Gym Workout B: Upper Body, Biceps & Shoulders',
+        durationStandard: '45 min',
+        durationExpress: '20–25 min',
+        venue: 'Deen Fitness Club / Fitness First Steglitz',
+        warmup: '3-min light movement & shoulder circles + 1 ramp-up set on Incline Press.',
+        warmupExpress: '3-min shoulder circles + 1 ramp-up set on Incline Press. Strict 45–60s rest, sets near failure.',
+        musclesPrimary: ['biceps', 'side_delts', 'chest', 'back'],
+        musclesSecondary: ['front_delts'],
+        musclePills: [
+          { label: 'Biceps', primary: true },
+          { label: 'Side Delts', primary: true },
+          { label: 'Upper Chest', primary: true },
+          { label: 'Lats & Mid-Back', primary: true },
+          { label: 'Front Delts', primary: false }
+        ],
+        exercises: [
+          {
+            id: 'wed_incline_press',
+            name: 'Incline Dumbbell Press or Chest Press Machine',
+            sets: 3,
+            repsText: '8–12',
+            minReps: 8,
+            maxReps: 12,
+            restSec: 90,
+            category: 'compound',
+            muscles: 'Upper Chest, Front Delts',
+            cue: '30° bench angle, lower with control, press up and slightly inward.'
+          },
+          {
+            id: 'wed_lat_pulldown',
+            name: 'Lat Pulldown',
+            sets: 3,
+            repsText: '8–12',
+            minReps: 8,
+            maxReps: 12,
+            restSec: 90,
+            category: 'compound',
+            muscles: 'Lats, Upper Back',
+            cue: 'Pull elbows down toward ribs, chest proud, control the stretch up.'
+          },
+          {
+            id: 'wed_cable_row',
+            name: 'Seated Cable Row or Chest-Supported Machine Row',
+            sets: 3,
+            repsText: '8–12',
+            minReps: 8,
+            maxReps: 12,
+            restSec: 90,
+            category: 'compound',
+            muscles: 'Mid-Back',
+            cue: 'Squeeze shoulder blades together for 1s at the torso, no lower-back rocking.'
+          },
+          {
+            id: 'wed_incline_curls',
+            name: 'Incline Dumbbell Curls',
+            sets: 3,
+            repsText: '10–12',
+            minReps: 10,
+            maxReps: 12,
+            restSec: 60,
+            category: 'isolation',
+            priority: true,
+            muscles: 'Biceps (Long Head, Priority)',
+            cue: 'Elbows pinned slightly behind torso for deep stretch, smooth curl.'
+          },
+          {
+            id: 'wed_hammer_curls',
+            name: 'Hammer Curls',
+            sets: 3,
+            repsText: '10–12',
+            minReps: 10,
+            maxReps: 12,
+            restSec: 60,
+            category: 'isolation',
+            priority: true,
+            muscles: 'Biceps, Brachialis (Priority)',
+            cue: 'Neutral thumbs-up grip, strict elbows, zero momentum.'
+          },
+          {
+            id: 'wed_lat_raises',
+            name: 'Lateral Raises',
+            sets: 3,
+            repsText: '12–15',
+            minReps: 12,
+            maxReps: 15,
+            restSec: 60,
+            category: 'isolation',
+            priority: true,
+            muscles: 'Side Delts (Priority)',
+            cue: 'Controlled raise to shoulder level, slow eccentric.'
+          }
+        ],
+        expressExercises: [
+          {
+            id: 'wed_incline_press',
+            name: 'Incline Chest Press',
+            sets: 3,
+            repsText: '8–12',
+            minReps: 8,
+            maxReps: 12,
+            restSec: 60,
+            category: 'compound',
+            muscles: 'Upper Chest, Front Delts',
+            cue: '30° bench angle, lower with control, press up and slightly inward.'
+          },
+          {
+            id: 'wed_lat_pulldown',
+            name: 'Lat Pulldown',
+            sets: 3,
+            repsText: '8–12',
+            minReps: 8,
+            maxReps: 12,
+            restSec: 60,
+            category: 'compound',
+            muscles: 'Lats, Upper Back',
+            cue: 'Pull elbows down toward ribs, chest proud, control the stretch up.'
+          },
+          {
+            id: 'wed_exp_superset_curls',
+            name: 'Superset A: Incline Dumbbell Curls',
+            sets: 3,
+            repsText: '10–12',
+            minReps: 10,
+            maxReps: 12,
+            restSec: 0,
+            isSuperset: 'A',
+            category: 'isolation',
+            priority: true,
+            muscles: 'Biceps (Priority)',
+            cue: 'Go straight into Lateral Raises. Elbows pinned slightly behind torso.'
+          },
+          {
+            id: 'wed_exp_superset_lat',
+            name: 'Superset B: Lateral Raises',
+            sets: 3,
+            repsText: '12–15',
+            minReps: 12,
+            maxReps: 15,
+            restSec: 45,
+            isSuperset: 'B',
+            category: 'isolation',
+            priority: true,
+            muscles: 'Side Delts (Priority)',
+            cue: 'Controlled raise to shoulder level, slow eccentric. Rest 45s after pair.'
+          }
+        ]
+      },
+      {
+        id: 'thu',
+        dayIndex: 4,
+        abbr: 'Thu',
+        name: 'Thursday',
+        shortLabel: 'Zone 2',
+        type: 'cardio',
+        tag: 'Office',
+        time: '8:30 PM',
+        title: 'Zone 2 Cardio (Indoor Bike)',
+        durationStandard: '25 min',
+        venue: 'Home',
+        protocol: '25 minutes steady Zone 2 indoor cycling at a conversational pace (~65–75% max HR, ~120–135 bpm).',
+        cues: [
+          'Nose-breathing or full-sentence conversational pace',
+          'Smooth cadence 75–85 RPM, light-to-moderate resistance',
+          'Flushes upper-body soreness from Wednesday & supports fat oxidation'
+        ]
+      },
+      {
+        id: 'fri',
+        dayIndex: 5,
+        abbr: 'Fri',
+        name: 'Friday',
+        shortLabel: 'Rest',
+        type: 'rest',
+        tag: 'WFH',
+        time: 'Active Recovery',
+        title: 'Rest & Active Recovery',
+        venue: 'Home / Outdoors',
+        stepGoal: '8,000–10,000 steps',
+        summary: 'Focus on sleep recovery, light walking, and hitting ~2,200 kcal & ~150g halal protein.',
+        checklistTitle: 'Optional 8-Minute Mobility Flow',
+        checklist: [
+          { id: 'fri_m1', text: 'Thoracic Openers', detail: '2 min — Open upper back & posture after WFH desk week' },
+          { id: 'fri_m2', text: 'Hip Flexor Stretch', detail: '2 min — 60s per side, squeeze glute on kneeling leg' },
+          { id: 'fri_m3', text: 'Wall Calf Stretch', detail: '2 min — Straight & bent-knee holds for ankle mobility' },
+          { id: 'fri_m4', text: 'Shoulder Pass-Throughs', detail: '2 min — Towel or band, slow controlled arcs' }
+        ]
+      },
+      {
+        id: 'sat',
+        dayIndex: 6,
+        abbr: 'Sat',
+        name: 'Saturday',
+        shortLabel: 'Home C',
+        type: 'lifting',
+        tag: 'Weekend',
+        time: 'Flexible Morning',
+        title: 'Home Workout C: Full Body Priority Volume',
+        durationStandard: '40–45 min',
+        durationExpress: '20–25 min',
+        venue: 'Home (Dumbbells / Home Weights)',
+        warmup: '3-min light movement & bodyweight squats.',
+        warmupExpress: '3-min light movement & bodyweight squats. Strict 45–60s rest, priority volume protected.',
+        musclesPrimary: ['quads', 'calves', 'side_delts', 'biceps'],
+        musclesSecondary: ['hamstrings', 'glutes', 'chest', 'core'],
+        musclePills: [
+          { label: 'Quads & Glutes', primary: true },
+          { label: 'Calves', primary: true },
+          { label: 'Side Delts', primary: true },
+          { label: 'Biceps', primary: true },
+          { label: 'Hamstrings', primary: false },
+          { label: 'Chest & Core', primary: false }
+        ],
+        exercises: [
+          {
+            id: 'sat_bss',
+            name: 'Bulgarian Split Squats',
+            sets: 3,
+            repsText: '10–12 / leg',
+            minReps: 10,
+            maxReps: 12,
+            restSec: 90,
+            category: 'compound',
+            priority: true,
+            muscles: 'Quads, Glutes (Priority)',
+            cue: 'Rear foot elevated, slight forward torso lean, drive through front heel.'
+          },
+          {
+            id: 'sat_rdl',
+            name: 'Dumbbell Romanian Deadlifts (RDLs)',
+            sets: 3,
+            repsText: '10–12',
+            minReps: 10,
+            maxReps: 12,
+            restSec: 90,
+            category: 'compound',
+            muscles: 'Hamstrings, Glutes',
+            cue: 'Soft knee bend, push hips straight back, keep dumbbells close to legs.'
+          },
+          {
+            id: 'sat_calf',
+            name: 'Single-Leg Standing Calf Raises',
+            sets: 4,
+            repsText: '12–15 / leg',
+            minReps: 12,
+            maxReps: 15,
+            restSec: 45,
+            category: 'isolation',
+            priority: true,
+            muscles: 'Calves (Priority)',
+            cue: 'Hold a wall/chair for balance, full stretch at bottom, pause at top.'
+          },
+          {
+            id: 'sat_superset_lat',
+            name: 'Superset A: Dumbbell Lateral Raises',
+            sets: 3,
+            repsText: '15–20',
+            minReps: 15,
+            maxReps: 20,
+            restSec: 0,
+            isSuperset: 'A',
+            category: 'isolation',
+            priority: true,
+            muscles: 'Side Delts (Priority)',
+            cue: 'High-rep constant tension, light weight, strict form. Go straight to B.'
+          },
+          {
+            id: 'sat_superset_curls',
+            name: 'Superset B: Dumbbell Curls',
+            sets: 3,
+            repsText: '12–15',
+            minReps: 12,
+            maxReps: 15,
+            restSec: 60,
+            isSuperset: 'B',
+            category: 'isolation',
+            priority: true,
+            muscles: 'Biceps (Priority)',
+            cue: 'Full extension at bottom, hard squeeze at top. Rest 60s after pair.'
+          },
+          {
+            id: 'sat_pushups',
+            name: 'Push-Ups',
+            sets: 3,
+            repsText: 'Near Failure',
+            minReps: null,
+            maxReps: null,
+            restSec: 60,
+            category: 'compound',
+            muscles: 'Chest, Triceps, Core',
+            cue: 'Tight plank body, chest to floor, leave 1–2 reps in reserve on sets 1–2.'
+          }
+        ],
+        expressExercises: [
+          {
+            id: 'sat_bss',
+            name: 'Bulgarian Split Squats',
+            sets: 3,
+            repsText: '10–12 / leg',
+            minReps: 10,
+            maxReps: 12,
+            restSec: 60,
+            category: 'compound',
+            priority: true,
+            muscles: 'Quads, Glutes (Priority)',
+            cue: 'Rear foot elevated, slight forward torso lean, drive through front heel.'
+          },
+          {
+            id: 'sat_calf',
+            name: 'Single-Leg Standing Calf Raises',
+            sets: 3,
+            repsText: '12–15 / leg',
+            minReps: 12,
+            maxReps: 15,
+            restSec: 45,
+            category: 'isolation',
+            priority: true,
+            muscles: 'Calves (Priority)',
+            cue: 'Hold a wall/chair for balance, full stretch at bottom, pause at top.'
+          },
+          {
+            id: 'sat_superset_lat',
+            name: 'Superset A: Dumbbell Lateral Raises',
+            sets: 3,
+            repsText: '15–20',
+            minReps: 15,
+            maxReps: 20,
+            restSec: 0,
+            isSuperset: 'A',
+            category: 'isolation',
+            priority: true,
+            muscles: 'Side Delts (Priority)',
+            cue: 'High-rep constant tension, light weight, strict form. Go straight to B.'
+          },
+          {
+            id: 'sat_superset_curls',
+            name: 'Superset B: Dumbbell Curls',
+            sets: 3,
+            repsText: '12–15',
+            minReps: 12,
+            maxReps: 15,
+            restSec: 45,
+            isSuperset: 'B',
+            category: 'isolation',
+            priority: true,
+            muscles: 'Biceps (Priority)',
+            cue: 'Full extension at bottom, hard squeeze at top. Rest 45s after pair.'
+          }
+        ]
+      },
+      {
+        id: 'sun',
+        dayIndex: 0,
+        abbr: 'Sun',
+        name: 'Sunday',
+        shortLabel: 'Rest',
+        type: 'rest',
+        tag: 'Weekend',
+        time: 'Full Recharge',
+        title: 'Full Rest & Recharge',
+        venue: 'Home / Family Walk',
+        stepGoal: '8,000–10,000 steps',
+        summary: 'Full nervous system & muscle recovery ahead of Monday 7:00 AM Gym A. Stay close to ~150g halal protein.',
+        checklistTitle: 'Sunday Prep & Recovery Anchors',
+        checklist: [
+          { id: 'sun_r1', text: 'Family Walk / Light Steps', detail: 'Target 8,000–10,000 relaxed steps outdoors' },
+          { id: 'sun_r2', text: 'Halal Protein Anchor (~150g)', detail: 'Saturday REWE shop covers Sunday + Monday morning' },
+          { id: 'sun_r3', text: 'Gym Bag & Clothes Ready', detail: 'Zero-friction start for Monday 7:00 AM Gym A' },
+          { id: 'sun_r4', text: 'Lights Out by 11:00 PM', detail: '7.5h sleep window (11:00 PM – 6:30 AM)' }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. STATE & LOCAL STORAGE
+    // =========================================================================
+    const STORAGE_KEY = 'recompos_training_hub_v1';
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {
+        console.warn('LocalStorage unavailable:', e);
+      }
+      return {
+        modes: { mon: 'standard', wed: 'standard', sat: 'standard' },
+        sets: {},        // { [exerciseId]: [ { weight: '', reps: '', done: false }, ... ] }
+        cardioDone: {},  // { tue: false, thu: false }
+        checklist: {},   // { fri_m1: false, ... }
+        soundEnabled: true
+      };
+    }
+
+    let appState = loadState();
+    let currentView = 'daily';
+    const todayJsIndex = new Date().getDay(); // 0=Sun, 1=Mon...
+    let selectedDayIdx = TRAINING_PLAN.findIndex(d => d.dayIndex === todayJsIndex);
+    if (selectedDayIdx === -1) selectedDayIdx = 0;
+
+    // Cardio timer state (per-session in memory)
+    let cardioTimer = {
+      running: false,
+      totalSec: 25 * 60,
+      remainingSec: 25 * 60,
+      mode: 25, // 25 or 15
+      intervalId: null
+    };
+
+    // Floating Rest Timer state
+    let restTimer = {
+      active: false,
+      totalSec: 90,
+      remainingSec: 90,
+      intervalId: null,
+      label: 'Recover for next set'
+    };
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        console.warn('Could not save state:', e);
+      }
+    }
+
+    // =========================================================================
+    // 3. WEB AUDIO CHIME (No External URLs)
+    // =========================================================================
+    function playChime() {
+      if (!appState.soundEnabled) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const ctx = new AudioCtx();
+        const now = ctx.currentTime;
+        const freqs = [587.33, 880]; // D5 -> A5 crisp athletic chime
+        freqs.forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + i * 0.12);
+          gain.gain.setValueAtTime(0.001, now + i * 0.12);
+          gain.gain.exponentialRampToValueAtTime(0.18, now + i * 0.12 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.12 + 0.35);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + i * 0.12);
+          osc.stop(now + i * 0.12 + 0.36);
+        });
+      } catch (e) {
+        // Ignore if audio context blocked
+      }
+    }
+
+    // =========================================================================
+    // 4. HELPER FUNCTIONS
+    // =========================================================================
+    function formatMMSS(seconds) {
+      const s = Math.max(0, Math.floor(seconds));
+      const m = Math.floor(s / 60);
+      const rem = s % 60;
+      return `${String(m).padStart(2, '0')}:${String(rem).padStart(2, '0')}`;
+    }
+
+    function showToast(message) {
+      const box = document.getElementById('toast-box');
+      const txt = document.getElementById('toast-text');
+      txt.textContent = message;
+      box.classList.remove('-translate-y-8', 'opacity-0', 'pointer-events-none');
+      clearTimeout(box._timeout);
+      box._timeout = setTimeout(() => {
+        box.classList.add('-translate-y-8', 'opacity-0', 'pointer-events-none');
+      }, 2400);
+    }
+
+    function getExercisesForDay(day) {
+      if (day.type !== 'lifting') return [];
+      const mode = appState.modes[day.id] || 'standard';
+      return mode === 'express' ? day.expressExercises : day.exercises;
+    }
+
+    function ensureSetArray(ex) {
+      if (!appState.sets[ex.id]) {
+        appState.sets[ex.id] = Array.from({ length: ex.sets }, () => ({
+          weight: '',
+          reps: '',
+          done: false
+        }));
+      } else if (appState.sets[ex.id].length < ex.sets) {
+        while (appState.sets[ex.id].length < ex.sets) {
+          appState.sets[ex.id].push({ weight: '', reps: '', done: false });
+        }
+      }
+      return appState.sets[ex.id];
+    }
+
+    function getDayCompletion(day) {
+      if (day.type === 'lifting') {
+        const exList = getExercisesForDay(day);
+        let total = 0;
+        let done = 0;
+        exList.forEach(ex => {
+          const arr = ensureSetArray(ex);
+          for (let i = 0; i < ex.sets; i++) {
+            total++;
+            if (arr[i] && arr[i].done) done++;
+          }
+        });
+        return total === 0 ? 0 : Math.round((done / total) * 100);
+      }
+      if (day.type === 'cardio') {
+        return appState.cardioDone[day.id] ? 100 : 0;
+      }
+      if (day.type === 'rest') {
+        const items = day.checklist || [];
+        if (!items.length) return 0;
+        const done = items.filter(item => appState.checklist[item.id]).length;
+        return Math.round((done / items.length) * 100);
+      }
+      return 0;
+    }
+
+    // Automatic Double Progression Engine
+    function evaluateProgression(ex) {
+      if (!ex.minReps || !ex.maxReps) return null;
+      const arr = ensureSetArray(ex).slice(0, ex.sets);
+      let allHitTop = true;
+      let maxWeight = 0;
+
+      for (let i = 0; i < arr.length; i++) {
+        const w = parseFloat(arr[i].weight);
+        const r = parseFloat(arr[i].reps);
+        if (isNaN(w) || w <= 0 || isNaN(r) || r < ex.maxReps) {
+          allHitTop = false;
+          break;
+        }
+        if (w > maxWeight) maxWeight = w;
+      }
+
+      if (!allHitTop) return null;
+
+      const isCompound = ex.category === 'compound';
+      const incText = isCompound ? '+2.5 to +5 kg' : '+1 to +2 kg';
+      const suggestedWeight = isCompound ? (maxWeight + 2.5) : (maxWeight + 1);
+      return {
+        incText,
+        suggestedWeight,
+        resetReps: ex.minReps
+      };
+    }
+
+    // =========================================================================
+    // 5. INLINE SVG ICONS & ANATOMICAL MUSCLE MAP
+    // =========================================================================
+    function getSessionIconSVG(type, classes = 'w-4 h-4') {
+      if (type === 'lifting') {
+        return `<svg class="${classes}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6.5 6.5h2v11h-2zM15.5 6.5h2v11h-2zM3.5 9h3v6h-3zM17.5 9h3v6h-3zM8.5 12h7" />
+        </svg>`;
+      }
+      if (type === 'cardio') {
+        return `<svg class="${classes}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <circle cx="5.5" cy="17.5" r="3.5" />
+          <circle cx="18.5" cy="17.5" r="3.5" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 6a1 1 0 100-2 1 1 0 000 2zm-3 11.5V14l-3-3 4-3 2 3h2" />
+        </svg>`;
+      }
+      return `<svg class="${classes}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+      </svg>`;
+    }
+
+    function renderMuscleMapSVG(primaryList = [], secondaryList = []) {
+      const cls = (key) => {
+        if (primaryList.includes(key)) return 'muscle-primary';
+        if (secondaryList.includes(key)) return 'muscle-secondary';
+        return 'muscle-inactive';
+      };
+
+      return `
+        <div class="flex items-center justify-center gap-4 sm:gap-8 py-2">
+          <!-- FRONT VIEW -->
+          <div class="flex flex-col items-center">
+            <svg viewBox="0 0 140 245" class="w-28 sm:w-32 h-auto">
+              <!-- Head & Neck -->
+              <circle cx="70" cy="20" r="12" fill="#1E293B" />
+              <rect x="64" y="32" width="12" height="10" rx="4" fill="#1E293B" />
+              <!-- Shoulders (Front & Side Delts) -->
+              <ellipse cx="42" cy="52" rx="11" ry="13" class="${cls('side_delts')}" />
+              <ellipse cx="98" cy="52" rx="11" ry="13" class="${cls('side_delts')}" />
+              <circle cx="48" cy="50" r="7" class="${cls('front_delts')}" />
+              <circle cx="92" cy="50" r="7" class="${cls('front_delts')}" />
+              <!-- Chest -->
+              <path d="M49 45 Q70 43 91 45 L88 68 Q70 72 52 68 Z" class="${cls('chest')}" />
+              <!-- Biceps -->
+              <rect x="31" y="65" width="12" height="28" rx="6" class="${cls('biceps')}" />
+              <rect x="97" y="65" width="12" height="28" rx="6" class="${cls('biceps')}" />
+              <!-- Forearms -->
+              <rect x="28" y="95" width="10" height="30" rx="5" fill="#1E293B" />
+              <rect x="102" y="95" width="10" height="30" rx="5" fill="#1E293B" />
+              <!-- Core / Abs -->
+              <rect x="54" y="72" width="32" height="44" rx="7" class="${cls('core')}" />
+              <!-- Pelvis -->
+              <path d="M51 118 L89 118 L84 134 L56 134 Z" fill="#1E293B" />
+              <!-- Quads -->
+              <path d="M51 132 L68 132 L65 184 L50 184 Z" rx="6" class="${cls('quads')}" />
+              <path d="M72 132 L89 132 L90 184 L75 184 Z" rx="6" class="${cls('quads')}" />
+              <!-- Calves (Front Tibialis / Lower Leg) -->
+              <rect x="52" y="189" width="12" height="42" rx="6" class="${cls('calves')}" />
+              <rect x="76" y="189" width="12" height="42" rx="6" class="${cls('calves')}" />
+            </svg>
+            <span class="text-[10px] font-bold uppercase tracking-widest text-slate-500 mt-1">Front</span>
+          </div>
+
+          <!-- BACK VIEW -->
+          <div class="flex flex-col items-center">
+            <svg viewBox="0 0 140 245" class="w-28 sm:w-32 h-auto">
+              <!-- Head & Neck -->
+              <circle cx="70" cy="20" r="12" fill="#1E293B" />
+              <rect x="64" y="32" width="12" height="10" rx="4" fill="#1E293B" />
+              <!-- Rear/Side Delts -->
+              <ellipse cx="42" cy="52" rx="11" ry="13" class="${cls('side_delts')}" />
+              <ellipse cx="98" cy="52" rx="11" ry="13" class="${cls('side_delts')}" />
+              <!-- Upper Back & Lats -->
+              <path d="M48 44 L92 44 L86 96 L54 96 Z" class="${cls('back')}" />
+              <!-- Triceps / Arms -->
+              <rect x="31" y="65" width="12" height="28" rx="6" fill="#1E293B" />
+              <rect x="97" y="65" width="12" height="28" rx="6" fill="#1E293B" />
+              <!-- Forearms -->
+              <rect x="28" y="95" width="10" height="30" rx="5" fill="#1E293B" />
+              <rect x="102" y="95" width="10" height="30" rx="5" fill="#1E293B" />
+              <!-- Lower Back -->
+              <rect x="56" y="98" width="28" height="16" rx="4" fill="#1E293B" />
+              <!-- Glutes -->
+              <ellipse cx="59" cy="126" rx="12" ry="13" class="${cls('glutes')}" />
+              <ellipse cx="81" cy="126" rx="12" ry="13" class="${cls('glutes')}" />
+              <!-- Hamstrings -->
+              <rect x="50" y="140" width="16" height="44" rx="7" class="${cls('hamstrings')}" />
+              <rect x="74" y="140" width="16" height="44" rx="7" class="${cls('hamstrings')}" />
+              <!-- Calves -->
+              <ellipse cx="58" cy="208" rx="8" ry="20" class="${cls('calves')}" />
+              <ellipse cx="82" cy="208" rx="8" ry="20" class="${cls('calves')}" />
+            </svg>
+            <span class="text-[10px] font-bold uppercase tracking-widest text-slate-500 mt-1">Back</span>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 6. RENDER WEEK STRIP
+    // =========================================================================
+    function renderWeekStrip() {
+      const strip = document.getElementById('week-strip');
+      strip.innerHTML = TRAINING_PLAN.map((day, idx) => {
+        const isSelected = idx === selectedDayIdx;
+        const isToday = day.dayIndex === todayJsIndex;
+        const pct = getDayCompletion(day);
+        const circ = 2 * Math.PI * 10; // r=10 -> 62.83
+        const offset = circ - (pct / 100) * circ;
+
+        let accentColor = '#A3E635';
+        if (day.type === 'cardio') accentColor = '#38BDF8';
+        if (day.type === 'rest') accentColor = '#94A3B8';
+        if (pct === 100) accentColor = '#10B981';
+
+        const activeBorder = isSelected
+          ? (day.type === 'cardio' ? 'border-cyanAccent bg-cyanAccent/10' : day.type === 'rest' ? 'border-slate-400 bg-slate-800/80' : 'border-limeAccent bg-limeAccent/10')
+          : 'border-cardBorder bg-card hover:border-slate-700';
+
+        return `
+          <button onclick="selectDay(${idx})" class="relative flex flex-col items-center justify-between p-2 rounded-xl border transition-all duration-200 ${activeBorder} min-w-[46px]">
+            ${isToday ? `<span class="absolute -top-2 left-1/2 -translate-x-1/2 px-1.5 py-0.5 rounded-full bg-limeAccent text-obsidian text-[8px] font-extrabold tracking-wider uppercase shadow">TODAY</span>` : ''}
+            <span class="text-[11px] font-bold ${isSelected ? 'text-white' : 'text-slate-400'}">${day.abbr}</span>
+
+            <!-- Circular Completion Ring + Icon -->
+            <div class="relative w-7 h-7 my-1 flex items-center justify-center">
+              <svg class="w-7 h-7 -rotate-90" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10" fill="none" stroke="#1F2937" stroke-width="2" />
+                <circle cx="12" cy="12" r="10" fill="none" stroke="${accentColor}" stroke-width="2" stroke-linecap="round" stroke-dasharray="${circ}" stroke-dashoffset="${offset}" />
+              </svg>
+              <div class="absolute ${pct === 100 ? 'text-emeraldAccent' : isSelected ? 'text-white' : 'text-slate-400'}">
+                ${pct === 100
+                  ? `<svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>`
+                  : getSessionIconSVG(day.type, 'w-3.5 h-3.5')
+                }
+              </div>
+            </div>
+
+            <span class="text-[10px] font-semibold truncate max-w-full ${isSelected ? 'text-white' : 'text-slate-300'}">${day.shortLabel}</span>
+            <span class="text-[9px] text-slate-500 font-medium hidden sm:block">${day.tag}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 7. RENDER DAILY CONTENT
+    // =========================================================================
+    function renderDayContent() {
+      const day = TRAINING_PLAN[selectedDayIdx];
+      const container = document.getElementById('day-content');
+
+      if (day.type === 'lifting') {
+        container.innerHTML = renderLiftingDay(day);
+      } else if (day.type === 'cardio') {
+        container.innerHTML = renderCardioDay(day);
+      } else {
+        container.innerHTML = renderRestDay(day);
+      }
+    }
+
+    function renderLiftingDay(day) {
+      const mode = appState.modes[day.id] || 'standard';
+      const isExpress = mode === 'express';
+      const exercises = getExercisesForDay(day);
+      const pct = getDayCompletion(day);
+
+      return `
+        <!-- Hero Card: Session Header + Muscle Map -->
+        <div class="bg-card border border-cardBorder rounded-2xl p-4 sm:p-5 shadow-lg">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <!-- Left Info -->
+            <div class="space-y-2.5 flex-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-1 rounded-lg bg-limeAccent/15 text-limeAccent text-xs font-bold">${day.time}</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-semibold">${day.tag} Day</span>
+                <span class="px-2.5 py-1 rounded-lg ${isExpress ? 'bg-amberAccent/15 text-amberAccent' : 'bg-slate-800 text-slate-300'} text-xs font-semibold">
+                  ${isExpress ? day.durationExpress : day.durationStandard}
+                </span>
+              </div>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight">${day.title}</h2>
+              <p class="text-xs sm:text-sm text-slate-400 flex items-center gap-1.5">
+                <svg class="w-4 h-4 text-slate-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+                <span>${day.venue}</span>
+              </p>
+
+              <!-- Muscle Pills -->
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                ${day.musclePills.map(m => `
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${m.primary
+                    ? 'bg-limeAccent/15 border-limeAccent/40 text-limeAccent'
+                    : 'bg-cyanAccent/10 border-cyanAccent/30 text-cyanAccent'}">
+                    ${m.label}
+                  </span>
+                `).join('')}
+              </div>
+
+              <!-- Warm-up Box -->
+              <div class="mt-3 p-3 rounded-xl bg-obsidian/70 border border-cardBorder text-xs text-slate-300">
+                <span class="font-bold text-white uppercase tracking-wider text-[10px] block mb-0.5">Warm-Up Protocol</span>
+                ${isExpress ? day.warmupExpress : day.warmup}
+              </div>
+            </div>
+
+            <!-- Right Visual: Anatomical Muscle Map -->
+            <div class="bg-obsidian/60 border border-cardBorder rounded-2xl p-3 sm:px-6 flex flex-col items-center justify-center shrink-0">
+              ${renderMuscleMapSVG(day.musclesPrimary, day.musclesSecondary)}
+              <div class="flex items-center gap-3 mt-1 text-[10px] text-slate-400">
+                <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-limeAccent"></span>Primary</span>
+                <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-cyanAccent/70"></span>Secondary</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Session Progress Bar -->
+          <div class="mt-5 pt-4 border-t border-cardBorder">
+            <div class="flex items-center justify-between text-xs mb-1.5">
+              <span class="font-semibold text-slate-300">Session Progress</span>
+              <span class="font-bold tabular-nums ${pct === 100 ? 'text-emeraldAccent' : 'text-limeAccent'}">${pct}% Completed</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-slate-800 overflow-hidden">
+              <div class="h-full rounded-full transition-all duration-300 ${pct === 100 ? 'bg-emeraldAccent' : 'bg-limeAccent'}" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mode Toggle: Full Plan vs Express Mode -->
+        <div class="bg-card border border-cardBorder rounded-2xl p-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div class="grid grid-cols-2 gap-1.5 flex-1">
+            <button onclick="setDayMode('${day.id}', 'standard')" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all ${!isExpress ? 'bg-limeAccent text-obsidian shadow' : 'text-slate-400 hover:text-white'}">
+              Full Plan (45 min)
+            </button>
+            <button onclick="setDayMode('${day.id}', 'express')" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all ${isExpress ? 'bg-amberAccent text-obsidian shadow' : 'text-slate-400 hover:text-white'}">
+              Express / Tired (20–25m)
+            </button>
+          </div>
+          <button onclick="resetDayCheckmarks('${day.id}')" class="px-3 py-2 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-xs font-semibold text-slate-300 transition shrink-0">
+            Reset Checkmarks (Keep Weights)
+          </button>
+        </div>
+
+        ${isExpress ? `
+          <div class="p-3.5 rounded-2xl bg-amberAccent/10 border border-amberAccent/30 flex items-start gap-3">
+            <div class="p-1.5 rounded-lg bg-amberAccent/20 text-amberAccent shrink-0 mt-0.5">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+              </svg>
+            </div>
+            <div class="text-xs text-amber-200/90 leading-relaxed">
+              <strong class="text-amberAccent">Express Mode Active:</strong> Strict 45–60s rest, push sets near failure. Protects your priority hypertrophy volume (shoulders, biceps, thighs, calves) in half the time.
+            </div>
+          </div>
+        ` : ''}
+
+        <!-- Exercise Cards -->
+        <div class="space-y-3">
+          ${exercises.map((ex, i) => renderExerciseCard(ex, i + 1)).join('')}
+        </div>
+      `;
+    }
+
+    function renderExerciseCard(ex, number) {
+      const setsArr = ensureSetArray(ex).slice(0, ex.sets);
+      const completedCount = setsArr.filter(s => s.done).length;
+      const allDone = completedCount === ex.sets;
+      const progression = evaluateProgression(ex);
+
+      return `
+        <div class="bg-card border ${allDone ? 'border-emeraldAccent/50' : 'border-cardBorder'} rounded-2xl p-4 transition-all duration-200">
+          <!-- Card Header -->
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-start gap-3">
+              <div class="w-8 h-8 rounded-xl ${allDone ? 'bg-emeraldAccent/20 text-emeraldAccent' : ex.priority ? 'bg-limeAccent/15 text-limeAccent' : 'bg-slate-800 text-slate-300'} flex items-center justify-center font-extrabold text-sm shrink-0">
+                ${allDone ? '✓' : number}
+              </div>
+              <div>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <h3 class="text-sm sm:text-base font-bold text-white">${ex.name}</h3>
+                  ${ex.priority ? `<span class="px-2 py-0.5 rounded-md bg-limeAccent/15 text-limeAccent text-[10px] font-bold uppercase tracking-wider">Priority</span>` : ''}
+                  ${ex.isSuperset ? `<span class="px-2 py-0.5 rounded-md bg-amberAccent/15 text-amberAccent text-[10px] font-bold uppercase tracking-wider">Superset ${ex.isSuperset}</span>` : ''}
+                </div>
+                <p class="text-xs text-slate-400 mt-0.5">${ex.muscles}</p>
+              </div>
+            </div>
+
+            <!-- Sets x Reps + Clickable Rest Pill -->
+            <div class="flex flex-wrap items-center justify-end gap-1.5 shrink-0">
+              <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200 text-xs font-bold tabular-nums">${ex.sets} × ${ex.repsText}</span>
+              ${ex.restSec > 0 ? `
+                <button onclick="startRestTimer(${ex.restSec}, '${ex.name.replace(/'/g, "\\'")}')" class="px-2.5 py-1 rounded-lg bg-cyanAccent/10 hover:bg-cyanAccent/20 border border-cyanAccent/30 text-cyanAccent text-xs font-bold tabular-nums flex items-center gap-1 transition" title="Start Rest Timer">
+                  <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                  ${ex.restSec}s
+                </button>
+              ` : `
+                <span class="px-2.5 py-1 rounded-lg bg-amberAccent/10 border border-amberAccent/30 text-amberAccent text-xs font-bold">0s → B</span>
+              `}
+            </div>
+          </div>
+
+          <!-- Automatic Double Progression Banner -->
+          ${progression ? `
+            <div class="mt-3 p-2.5 rounded-xl bg-limeAccent/15 border border-limeAccent/40 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 text-xs text-limeAccent font-bold">
+                <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                </svg>
+                <span>NEXT WEEK TARGET: ${progression.incText} (try ~${progression.suggestedWeight} kg × ${progression.resetReps} reps)</span>
+              </div>
+            </div>
+          ` : ''}
+
+          <!-- Expandable Form Cue -->
+          <details class="mt-3 group">
+            <summary class="text-xs font-semibold text-slate-400 hover:text-slate-200 cursor-pointer list-none flex items-center gap-1 select-none">
+              <svg class="w-3.5 h-3.5 transition-transform group-open:rotate-90" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+              Form Cue & Execution
+            </summary>
+            <p class="mt-1.5 pl-4 text-xs text-slate-300 leading-relaxed border-l-2 border-limeAccent/40">${ex.cue}</p>
+          </details>
+
+          <!-- Interactive Set Rows -->
+          <div class="mt-3.5 space-y-2">
+            <div class="grid grid-cols-12 gap-2 text-[10px] font-bold uppercase tracking-wider text-slate-500 px-1">
+              <div class="col-span-2">Set</div>
+              <div class="col-span-4">${ex.isTimed ? 'Load (opt)' : 'Weight (kg)'}</div>
+              <div class="col-span-4">${ex.isTimed ? 'Seconds' : 'Reps'}</div>
+              <div class="col-span-2 text-right">Done</div>
+            </div>
+            ${setsArr.map((setObj, sIdx) => `
+              <div class="grid grid-cols-12 gap-2 items-center p-1.5 rounded-xl ${setObj.done ? 'bg-emeraldAccent/10 border border-emeraldAccent/30' : 'bg-obsidian/70 border border-cardBorder'}">
+                <div class="col-span-2 pl-2 text-xs font-bold tabular-nums ${setObj.done ? 'text-emeraldAccent' : 'text-slate-400'}">
+                  #${sIdx + 1}
+                </div>
+                <div class="col-span-4">
+                  <input type="number" step="0.5" min="0" placeholder="kg" value="${setObj.weight}"
+                    onchange="updateSetInput('${ex.id}', ${sIdx}, 'weight', this.value)"
+                    class="w-full bg-card border border-cardBorder focus:border-limeAccent rounded-lg px-2.5 py-1.5 text-xs sm:text-sm font-semibold text-white tabular-nums outline-none transition" />
+                </div>
+                <div class="col-span-4">
+                  <input type="number" step="1" min="0" placeholder="${ex.isTimed ? 'sec' : ex.repsText}" value="${setObj.reps}"
+                    onchange="updateSetInput('${ex.id}', ${sIdx}, 'reps', this.value)"
+                    class="w-full bg-card border border-cardBorder focus:border-limeAccent rounded-lg px-2.5 py-1.5 text-xs sm:text-sm font-semibold text-white tabular-nums outline-none transition" />
+                </div>
+                <div class="col-span-2 flex justify-end pr-1">
+                  <button onclick="toggleSetDone('${ex.id}', ${sIdx}, ${ex.restSec}, '${ex.name.replace(/'/g, "\\'")}')"
+                    class="w-8 h-8 rounded-lg flex items-center justify-center transition-all ${setObj.done
+                      ? 'bg-emeraldAccent text-obsidian shadow-sm'
+                      : 'bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white'}">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.8">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCardioDay(day) {
+      const isDone = !!appState.cardioDone[day.id];
+      const progressPct = Math.round(((cardioTimer.totalSec - cardioTimer.remainingSec) / cardioTimer.totalSec) * 100);
+
+      return `
+        <div class="bg-card border border-cardBorder rounded-2xl p-5 sm:p-6 shadow-lg space-y-6">
+          <!-- Header -->
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="space-y-1.5">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-1 rounded-lg bg-cyanAccent/15 text-cyanAccent text-xs font-bold">${day.time}</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-semibold">${day.tag} Day</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-semibold">${day.venue}</span>
+              </div>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-white">${day.title}</h2>
+            </div>
+            <button onclick="toggleCardioDone('${day.id}')" class="px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all flex items-center gap-2 ${isDone
+              ? 'bg-emeraldAccent text-obsidian shadow-lg shadow-emeraldAccent/20'
+              : 'bg-cyanAccent/15 hover:bg-cyanAccent/25 border border-cyanAccent/40 text-cyanAccent'}">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+              ${isDone ? 'Session Completed' : 'Mark Session Done'}
+            </button>
+          </div>
+
+          <!-- Pulsing Zone 2 Gauge + Interactive Timer -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-center bg-obsidian/70 border border-cardBorder rounded-2xl p-5">
+            <!-- Animated Pulsing HR Gauge -->
+            <div class="flex flex-col items-center justify-center py-4">
+              <div class="relative w-44 h-44 flex items-center justify-center">
+                <svg class="w-44 h-44" viewBox="0 0 180 180">
+                  <circle cx="90" cy="90" r="78" fill="none" stroke="#1E293B" stroke-width="8" />
+                  <circle cx="90" cy="90" r="78" fill="none" stroke="#38BDF8" stroke-width="8" stroke-dasharray="140 350" stroke-linecap="round" class="animate-pulse-ring" />
+                  <circle cx="90" cy="90" r="62" fill="rgba(56, 189, 248, 0.08)" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="1.5" />
+                </svg>
+                <div class="absolute text-center">
+                  <span class="text-[10px] font-extrabold uppercase tracking-widest text-cyanAccent block">Zone 2 Target</span>
+                  <span class="text-2xl font-extrabold text-white tabular-nums block mt-0.5">120–135</span>
+                  <span class="text-xs font-semibold text-slate-400">BPM • 65–75% Max</span>
+                </div>
+              </div>
+              <p class="text-xs text-slate-400 text-center mt-2 max-w-xs">${day.protocol}</p>
+            </div>
+
+            <!-- Interactive Countdown Timer -->
+            <div class="flex flex-col items-center justify-center space-y-4">
+              <div class="flex bg-card border border-cardBorder p-1 rounded-xl">
+                <button onclick="setCardioMode(25)" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition ${cardioTimer.mode === 25 ? 'bg-cyanAccent text-obsidian' : 'text-slate-400 hover:text-white'}">
+                  Standard (25 min)
+                </button>
+                <button onclick="setCardioMode(15)" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition ${cardioTimer.mode === 15 ? 'bg-amberAccent text-obsidian' : 'text-slate-400 hover:text-white'}">
+                  Quick Spin (15 min)
+                </button>
+              </div>
+
+              <div id="cardio-timer-display" class="text-5xl sm:text-6xl font-extrabold text-white tabular-nums tracking-tight">
+                ${formatMMSS(cardioTimer.remainingSec)}
+              </div>
+
+              <div class="w-full max-w-xs h-2 rounded-full bg-slate-800 overflow-hidden">
+                <div id="cardio-progress-bar" class="h-full bg-cyanAccent transition-all duration-300" style="width: ${progressPct}%"></div>
+              </div>
+
+              <div class="flex items-center gap-2.5">
+                <button id="cardio-toggle-btn" onclick="toggleCardioTimer()" class="px-6 py-2.5 rounded-xl bg-cyanAccent hover:bg-sky-300 text-obsidian font-extrabold text-sm transition shadow-lg shadow-cyanAccent/20">
+                  ${cardioTimer.running ? 'Pause' : 'Start Ride'}
+                </button>
+                <button onclick="resetCardioTimer()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-sm transition">
+                  Reset
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pacing & Breathing Cues -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            ${day.cues.map((cue, idx) => `
+              <div class="p-3.5 rounded-xl bg-obsidian/60 border border-cardBorder flex items-start gap-2.5">
+                <span class="w-6 h-6 rounded-lg bg-cyanAccent/15 text-cyanAccent text-xs font-bold flex items-center justify-center shrink-0">${idx + 1}</span>
+                <p class="text-xs text-slate-300 leading-relaxed">${cue}</p>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderRestDay(day) {
+      const pct = getDayCompletion(day);
+
+      return `
+        <div class="bg-card border border-cardBorder rounded-2xl p-5 sm:p-6 shadow-lg space-y-6">
+          <!-- Header -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-1.5">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-bold">${day.time}</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-semibold">${day.tag} Day</span>
+              </div>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-white">${day.title}</h2>
+              <p class="text-sm text-slate-400">${day.summary}</p>
+            </div>
+
+            <!-- Step Goal Visual Pill -->
+            <div class="p-4 rounded-2xl bg-obsidian/70 border border-cardBorder flex items-center gap-3.5 shrink-0">
+              <div class="w-11 h-11 rounded-xl bg-emeraldAccent/15 text-emeraldAccent flex items-center justify-center">
+                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                </svg>
+              </div>
+              <div>
+                <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Daily Step Goal</p>
+                <p class="text-base font-extrabold text-white tabular-nums">${day.stepGoal}</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mobility / Recovery Checklist -->
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold text-white uppercase tracking-wider">${day.checklistTitle}</h3>
+              <span class="text-xs font-bold tabular-nums text-emeraldAccent">${pct}% Done</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              ${day.checklist.map(item => {
+                const checked = !!appState.checklist[item.id];
+                return `
+                  <button onclick="toggleChecklistItem('${item.id}')" class="text-left p-4 rounded-xl border transition-all flex items-start gap-3 ${checked
+                    ? 'bg-emeraldAccent/10 border-emeraldAccent/40'
+                    : 'bg-obsidian/60 border-cardBorder hover:border-slate-700'}">
+                    <div class="w-6 h-6 rounded-lg flex items-center justify-center shrink-0 mt-0.5 ${checked
+                      ? 'bg-emeraldAccent text-obsidian'
+                      : 'bg-slate-800 text-slate-500'}">
+                      <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                      </svg>
+                    </div>
+                    <div>
+                      <p class="text-sm font-bold ${checked ? 'text-emerald-300 line-through' : 'text-white'}">${item.text}</p>
+                      <p class="text-xs text-slate-400 mt-0.5">${item.detail}</p>
+                    </div>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 8. RENDER WEEK OVERVIEW TAB
+    // =========================================================================
+    function renderWeekOverview() {
+      const container = document.getElementById('view-overview');
+
+      const priorityVolume = [
+        { name: 'Shoulders (Side & Front)', standard: 13, express: 9, color: 'bg-limeAccent' },
+        { name: 'Thighs (Quads & Hams)', standard: 12, express: 6, color: 'bg-limeAccent' },
+        { name: 'Biceps (Long & Brachialis)', standard: 9, express: 6, color: 'bg-cyanAccent' },
+        { name: 'Calves (Standing & Press)', standard: 8, express: 6, color: 'bg-emeraldAccent' }
+      ];
+
+      container.innerHTML = `
+        <!-- 7-Day Visual Calendar Grid -->
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-lg font-extrabold text-white">7-Day Training Schedule</h2>
+            <span class="text-xs text-slate-400">Tap any day to open</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            ${TRAINING_PLAN.map((day, idx) => {
+              const pct = getDayCompletion(day);
+              const isToday = day.dayIndex === todayJsIndex;
+              const badgeColor = day.type === 'lifting' ? 'bg-limeAccent/15 text-limeAccent'
+                : day.type === 'cardio' ? 'bg-cyanAccent/15 text-cyanAccent'
+                : 'bg-slate-800 text-slate-400';
+
+              return `
+                <button onclick="jumpToDay(${idx})" class="text-left bg-card hover:bg-slate-800/80 border ${isToday ? 'border-limeAccent/60' : 'border-cardBorder'} rounded-2xl p-4 transition-all flex flex-col justify-between gap-3">
+                  <div>
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                      <span class="text-xs font-extrabold uppercase tracking-wider text-slate-300">${day.name}</span>
+                      <span class="px-2 py-0.5 rounded-md text-[10px] font-bold ${badgeColor}">${day.shortLabel}</span>
+                    </div>
+                    <h3 class="text-sm font-bold text-white leading-snug">${day.title}</h3>
+                    <p class="text-xs text-slate-400 mt-1">${day.time} • ${day.tag}</p>
+                  </div>
+                  <div class="pt-2 border-t border-cardBorder flex items-center justify-between">
+                    <span class="text-[11px] font-semibold text-slate-400">${day.durationStandard || 'Recovery'}</span>
+                    <span class="text-xs font-bold tabular-nums ${pct === 100 ? 'text-emeraldAccent' : 'text-slate-300'}">${pct}%</span>
+                  </div>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </div>
+
+        <!-- Priority Muscle Volume + Recomp Targets -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <!-- Weekly Priority Volume Bar Chart -->
+          <div class="bg-card border border-cardBorder rounded-2xl p-5 space-y-4">
+            <div>
+              <h3 class="text-base font-extrabold text-white">Weekly Priority Muscle Volume</h3>
+              <p class="text-xs text-slate-400 mt-0.5">Direct working sets per week (Full Plan vs. Express Mode)</p>
+            </div>
+            <div class="space-y-3.5">
+              ${priorityVolume.map(m => {
+                const stdPct = Math.round((m.standard / 15) * 100);
+                const expPct = Math.round((m.express / 15) * 100);
+                return `
+                  <div class="space-y-1">
+                    <div class="flex items-center justify-between text-xs">
+                      <span class="font-semibold text-slate-200">${m.name}</span>
+                      <span class="tabular-nums text-slate-400"><strong class="text-white">${m.standard} sets</strong> <span class="text-amberAccent">(${m.express} Express)</span></span>
+                    </div>
+                    <div class="w-full h-2.5 rounded-full bg-slate-800 overflow-hidden relative">
+                      <div class="h-full ${m.color} rounded-full opacity-35" style="width: ${stdPct}%"></div>
+                      <div class="h-full ${m.color} rounded-full absolute top-0 left-0" style="width: ${expPct}%"></div>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- Compact Recomp Daily Targets Card -->
+          <div class="bg-card border border-cardBorder rounded-2xl p-5 flex flex-col justify-between space-y-4">
+            <div>
+              <span class="px-2.5 py-1 rounded-lg bg-emeraldAccent/15 text-emeraldAccent text-[10px] font-extrabold uppercase tracking-wider">100% Halal Recomp</span>
+              <h3 class="text-base font-extrabold text-white mt-2">Daily Nutrition & Recovery Anchors</h3>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div class="p-3 rounded-xl bg-obsidian/70 border border-cardBorder">
+                <p class="text-[10px] font-bold uppercase text-slate-400">Calories</p>
+                <p class="text-lg font-extrabold text-white tabular-nums mt-0.5">~2,200 kcal</p>
+              </div>
+              <div class="p-3 rounded-xl bg-obsidian/70 border border-cardBorder">
+                <p class="text-[10px] font-bold uppercase text-slate-400">Halal Protein</p>
+                <p class="text-lg font-extrabold text-limeAccent tabular-nums mt-0.5">~150g / day</p>
+              </div>
+              <div class="p-3 rounded-xl bg-obsidian/70 border border-cardBorder">
+                <p class="text-[10px] font-bold uppercase text-slate-400">Sleep Window</p>
+                <p class="text-sm font-extrabold text-white tabular-nums mt-1">11:00 PM – 6:30 AM</p>
+              </div>
+              <div class="p-3 rounded-xl bg-obsidian/70 border border-cardBorder">
+                <p class="text-[10px] font-bold uppercase text-slate-400">Progression Rule</p>
+                <p class="text-xs font-bold text-cyanAccent mt-1">+2–5 kg when top reps hit on all sets</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 9. INTERACTIVE ACTIONS & TIMERS
+    // =========================================================================
+    function switchMainView(view) {
+      currentView = view;
+      const dailySec = document.getElementById('view-daily');
+      const overSec = document.getElementById('view-overview');
+      const tabDaily = document.getElementById('tab-daily');
+      const tabOver = document.getElementById('tab-overview');
+
+      if (view === 'daily') {
+        dailySec.classList.remove('hidden');
+        overSec.classList.add('hidden');
+        tabDaily.className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all duration-200 bg-limeAccent text-obsidian shadow-sm';
+        tabOver.className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all duration-200 text-slate-400 hover:text-white';
+        renderWeekStrip();
+        renderDayContent();
+      } else {
+        dailySec.classList.add('hidden');
+        overSec.classList.remove('hidden');
+        tabOver.className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all duration-200 bg-limeAccent text-obsidian shadow-sm';
+        tabDaily.className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all duration-200 text-slate-400 hover:text-white';
+        renderWeekOverview();
+      }
+    }
+
+    function selectDay(idx) {
+      selectedDayIdx = idx;
+      renderWeekStrip();
+      renderDayContent();
+    }
+
+    function jumpToDay(idx) {
+      selectedDayIdx = idx;
+      switchMainView('daily');
+    }
+
+    function navigateDay(delta) {
+      selectedDayIdx = (selectedDayIdx + delta + 7) % 7;
+      renderWeekStrip();
+      renderDayContent();
+    }
+
+    function setDayMode(dayId, mode) {
+      appState.modes[dayId] = mode;
+      saveState();
+      renderWeekStrip();
+      renderDayContent();
+    }
+
+    function updateSetInput(exId, setIdx, field, val) {
+      if (!appState.sets[exId]) appState.sets[exId] = [];
+      if (!appState.sets[exId][setIdx]) appState.sets[exId][setIdx] = { weight: '', reps: '', done: false };
+      appState.sets[exId][setIdx][field] = val;
+      saveState();
+      renderDayContent();
+    }
+
+    function toggleSetDone(exId, setIdx, restSec, exName) {
+      if (!appState.sets[exId]) appState.sets[exId] = [];
+      if (!appState.sets[exId][setIdx]) appState.sets[exId][setIdx] = { weight: '', reps: '', done: false };
+      const nowDone = !appState.sets[exId][setIdx].done;
+      appState.sets[exId][setIdx].done = nowDone;
+      saveState();
+      renderWeekStrip();
+      renderDayContent();
+
+      if (nowDone && restSec > 0) {
+        startRestTimer(restSec, exName);
+      }
+    }
+
+    function resetDayCheckmarks(dayId) {
+      const day = TRAINING_PLAN.find(d => d.id === dayId);
+      if (!day) return;
+      const allEx = [...(day.exercises || []), ...(day.expressExercises || [])];
+      allEx.forEach(ex => {
+        if (appState.sets[ex.id]) {
+          appState.sets[ex.id].forEach(s => { s.done = false; });
+        }
+      });
+      saveState();
+      renderWeekStrip();
+      renderDayContent();
+      showToast('Checkmarks reset — weights kept for next week!');
+    }
+
+    function toggleCardioDone(dayId) {
+      appState.cardioDone[dayId] = !appState.cardioDone[dayId];
+      saveState();
+      renderWeekStrip();
+      renderDayContent();
+      if (appState.cardioDone[dayId]) showToast('Zone 2 session logged!');
+    }
+
+    function toggleChecklistItem(itemId) {
+      appState.checklist[itemId] = !appState.checklist[itemId];
+      saveState();
+      renderWeekStrip();
+      renderDayContent();
+    }
+
+    // --- Zone 2 Cardio Timer ---
+    function setCardioMode(minutes) {
+      clearInterval(cardioTimer.intervalId);
+      cardioTimer.running = false;
+      cardioTimer.mode = minutes;
+      cardioTimer.totalSec = minutes * 60;
+      cardioTimer.remainingSec = minutes * 60;
+      renderDayContent();
+    }
+
+    function toggleCardioTimer() {
+      if (cardioTimer.running) {
+        clearInterval(cardioTimer.intervalId);
+        cardioTimer.running = false;
+      } else {
+        if (cardioTimer.remainingSec <= 0) cardioTimer.remainingSec = cardioTimer.totalSec;
+        cardioTimer.running = true;
+        cardioTimer.intervalId = setInterval(() => {
+          cardioTimer.remainingSec--;
+          const disp = document.getElementById('cardio-timer-display');
+          const bar = document.getElementById('cardio-progress-bar');
+          if (disp) disp.textContent = formatMMSS(cardioTimer.remainingSec);
+          if (bar) {
+            const pct = Math.round(((cardioTimer.totalSec - cardioTimer.remainingSec) / cardioTimer.totalSec) * 100);
+            bar.style.width = `${pct}%`;
+          }
+          if (cardioTimer.remainingSec <= 0) {
+            clearInterval(cardioTimer.intervalId);
+            cardioTimer.running = false;
+            playChime();
+            showToast('Zone 2 Ride Complete!');
+            renderDayContent();
+          }
+        }, 1000);
+      }
+      renderDayContent();
+    }
+
+    function resetCardioTimer() {
+      clearInterval(cardioTimer.intervalId);
+      cardioTimer.running = false;
+      cardioTimer.remainingSec = cardioTimer.totalSec;
+      renderDayContent();
+    }
+
+    // --- Floating Rest Timer ---
+    function startRestTimer(seconds, label = 'Recover for next set') {
+      clearInterval(restTimer.intervalId);
+      restTimer.active = true;
+      restTimer.totalSec = seconds;
+      restTimer.remainingSec = seconds;
+      restTimer.label = label;
+
+      const bar = document.getElementById('rest-timer-bar');
+      bar.classList.remove('translate-y-32', 'opacity-0', 'pointer-events-none');
+      updateRestTimerUI();
+
+      restTimer.intervalId = setInterval(() => {
+        restTimer.remainingSec--;
+        updateRestTimerUI();
+        if (restTimer.remainingSec <= 0) {
+          clearInterval(restTimer.intervalId);
+          playChime();
+          showToast('Rest finished — next set!');
+          setTimeout(() => stopRestTimer(), 1200);
+        }
+      }, 1000);
+    }
+
+    function updateRestTimerUI() {
+      const disp = document.getElementById('rest-timer-display');
+      const lbl = document.getElementById('rest-timer-label');
+      const ring = document.getElementById('rest-ring-progress');
+      const circ = 2 * Math.PI * 19; // 119.38
+
+      disp.textContent = formatMMSS(restTimer.remainingSec);
+      lbl.textContent = restTimer.label;
+      const ratio = Math.max(0, restTimer.remainingSec / Math.max(1, restTimer.totalSec));
+      ring.style.strokeDashoffset = circ * (1 - ratio);
+    }
+
+    function adjustRestTimer(delta) {
+      restTimer.remainingSec = Math.max(5, restTimer.remainingSec + delta);
+      if (restTimer.remainingSec > restTimer.totalSec) restTimer.totalSec = restTimer.remainingSec;
+      updateRestTimerUI();
+    }
+
+    function stopRestTimer() {
+      clearInterval(restTimer.intervalId);
+      restTimer.active = false;
+      const bar = document.getElementById('rest-timer-bar');
+      bar.classList.add('translate-y-32', 'opacity-0', 'pointer-events-none');
+    }
+
+    function toggleRestSound() {
+      appState.soundEnabled = !appState.soundEnabled;
+      saveState();
+      const btn = document.getElementById('rest-sound-btn');
+      btn.classList.toggle('text-limeAccent', appState.soundEnabled);
+      btn.classList.toggle('text-slate-500', !appState.soundEnabled);
+      showToast(appState.soundEnabled ? 'Rest chime enabled' : 'Rest chime muted');
+    }
+
+    // Keyboard Left/Right Arrow Day Navigation
+    document.addEventListener('keydown', (e) => {
+      if (currentView !== 'daily') return;
+      if (document.activeElement && document.activeElement.tagName === 'INPUT') return;
+      if (e.key === 'ArrowLeft') navigateDay(-1);
+      if (e.key === 'ArrowRight') navigateDay(1);
+    });
+
+    // =========================================================================
+    // 10. INITIALIZE APP
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      renderWeekStrip();
+      renderDayContent();
+    });
+  </script>
+</body>
+</html>

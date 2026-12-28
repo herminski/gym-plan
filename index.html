@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no" />
 <title>LifeOS — Berlin Daily Hub</title>
-<meta name="description" content="Berlin Daily Timeline, 5x Salah, Gym Recomp, Halal Nutrition & 48h REWE Shop" />
+<meta name="description" content="Berlin Daily Timeline, 5x Salah, Adaptive Gym Recomp, Halal Nutrition & 48h REWE Shop" />
 <meta name="theme-color" content="#0b0f14" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="mobile-web-app-capable" content="yes" />
@@ -50,7 +50,7 @@
     padding-bottom: calc(var(--nav-h) + var(--safe-b) + 28px);
     min-height: 100vh;
   }
-  button, input { font-family: inherit; color: inherit; }
+  button, input, textarea { font-family: inherit; color: inherit; }
   button { cursor: pointer; border: none; background: none; }
 
   /* Header */
@@ -164,6 +164,7 @@
     background: var(--card2); border: 1px solid var(--border); color: var(--muted);
   }
   .chip.active, .chip:active { background: var(--cyan-soft); color: var(--cyan); border-color: rgba(34,211,238,0.45); }
+  .chip.em-on { background: var(--emerald-soft); color: #6ee7b7; border-color: rgba(16,185,129,0.5); }
 
   /* Up Next Spotlight */
   .spotlight {
@@ -194,6 +195,7 @@
   .tl-item.type-gym::before { background: var(--cyan); }
   .tl-item.type-shop::before { background: var(--violet); }
   .tl-item.type-prep::before { background: var(--rose); }
+  .tl-item.type-out::before { background: #f472b6; }
   .tl-item.done { opacity: 0.56; }
   .tl-item.done .tl-title { text-decoration: line-through; }
   .tl-time {
@@ -252,13 +254,38 @@
   }
   .seg button.active { background: var(--emerald); color: #052e16; }
 
+  .shift-drawer {
+    margin-top: 10px; padding: 10px; border-radius: 12px;
+    background: var(--bg2); border: 1px solid rgba(34,211,238,0.3);
+  }
+  .shift-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-top: 8px; }
+  .shift-day {
+    padding: 6px 2px; border-radius: 9px; background: var(--card2);
+    border: 1px solid var(--border); text-align: center; font-size: 10.5px; font-weight: 700;
+  }
+  .shift-day.cur { border-color: var(--emerald); background: var(--emerald-soft); color: #6ee7b7; }
+  .shift-day small { display: block; font-size: 9px; color: var(--muted); margin-top: 2px; }
+
   .ex-card {
     background: var(--card); border: 1px solid var(--border);
     border-radius: 14px; padding: 12px; margin-bottom: 10px;
   }
   .ex-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
-  .ex-name { font-size: 14px; font-weight: 800; }
+  .ex-name { font-size: 14px; font-weight: 800; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
   .ex-meta { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+  .pr-badge {
+    display: inline-flex; align-items: center; gap: 3px;
+    padding: 2px 7px; border-radius: 999px; font-size: 10px; font-weight: 900;
+    background: linear-gradient(90deg, #f59e0b, #fbbf24); color: #451a03;
+  }
+  .warmup-box {
+    margin: 8px 0 10px; padding: 8px 10px; border-radius: 10px;
+    background: rgba(245, 158, 11, 0.08); border: 1px solid rgba(245, 158, 11, 0.3);
+  }
+  .wu-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 5px 0; font-size: 12px; font-weight: 700;
+  }
   .set-row {
     display: grid; grid-template-columns: 32px 1fr 1fr 38px; gap: 6px;
     align-items: center; margin-bottom: 6px;
@@ -275,6 +302,10 @@
     border: 1px solid var(--border); font-size: 14px; font-weight: 800;
   }
   .set-ok.done { background: var(--emerald); border-color: var(--emerald); color: #052e16; }
+  .ghost-line {
+    font-size: 10.5px; color: #64748b; text-align: right;
+    margin: -3px 44px 6px 0; font-variant-numeric: tabular-nums;
+  }
   .prog-banner {
     margin-top: 8px; padding: 7px 10px; border-radius: 10px;
     background: linear-gradient(90deg, rgba(16,185,129,0.2), rgba(34,211,238,0.14));
@@ -312,11 +343,23 @@
   .mbar-track { height: 7px; border-radius: 99px; background: var(--bg2); overflow: hidden; }
   .mbar-fill { height: 100%; border-radius: 99px; transition: width 0.3s ease; }
 
+  .recomp-engine-pill {
+    margin-top: 10px; padding: 9px 11px; border-radius: 11px;
+    background: linear-gradient(135deg, rgba(34,211,238,0.12), rgba(16,185,129,0.12));
+    border: 1px solid rgba(34,211,238,0.32); font-size: 11.5px;
+  }
+  .budget-box {
+    margin-top: 8px; padding: 9px 11px; border-radius: 11px;
+    background: rgba(167, 139, 250, 0.12); border: 1px solid rgba(167, 139, 250, 0.35);
+    font-size: 11.5px; color: #ddd6fe;
+  }
+
   .meal-card {
     background: var(--card); border: 1px solid var(--border);
     border-radius: 14px; padding: 12px; margin-bottom: 10px;
   }
   .meal-card.eaten { border-color: rgba(16,185,129,0.4); opacity: 0.72; }
+  .meal-card.unplanned { border-color: rgba(244,114,182,0.45); background: rgba(244,114,182,0.06); }
   .meal-actions { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
   .btn-sm {
     padding: 5px 10px; border-radius: 9px; font-size: 11.5px; font-weight: 700;
@@ -324,6 +367,11 @@
   }
   .btn-sm.em { background: var(--emerald); color: #052e16; border-color: var(--emerald); }
   .btn-sm.cy { background: var(--cyan-soft); color: var(--cyan); border-color: rgba(34,211,238,0.4); }
+  .btn-sm.am { background: var(--amber-soft); color: #fcd34d; border-color: rgba(245,158,11,0.45); }
+  .btn-sm.ro { background: var(--rose-soft); color: #fda4af; border-color: rgba(251,113,133,0.45); }
+
+  .out-presets { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+  .custom-out-grid { display: grid; grid-template-columns: 1.5fr 0.8fr 0.8fr auto; gap: 6px; margin-top: 6px; }
 
   /* Essentials */
   .ess-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
@@ -360,6 +408,12 @@
     display: grid; grid-template-columns: 42px 74px 1fr; gap: 8px; align-items: center;
     padding: 7px 8px; border-radius: 10px; background: var(--bg2); margin-bottom: 5px;
     font-size: 12px;
+  }
+  .report-box {
+    width: 100%; min-height: 124px; padding: 10px; border-radius: 10px;
+    background: var(--bg2); border: 1px solid var(--border);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px;
+    line-height: 1.5; color: #cbd5e1; resize: vertical; margin-top: 8px;
   }
 
   /* Bottom Nav */
@@ -451,105 +505,136 @@ const DAYS = ['mon','tue','wed','thu','fri','sat','sun'];
 const DAY_LABELS = { mon:'Mon', tue:'Tue', wed:'Wed', thu:'Thu', fri:'Fri', sat:'Sat', sun:'Sun' };
 const DAY_FULL = { mon:'Monday', tue:'Tuesday', wed:'Wednesday', thu:'Thursday', fri:'Friday', sat:'Saturday', sun:'Sunday' };
 const JS_TO_KEY = ['sun','mon','tue','wed','thu','fri','sat'];
-const TARGETS = { kcal: 2200, p: 150, c: 235, f: 65 };
+const BASE_TARGETS = { kcal: 2200, p: 150, c: 235, f: 65 };
 const STORAGE_KEY = 'lifeos_berlin_v3';
 
-// Workout Plan
-const WORKOUTS = {
-  mon: {
-    type: 'lift', title: 'Gym A — Legs, Shoulders, Calves', time: '07:00',
+const DEFAULT_SLOTS = {
+  mon: 'gymA', tue: 'bike1', wed: 'gymB', thu: 'bike2', fri: 'restFri', sat: 'homeC', sun: 'restSun'
+};
+
+// Reusable Workout Templates (movable across any day of the week!)
+const WORKOUT_DEFS = {
+  gymA: {
+    key: 'gymA', short: 'Gym A', type: 'lift', morningGym: true,
+    title: 'Gym A — Legs, Shoulders, Calves', time: '07:00',
     location: 'Deen Fitness / Fitness First Steglitz', duration: '45 min',
     musclesHot: ['quads','hamstrings','delts','calves'], musclesSec: ['core'],
     full: [
-      { id:'m_lp', name:'Leg Press Machine', sets:3, repMin:8, repMax:12, rest:120, inc:5, note:'Full depth, control eccentric' },
-      { id:'m_sp', name:'Seated DB / Machine Shoulder Press', sets:3, repMin:8, repMax:12, rest:90, inc:2.5, note:'Elbows slightly forward' },
+      { id:'m_lp', name:'Leg Press Machine', sets:3, repMin:8, repMax:12, rest:120, inc:5, warmup:true, note:'Full depth, control eccentric' },
+      { id:'m_sp', name:'Seated DB / Machine Shoulder Press', sets:3, repMin:8, repMax:12, rest:90, inc:2.5, warmup:true, note:'Elbows slightly forward' },
       { id:'m_lc', name:'Seated / Lying Leg Curl', sets:3, repMin:10, repMax:12, rest:90, inc:2.5, note:'Pause 1s at peak squeeze' },
       { id:'m_lr', name:'DB / Cable Lateral Raises', sets:4, repMin:12, repMax:15, rest:60, inc:2.5, note:'Lead with elbows, strict' },
       { id:'m_cr', name:'Standing / Leg-Press Calf Raises', sets:4, repMin:10, repMax:15, rest:60, inc:2.5, note:'Strict 2-sec pause at bottom stretch' },
       { id:'m_pl', name:'Forearm Plank / Dead Bug', sets:2, repMin:45, repMax:60, rest:45, inc:0, unit:'sec', note:'Brace core, flat lower back' }
     ],
     express: [
-      { id:'m_lp', name:'Leg Press Machine', sets:3, repMin:8, repMax:12, rest:60, inc:5, note:'3-min warm-up first · push near failure' },
+      { id:'m_lp', name:'Leg Press Machine', sets:3, repMin:8, repMax:12, rest:60, inc:5, warmup:true, note:'3-min warm-up first · push near failure' },
       { id:'m_sp', name:'Seated DB / Machine Shoulder Press', sets:3, repMin:8, repMax:12, rest:60, inc:2.5, note:'Strict 60s rest' },
       { id:'m_lr', name:'DB / Cable Lateral Raises', sets:3, repMin:12, repMax:15, rest:45, inc:2.5, note:'Protects shoulder volume' },
       { id:'m_cr', name:'Calf Raises (2s bottom pause)', sets:3, repMin:10, repMax:15, rest:45, inc:2.5, note:'Protects calf volume' }
     ]
   },
-  tue: {
-    type: 'cardio', title: 'Zone 2 Indoor Bike', time: '20:30',
+  bike1: {
+    key: 'bike1', short: 'Bike Z2', type: 'cardio', morningGym: false,
+    title: 'Zone 2 Indoor Bike', time: '20:30',
     location: 'Home Indoor Bike', duration: '25 min',
     musclesHot: ['quads','calves'], musclesSec: ['hamstrings'],
     hrZone: '125–140 bpm (conversational nose-breathing pace)'
   },
-  wed: {
-    type: 'lift', title: 'Gym B — Upper, Biceps, Shoulders', time: '07:00',
+  gymB: {
+    key: 'gymB', short: 'Gym B', type: 'lift', morningGym: true,
+    title: 'Gym B — Upper, Biceps, Shoulders', time: '07:00',
     location: 'Deen Fitness / Fitness First Steglitz', duration: '45 min',
     musclesHot: ['chest','back','biceps','delts'], musclesSec: ['triceps'],
     full: [
-      { id:'w_ic', name:'Incline DB / Chest Press Machine', sets:3, repMin:8, repMax:12, rest:90, inc:2.5, note:'30° incline for upper chest' },
-      { id:'w_lp', name:'Lat Pulldown', sets:3, repMin:8, repMax:12, rest:90, inc:2.5, note:'Pull to upper chest, full stretch' },
+      { id:'w_ic', name:'Incline DB / Chest Press Machine', sets:3, repMin:8, repMax:12, rest:90, inc:2.5, warmup:true, note:'30° incline for upper chest' },
+      { id:'w_lp', name:'Lat Pulldown', sets:3, repMin:8, repMax:12, rest:90, inc:2.5, warmup:true, note:'Pull to upper chest, full stretch' },
       { id:'w_rw', name:'Seated Cable / Chest-Supported Row', sets:3, repMin:8, repMax:12, rest:90, inc:2.5, note:'Squeeze shoulder blades' },
       { id:'w_bc', name:'Incline Dumbbell Curls', sets:3, repMin:10, repMax:12, rest:60, inc:2.5, note:'Full long-head stretch' },
       { id:'w_hc', name:'Hammer Curls', sets:3, repMin:10, repMax:12, rest:60, inc:2.5, note:'Brachialis & forearm thickness' },
       { id:'w_lr', name:'Dumbbell / Cable Lateral Raises', sets:3, repMin:12, repMax:15, rest:60, inc:2.5, note:'2nd weekly medial-delt hit' }
     ],
     express: [
-      { id:'w_ic', name:'Incline Chest Press', sets:3, repMin:8, repMax:12, rest:60, inc:2.5, note:'3-min warm-up first · strict 60s rest' },
+      { id:'w_ic', name:'Incline Chest Press', sets:3, repMin:8, repMax:12, rest:60, inc:2.5, warmup:true, note:'3-min warm-up first · strict 60s rest' },
       { id:'w_lp', name:'Lat Pulldown', sets:3, repMin:8, repMax:12, rest:60, inc:2.5, note:'High intensity' },
       { id:'w_bc', name:'Incline Dumbbell Curls', sets:3, repMin:10, repMax:12, rest:45, inc:2.5, note:'Protects bicep volume' },
       { id:'w_lr', name:'Lateral Raises', sets:3, repMin:12, repMax:15, rest:45, inc:2.5, note:'Protects shoulder volume' }
     ]
   },
-  thu: {
-    type: 'cardio', title: 'Zone 2 Indoor Bike', time: '20:30',
+  bike2: {
+    key: 'bike2', short: 'Bike Z2', type: 'cardio', morningGym: false,
+    title: 'Zone 2 Indoor Bike', time: '20:30',
     location: 'Home Indoor Bike', duration: '25 min',
     musclesHot: ['quads','calves'], musclesSec: ['hamstrings'],
     hrZone: '125–140 bpm (conversational nose-breathing pace)'
   },
-  fri: {
-    type: 'rest', title: 'Active Recovery & Mobility', time: '12:30',
+  restFri: {
+    key: 'restFri', short: 'Rest', type: 'rest', morningGym: false,
+    title: 'Active Recovery & Mobility', time: '12:30',
     location: 'Friedenau Walk + Home Mat', duration: '20–30 min',
     musclesHot: [], musclesSec: ['core','hamstrings'],
     steps: 9000,
     checklist: ['Hit 8,000–10,000 steps', '5-min shoulder & thoracic openers', '5-min hip flexor + calf stretch']
   },
-  sat: {
-    type: 'lift', title: 'Home C — Full Body Recomp', time: '10:00',
+  homeC: {
+    key: 'homeC', short: 'Home C', type: 'lift', morningGym: false,
+    title: 'Home C — Full Body Recomp', time: '10:00',
     location: 'Home (Dumbbells / Kettlebells)', duration: '45 min',
     musclesHot: ['quads','hamstrings','delts','biceps','calves'], musclesSec: ['chest'],
     full: [
-      { id:'s_bs', name:'Bulgarian Split Squats (per leg)', sets:3, repMin:10, repMax:12, rest:90, inc:2.5, note:'Torso slightly forward, deep' },
-      { id:'s_rd', name:'Dumbbell Romanian Deadlifts', sets:3, repMin:10, repMax:12, rest:90, inc:2.5, note:'Hinge hips back, stretch hams' },
+      { id:'s_bs', name:'Bulgarian Split Squats (per leg)', sets:3, repMin:10, repMax:12, rest:90, inc:2.5, warmup:true, note:'Torso slightly forward, deep' },
+      { id:'s_rd', name:'Dumbbell Romanian Deadlifts', sets:3, repMin:10, repMax:12, rest:90, inc:2.5, warmup:true, note:'Hinge hips back, stretch hams' },
       { id:'s_cr', name:'Single-Leg Standing Calf Raises', sets:4, repMin:12, repMax:15, rest:45, inc:2.5, note:'2s pause at bottom on step' },
       { id:'s_ss1', name:'Superset A: DB Lateral Raises', sets:3, repMin:15, repMax:20, rest:0, inc:2.5, note:'Go straight into DB Curls' },
       { id:'s_ss2', name:'Superset B: DB Bicep Curls', sets:3, repMin:12, repMax:15, rest:60, inc:2.5, note:'Rest 60s after completing both' },
       { id:'s_pu', name:'Push-Ups (to near failure)', sets:3, repMin:12, repMax:25, rest:60, inc:0, unit:'reps', note:'Full chest-to-floor ROM' }
     ],
     express: [
-      { id:'s_bs', name:'Bulgarian Split Squats (per leg)', sets:3, repMin:10, repMax:12, rest:60, inc:2.5, note:'3-min warm-up first' },
+      { id:'s_bs', name:'Bulgarian Split Squats (per leg)', sets:3, repMin:10, repMax:12, rest:60, inc:2.5, warmup:true, note:'3-min warm-up first' },
       { id:'s_ss1', name:'Superset A: DB Lateral Raises', sets:3, repMin:15, repMax:20, rest:0, inc:2.5, note:'No rest → straight to Curls' },
       { id:'s_ss2', name:'Superset B: DB Bicep Curls', sets:3, repMin:12, repMax:15, rest:45, inc:2.5, note:'Strict 45s rest' },
       { id:'s_cr', name:'Single-Leg Calf Raises (2s pause)', sets:3, repMin:12, repMax:15, rest:45, inc:2.5, note:'Protects calf volume' }
     ]
   },
-  sun: {
-    type: 'rest', title: 'Rest, Family Walk & Reset', time: '11:00',
+  restSun: {
+    key: 'restSun', short: 'Rest', type: 'rest', morningGym: false,
+    title: 'Rest, Family Walk & Reset', time: '11:00',
     location: 'Berlin / Home', duration: '30 min',
     musclesHot: [], musclesSec: ['core'],
     steps: 8000,
-    checklist: ['Family walk (~8,000 steps)', '10-min full-body decompression stretch', 'Set next week Office vs WFH schedule']
+    checklist: ['Family walk (~8,000 steps)', '10-min full-body decompression stretch', 'Copy Weekly Coach Report & set next week Office/WFH']
   }
 };
 
-// Halal Meals: each meal has 3 macro-matched swaps + shopping tags
-// Each weekday has 'wfh' and 'office' modes so flipping Office/WFH dynamically updates meals & 48h REWE shopping!
+const TRACKED_LIFTS = [
+  { id:'m_lp', label:'Leg Press' },
+  { id:'m_sp', label:'Shoulder Press' },
+  { id:'w_ic', label:'Incline Press' },
+  { id:'w_lp', label:'Lat Pulldown' },
+  { id:'w_bc', label:'Incline Curls' },
+  { id:'m_cr', label:'Calf Raises' },
+  { id:'s_bs', label:'Split Squats' }
+];
+
+const OUT_PRESETS = [
+  { title:'Halal Grill Plate (Chicken/Rice)', kcal:780, p:58, c:65, f:28 },
+  { title:'Döner Box (Meat + Salad)', kcal:640, p:48, c:24, f:38 },
+  { title:'Halal Döner Kebab', kcal:750, p:42, c:72, f:32 },
+  { title:'Office Team Lunch', kcal:700, p:35, c:70, f:28 },
+  { title:'Quick Protein Shake / Skyr', kcal:200, p:32, c:12, f:2 }
+];
+
+const PRE_GYM_MEAL = {
+  slot:'Pre-Gym', time:'06:40', opts:[
+    { title:'Espresso + 1 Banana', desc:'Fast glycogen before 7:00 AM Gym session', kcal:105, p:1, c:27, f:0, shop:[{cat:'rewe',item:'Banana',qty:1,u:'pc'}] },
+    { title:'Espresso + 2 Medjool Dates', desc:'Quick digestible carbs for lifting', kcal:130, p:1, c:34, f:0, shop:[{cat:'pantry',item:'Dates',qty:1,u:'check'}] }
+  ]
+};
+
+// 7-day Halal Meal DB (without hardcoded Pre-Gym; Pre-Gym injects automatically on morningGym days!)
 const MEAL_DB = {
   mon: {
     wfh: [
-      { slot:'Pre-Gym', time:'06:40', opts:[
-        { title:'Espresso + 1 Banana', desc:'Fast glycogen before 7:00 AM Gym A', kcal:105, p:1, c:27, f:0, shop:[{cat:'rewe',item:'Banana',qty:1,u:'pc'}] },
-        { title:'Espresso + 2 Medjool Dates', desc:'Quick digestible carbs for lifting', kcal:130, p:1, c:34, f:0, shop:[{cat:'pantry',item:'Dates',qty:1,u:'check'}] }
-      ]},
       { slot:'Breakfast', time:'08:25', opts:[
         { title:'Harissa Shakshuka + Sourdough', desc:'3 eggs poached in spiced tomatoes, 5g butter, 2 slices sourdough', kcal:545, p:29, c:58, f:21, shop:[{cat:'rewe',item:'Eggs (M/L)',qty:3,u:'pcs'},{cat:'rewe',item:'Tomatoes',qty:2,u:'pcs'},{cat:'rewe',item:'Sourdough / Whole-grain bread',qty:2,u:'slices'}] },
         { title:'3 Scrambled Eggs + Cottage Cheese Toast', desc:'3 eggs (5g butter) + 100g Körniger Frischkäse + 2 slices sourdough', kcal:560, p:38, c:52, f:21, shop:[{cat:'rewe',item:'Eggs (M/L)',qty:3,u:'pcs'},{cat:'rewe',item:'Körniger Frischkäse (cottage cheese)',qty:100,u:'g'},{cat:'rewe',item:'Sourdough / Whole-grain bread',qty:2,u:'slices'}] }
@@ -568,9 +653,6 @@ const MEAL_DB = {
       ]}
     ],
     office: [
-      { slot:'Pre-Gym', time:'06:40', opts:[
-        { title:'Espresso + 1 Banana', desc:'Fast pre-gym fuel before 7:00 AM Gym A', kcal:105, p:1, c:27, f:0, shop:[{cat:'rewe',item:'Banana',qty:1,u:'pc'}] }
-      ]},
       { slot:'Breakfast', time:'08:05', opts:[
         { title:'Grab & Go Skyr Overnight Oats', desc:'250g Skyr Natur, 50g oats, 15g peanut butter, ½ mango (prepped Sun night)', kcal:495, p:37, c:60, f:11, shop:[{cat:'rewe',item:'Skyr Natur (plain)',qty:250,u:'g'},{cat:'rewe',item:'Mango',qty:0.5,u:'pc'}] }
       ]},
@@ -625,9 +707,6 @@ const MEAL_DB = {
 
   wed: {
     wfh: [
-      { slot:'Pre-Gym', time:'06:40', opts:[
-        { title:'Espresso + 1 Banana', desc:'Fast glycogen before 7:00 AM Gym B (Upper/Biceps)', kcal:105, p:1, c:27, f:0, shop:[{cat:'rewe',item:'Banana',qty:1,u:'pc'}] }
-      ]},
       { slot:'Breakfast', time:'08:25', opts:[
         { title:'3 Eggs + Avocado Sourdough', desc:'3 eggs (5g butter), ½ avocado, 2 slices sourdough, harissa, tomato', kcal:585, p:29, c:55, f:26, shop:[{cat:'rewe',item:'Eggs (M/L)',qty:3,u:'pcs'},{cat:'rewe',item:'Avocado',qty:0.5,u:'pc'},{cat:'rewe',item:'Sourdough / Whole-grain bread',qty:2,u:'slices'},{cat:'rewe',item:'Tomatoes',qty:1,u:'pc'}] },
         { title:'Skyr + Oats + ½ Mango', desc:'250g Skyr Natur, 50g oats, ½ mango, 10g PB', kcal:465, p:35, c:62, f:8, shop:[{cat:'rewe',item:'Skyr Natur (plain)',qty:250,u:'g'},{cat:'rewe',item:'Mango',qty:0.5,u:'pc'}] }
@@ -645,9 +724,6 @@ const MEAL_DB = {
       ]}
     ],
     office: [
-      { slot:'Pre-Gym', time:'06:40', opts:[
-        { title:'Espresso + 1 Banana', desc:'Pre-Gym B energy', kcal:105, p:1, c:27, f:0, shop:[{cat:'rewe',item:'Banana',qty:1,u:'pc'}] }
-      ]},
       { slot:'Breakfast', time:'08:05', opts:[
         { title:'Skyr + Oats + ½ Mango', desc:'250g Skyr Natur, 50g oats, ½ mango, 15g PB (portable jar)', kcal:500, p:36, c:63, f:11, shop:[{cat:'rewe',item:'Skyr Natur (plain)',qty:250,u:'g'},{cat:'rewe',item:'Mango',qty:0.5,u:'pc'}] }
       ]},
@@ -771,16 +847,22 @@ function defaultState() {
     tab: 'today',
     day: JS_TO_KEY[new Date().getDay()],
     officeDays: { mon:false, tue:true, wed:false, thu:true, fri:false },
-    reweTime: '18:00', // '18:00' or '21:30'
-    gymMode: { mon:'full', wed:'full', sat:'full' },
-    prayers: {},       // { 'mon-Fajr': 'ontime'|'qada' }
-    mealsDone: {},     // { 'mon-0': true }
-    mealSwaps: {},     // { 'mon-wfh-0': 1 }
-    routineDone: {},   // { 'mon-wake': true }
-    sets: {},          // { 'm_lp-0': { w: 120, r: 10, done: true } }
-    restChecks: {},    // { 'fri-0': true }
-    essentials: {},    // { 'mon': { water: 4, creatine: true, vitd: true, espresso: 2 } }
-    shopChecked: {},   // { 'mon-item': true }
+    workoutSlots: { ...DEFAULT_SLOTS },
+    reweTime: '18:00',
+    gymMode: { gymA:'full', gymB:'full', homeC:'full' },
+    prayers: {},
+    mealsDone: {},
+    mealSwaps: {},
+    unplannedMeals: {}, // { mon: [ { id, time, title, kcal, p, c, f } ] }
+    routineDone: {},
+    sets: {},
+    lastWeekSets: {},   // ghost numbers from previous week/session
+    strengthHistory: {},// { m_lp: [ { date, w, r, e1rm } ] }
+    warmupDone: {},     // { 'm_lp-wu1': true }
+    restChecks: {},
+    essentials: {},
+    shopChecked: {},
+    selectedLiftChart: 'm_lp',
     checkins: [
       { date: 'Start', weight: 76.0, waist: 85.0 }
     ]
@@ -788,12 +870,24 @@ function defaultState() {
 }
 
 let state = loadState();
+let uiShiftOpen = false;
+let uiOutOpen = false;
+let uiWarmupOpen = {};
+let uiReportOpen = false;
+
 function loadState() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return defaultState();
     const parsed = JSON.parse(raw);
-    return Object.assign(defaultState(), parsed);
+    const merged = Object.assign(defaultState(), parsed);
+    merged.workoutSlots = Object.assign({ ...DEFAULT_SLOTS }, parsed.workoutSlots || {});
+    merged.gymMode = Object.assign({ gymA:'full', gymB:'full', homeC:'full' }, parsed.gymMode || {});
+    // Migrate legacy day-keyed gymMode (mon/wed/sat) if present
+    if (parsed.gymMode?.mon && !parsed.gymMode?.gymA) merged.gymMode.gymA = parsed.gymMode.mon;
+    if (parsed.gymMode?.wed && !parsed.gymMode?.gymB) merged.gymMode.gymB = parsed.gymMode.wed;
+    if (parsed.gymMode?.sat && !parsed.gymMode?.homeC) merged.gymMode.homeC = parsed.gymMode.sat;
+    return merged;
   } catch (e) {
     return defaultState();
   }
@@ -807,11 +901,58 @@ function showToast(msg) {
   el.textContent = msg;
   el.classList.add('show');
   clearTimeout(showToast._t);
-  showToast._t = setTimeout(() => el.classList.remove('show'), 1800);
+  showToast._t = setTimeout(() => el.classList.remove('show'), 2100);
+}
+
+// ===================== WAKE LOCK & HAPTICS =====================
+let wakeLockSentinel = null;
+let wakeLockWanted = false;
+
+async function requestWakeLock() {
+  if (!('wakeLock' in navigator)) return false;
+  try {
+    wakeLockSentinel = await navigator.wakeLock.request('screen');
+    wakeLockSentinel.addEventListener('release', () => {
+      wakeLockSentinel = null;
+      if (state.tab === 'gym') renderGym();
+    });
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+
+async function toggleWakeLock() {
+  if (!('wakeLock' in navigator)) {
+    showToast('Screen Awake not supported on this browser');
+    return;
+  }
+  if (wakeLockSentinel) {
+    wakeLockWanted = false;
+    await wakeLockSentinel.release();
+    wakeLockSentinel = null;
+    showToast('Screen Awake OFF');
+  } else {
+    wakeLockWanted = true;
+    const ok = await requestWakeLock();
+    showToast(ok ? '☀️ Screen will stay awake' : 'Could not lock screen');
+  }
+  if (state.tab === 'gym') renderGym();
+}
+
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible' && wakeLockWanted && !wakeLockSentinel) {
+    requestWakeLock();
+  }
+});
+
+function haptic(pattern) {
+  try {
+    if (navigator.vibrate) navigator.vibrate(pattern);
+  } catch (e) {}
 }
 
 // ===================== OFFLINE BERLIN SALAH CALCULATOR =====================
-// Berlin: 52.5200 N, 13.4050 E | MWL (Fajr 18°, Isha 17°) with 1/7th night summer fallback
 function deg2rad(d) { return d * Math.PI / 180; }
 function rad2deg(r) { return r * 180 / Math.PI; }
 
@@ -826,10 +967,9 @@ function getDateForDayKey(dayKey) {
 
 function calcBerlinSalah(dateObj) {
   const lat = 52.5200, lng = 13.4050;
-  const tz = -dateObj.getTimezoneOffset() / 60; // Berlin CET=1, CEST=2 (or local offset)
+  const tz = -dateObj.getTimezoneOffset() / 60;
   const y = dateObj.getFullYear(), m = dateObj.getMonth() + 1, d = dateObj.getDate();
 
-  // Julian Date
   let Y = y, M = m;
   if (M <= 2) { Y -= 1; M += 12; }
   const A = Math.floor(Y / 100);
@@ -861,7 +1001,6 @@ function calcBerlinSalah(dateObj) {
   const sunset = noon + (sunHA || 5);
   const nightDur = (24 - sunset) + sunrise;
 
-  // Fajr (18°) & Isha (17°) with 1/7th night fallback for high-latitude Berlin summers
   let fajrHA = hourAngle(18);
   let fajr = fajrHA ? (noon - fajrHA) : (sunrise - nightDur / 7);
   if (sunrise - fajr > nightDur / 2) fajr = sunrise - nightDur / 7;
@@ -870,25 +1009,19 @@ function calcBerlinSalah(dateObj) {
   let isha = ishaHA ? (noon + ishaHA) : (sunset + nightDur / 7);
   if (isha - sunset > nightDur / 2) isha = sunset + nightDur / 7;
 
-  // Asr (Standard / Shafi'i: shadow = 1 + tan(|lat - dec|))
   const asrAngle = -rad2deg(Math.atan(1 / (1 + Math.tan(deg2rad(Math.abs(lat - dec))))));
   const asrHA = hourAngle(asrAngle);
   const asr = noon + (asrHA || 2.5);
-
   const dhuhr = noon + 2 / 60;
   const maghrib = sunset + 2 / 60;
 
-  return {
-    Fajr: fajr, Sunrise: sunrise, Dhuhr: dhuhr, Asr: asr, Maghrib: maghrib, Isha: isha
-  };
+  return { Fajr: fajr, Sunrise: sunrise, Dhuhr: dhuhr, Asr: asr, Maghrib: maghrib, Isha: isha };
 }
 
 function hrsToHHMM(h) {
   let mins = Math.round(((h % 24) + 24) % 24 * 60);
   mins = ((mins % 1440) + 1440) % 1440;
-  const hh = String(Math.floor(mins / 60)).padStart(2, '0');
-  const mm = String(mins % 60).padStart(2, '0');
-  return `${hh}:${mm}`;
+  return `${String(Math.floor(mins / 60)).padStart(2,'0')}:${String(mins % 60).padStart(2,'0')}`;
 }
 function hhmmToMin(s) {
   const [h, m] = s.split(':').map(Number);
@@ -898,6 +1031,58 @@ function minToHuman(diff) {
   if (diff <= 0) return 'now';
   const h = Math.floor(diff / 60), m = diff % 60;
   return h > 0 ? `${h}h ${m}m` : `${m}m`;
+}
+
+// ===================== AUTO-RECOMP MACRO ENGINE =====================
+function getWorkoutForDay(dayKey) {
+  const key = state.workoutSlots[dayKey] || DEFAULT_SLOTS[dayKey];
+  return WORKOUT_DEFS[key] || WORKOUT_DEFS.restSun;
+}
+
+function getRecompEngine(dayKey) {
+  const w = getWorkoutForDay(dayKey);
+  const isLift = w.type === 'lift';
+  const pts = state.checkins || [];
+  let target = { ...BASE_TARGETS };
+  let status = 'Baseline Recomp';
+  let badge = 'b-cy';
+  let reason = 'Log 2+ weekly Weight & Waist check-ins in Track to unlock automatic calorie adjustments.';
+  let deltaKcal = 0;
+
+  if (pts.length >= 2) {
+    const cur = pts[pts.length - 1];
+    const prev = pts[pts.length - 2];
+    const dW = +(cur.weight - prev.weight).toFixed(1);
+    const dWa = +(cur.waist - prev.waist).toFixed(1);
+
+    // Check 2-step stall if >= 3 entries
+    const prev2 = pts.length >= 3 ? pts[pts.length - 3] : prev;
+    const dWa2 = +(cur.waist - prev2.waist).toFixed(1);
+    const dW2 = +(cur.weight - prev2.weight).toFixed(1);
+
+    if (dWa <= -0.3 && dW >= -0.5 && dW <= 0.6) {
+      status = 'Recomp Sweet Spot';
+      badge = 'b-em';
+      reason = `Waist down ${dWa}cm with steady weight (${dW >= 0 ? '+' : ''}${dW}kg). Holding 2,200 kcal.`;
+    } else if (dW <= -0.7 || (pts.length >= 3 && dW2 <= -1.2)) {
+      deltaKcal = isLift ? 150 : 0;
+      target = isLift ? { kcal: 2350, p: 155, c: 270, f: 65 } : { ...BASE_TARGETS };
+      status = 'Protect Muscle (+Carbs)';
+      badge = 'b-am';
+      reason = `Weight dropped ${dW}kg. Adding +150 kcal carbs on lifting days to protect muscle & strength.`;
+    } else if ((pts.length >= 3 && dWa2 >= 0 && dW2 >= 0) || (dWa >= 0.4 && dW >= 0.3)) {
+      deltaKcal = -150;
+      target = { kcal: 2050, p: 155, c: 200, f: 62 };
+      status = 'Tighten Belly Cut (-150)';
+      badge = 'b-ro';
+      reason = `Waist stalled/up (${dWa >= 0 ? '+' : ''}${dWa}cm). Trimming 150 kcal from carbs; keeping protein at 155g.`;
+    } else {
+      status = 'On Track (Hold)';
+      badge = 'b-em';
+      reason = `Last check-in: ${dW >= 0 ? '+' : ''}${dW}kg weight, ${dWa >= 0 ? '+' : ''}${dWa}cm waist. Holding 2,200 kcal.`;
+    }
+  }
+  return { ...target, status, badge, reason, deltaKcal, isLift };
 }
 
 // ===================== HELPERS =====================
@@ -911,9 +1096,12 @@ function nextDayKey(dayKey) {
 function getActiveMeals(dayKey) {
   const bucket = MEAL_DB[dayKey];
   const mode = (bucket.office && isOfficeDay(dayKey)) ? 'office' : 'wfh';
-  const list = bucket[mode] || bucket.wfh;
-  return list.map((m, idx) => {
-    const swapKey = `${dayKey}-${mode}-${idx}`;
+  const baseList = bucket[mode] || bucket.wfh;
+  const w = getWorkoutForDay(dayKey);
+  const fullList = w.morningGym ? [PRE_GYM_MEAL, ...baseList] : [...baseList];
+
+  return fullList.map((m, idx) => {
+    const swapKey = `${dayKey}-${mode}-${m.slot}`;
     const optIdx = (state.mealSwaps[swapKey] || 0) % m.opts.length;
     return {
       idx, mode, swapKey, slot: m.slot, time: m.time,
@@ -922,29 +1110,43 @@ function getActiveMeals(dayKey) {
     };
   });
 }
+function getUnplannedMeals(dayKey) {
+  return state.unplannedMeals[dayKey] || [];
+}
 function getDayEssentials(dayKey) {
   if (!state.essentials[dayKey]) {
     state.essentials[dayKey] = { water: 0, creatine: false, vitd: false, espresso: 0 };
   }
   return state.essentials[dayKey];
 }
+
+function calcE1RM(w, r) {
+  if (!w || !r) return 0;
+  return +(w * (1 + r / 30)).toFixed(1);
+}
+function getPriorBestE1RM(exId) {
+  const hist = state.strengthHistory[exId] || [];
+  if (!hist.length) return 0;
+  return Math.max(...hist.map(h => h.e1rm || calcE1RM(h.w, h.r)));
+}
+function round25(n) {
+  return Math.max(2.5, Math.round(n / 2.5) * 2.5);
+}
+
 function getDayProgress(dayKey) {
   let total = 0, done = 0;
-  // 5 prayers
   ['Fajr','Dhuhr','Asr','Maghrib','Isha'].forEach(p => {
     total++;
     if (state.prayers[`${dayKey}-${p}`]) done++;
   });
-  // Meals
   const meals = getActiveMeals(dayKey);
   meals.forEach(m => {
     total++;
-    if (state.mealsDone[`${dayKey}-${m.idx}`]) done++;
+    if (state.mealsDone[`${dayKey}-${m.slot}`]) done++;
   });
-  // Workout
-  const w = WORKOUTS[dayKey];
+  const w = getWorkoutForDay(dayKey);
   if (w.type === 'lift') {
-    const exs = w[state.gymMode[dayKey] || 'full'];
+    const exs = w[state.gymMode[w.key] || 'full'];
     exs.forEach(ex => {
       for (let i = 0; i < ex.sets; i++) {
         total++;
@@ -971,7 +1173,8 @@ function buildTimeline(dayKey) {
   const dateObj = getDateForDayKey(dayKey);
   const salah = calcBerlinSalah(dateObj);
   const meals = getActiveMeals(dayKey);
-  const w = WORKOUTS[dayKey];
+  const unplanned = getUnplannedMeals(dayKey);
+  const w = getWorkoutForDay(dayKey);
   const items = [];
 
   // 1. Prayers
@@ -995,18 +1198,18 @@ function buildTimeline(dayKey) {
   });
 
   // 2. Wake up
-  const wakeTime = (dayKey === 'sat' || dayKey === 'sun') ? '07:30' : '06:30';
+  const wakeTime = (w.morningGym) ? '06:30' : ((dayKey === 'sat' || dayKey === 'sun') ? '07:30' : '06:30');
   items.push({
     id: 'wake', time: wakeTime, min: hhmmToMin(wakeTime), type: 'routine',
     title: '☀️ Wake Up + 500ml Water + Creatine 5g',
-    sub: (dayKey === 'mon' || dayKey === 'wed') ? 'Gym morning — get moving cleanly' : 'Hydrate + Vitamin D3+K2',
+    sub: w.morningGym ? 'Gym morning — get moving cleanly' : 'Hydrate + Vitamin D3+K2',
     done: !!state.routineDone[`${dayKey}-wake`],
     action: `toggleRoutine('${dayKey}','wake')`
   });
 
-  // 3. Workout
+  // 3. Workout (Dynamic from workoutSlots!)
   if (w.type === 'lift') {
-    const mode = state.gymMode[dayKey] || 'full';
+    const mode = state.gymMode[w.key] || 'full';
     const exs = w[mode];
     const totalSets = exs.reduce((a, e) => a + e.sets, 0);
     let doneSets = 0;
@@ -1014,7 +1217,7 @@ function buildTimeline(dayKey) {
     items.push({
       id: 'gym', time: w.time, min: hhmmToMin(w.time), type: 'gym',
       title: `🏋️ ${w.title}`,
-      sub: `${w.location} · ${mode === 'express' ? 'Express 25m' : 'Full 45m'} (${doneSets}/${totalSets} sets)`,
+      sub: `${w.location} · ${mode === 'express' ? 'Express 25m' : 'Full 45m'} (${doneSets}/${totalSets} sets) · Tap to open/shift`,
       done: doneSets === totalSets && totalSets > 0,
       action: `switchTab('gym')`
     });
@@ -1036,7 +1239,7 @@ function buildTimeline(dayKey) {
     });
   }
 
-  // 4. Work & Commute (Weekdays only)
+  // 4. Work & Commute
   if (dayKey !== 'sat' && dayKey !== 'sun') {
     if (office) {
       items.push({
@@ -1071,18 +1274,29 @@ function buildTimeline(dayKey) {
     }
   }
 
-  // 5. Meals
+  // 5. Planned Meals
   meals.forEach(m => {
     items.push({
-      id: `meal-${m.idx}`, time: m.time, min: hhmmToMin(m.time), type: 'meal',
+      id: `meal-${m.slot}`, time: m.time, min: hhmmToMin(m.time), type: 'meal',
       title: `🥗 ${m.slot}: ${m.title}`,
       sub: `${m.kcal} kcal · ${m.p}g P · ${m.c}g C · ${m.f}g F`,
-      done: !!state.mealsDone[`${dayKey}-${m.idx}`],
-      action: `toggleMeal('${dayKey}',${m.idx})`
+      done: !!state.mealsDone[`${dayKey}-${m.slot}`],
+      action: `toggleMeal('${dayKey}','${m.slot}')`
     });
   });
 
-  // 6. Family / Childcare Evening
+  // 5b. Unplanned / Eating Out Meals
+  unplanned.forEach(u => {
+    items.push({
+      id: `out-${u.id}`, time: u.time, min: hhmmToMin(u.time), type: 'out',
+      title: `🍽️ Unplanned: ${u.title}`,
+      sub: `${u.kcal} kcal · ${u.p}g P · ${u.c}g C · ${u.f}g F (Logged in Food)`,
+      done: true,
+      action: `switchTab('food')`
+    });
+  });
+
+  // 6. Family Evening
   items.push({
     id: 'family', time: '18:10', min: hhmmToMin('18:10'), type: 'routine',
     title: '👨‍👩‍👧 Childcare & Family Evening',
@@ -1091,7 +1305,7 @@ function buildTimeline(dayKey) {
     action: `toggleRoutine('${dayKey}','family')`
   });
 
-  // 7. REWE & Halal Butcher Run (not on Sunday!)
+  // 7. REWE & Butcher Run
   if (dayKey !== 'sun') {
     const rt = dayKey === 'sat' ? '16:00' : state.reweTime;
     items.push({
@@ -1105,7 +1319,7 @@ function buildTimeline(dayKey) {
     });
   }
 
-  // 8. Night-Before Office Lunch Prep (DYNAMIC CROSS-DAY CASCADE!)
+  // 8. Night-Before Office Lunch Prep
   if (tomOffice) {
     const tomMeals = getActiveMeals(tom);
     const tomLunch = tomMeals.find(x => x.slot.includes('Lunch'));
@@ -1161,14 +1375,12 @@ function buildShopList(dayKey) {
   function formatList(obj) {
     return Object.values(obj).map(x => {
       const q = Math.ceil(x.qty * 10) / 10;
-      const niceQ = (x.u === 'pc' || x.u === 'pcs' || x.u === 'can' || x.u === 'tin' || x.u === 'pack')
-        ? Math.ceil(q)
-        : (x.u === 'slices' ? Math.ceil(q) : Math.round(q));
+      const niceQ = (x.u === 'pc' || x.u === 'pcs' || x.u === 'can' || x.u === 'tin' || x.u === 'pack' || x.u === 'slices')
+        ? Math.ceil(q) : Math.round(q);
       let label = `${niceQ} ${x.u} ${x.item}`;
       if (x.u === 'g') label = `${niceQ}g ${x.item}`;
       if (x.u === 'slices') label = `${x.item} (~${niceQ} slices / 1 small loaf)`;
-      if (x.u === 'pc' || x.u === 'pcs') label = `${niceQ} × ${x.item}`;
-      if (x.u === 'can' || x.u === 'tin') label = `${niceQ} × ${x.item}`;
+      if (x.u === 'pc' || x.u === 'pcs' || x.u === 'can' || x.u === 'tin') label = `${niceQ} × ${x.item}`;
       if (x.u === 'pack') label = `${niceQ} bag ${x.item}`;
       return { key: x.item, label };
     });
@@ -1188,16 +1400,105 @@ function buildShopList(dayKey) {
   };
 }
 
+// ===================== WEEKLY COACH REPORT GENERATOR =====================
+function generateCoachReport() {
+  const pts = state.checkins || [];
+  const latest = pts[pts.length - 1] || { weight: 76, waist: 85 };
+  const prev = pts.length >= 2 ? pts[pts.length - 2] : null;
+  const deltaStr = prev
+    ? ` (${latest.weight - prev.weight >= 0 ? '+' : ''}${(latest.weight - prev.weight).toFixed(1)}kg / ${latest.waist - prev.waist >= 0 ? '+' : ''}${(latest.waist - prev.waist).toFixed(1)}cm)`
+    : ' (baseline)';
+  const eng = getRecompEngine(state.day);
+
+  // Strength & Cardio count + Double Progression + PRs
+  let liftsDone = 0, cardioDone = 0;
+  const readyProg = [], prs = [];
+  DAYS.forEach(dk => {
+    const w = getWorkoutForDay(dk);
+    if (w.type === 'lift') {
+      const exs = w[state.gymMode[w.key] || 'full'];
+      let setsDone = 0, totalSets = 0;
+      exs.forEach(ex => {
+        let allTop = true, maxW = 0, bestE1 = 0;
+        for (let i = 0; i < ex.sets; i++) {
+          totalSets++;
+          const s = state.sets[`${ex.id}-${i}`];
+          if (s?.done) {
+            setsDone++;
+            const wn = parseFloat(s.w) || 0, rn = parseFloat(s.r) || 0;
+            if (wn > maxW) maxW = wn;
+            const e1 = calcE1RM(wn, rn);
+            if (e1 > bestE1) bestE1 = e1;
+            if (rn < ex.repMax) allTop = false;
+          } else {
+            allTop = false;
+          }
+        }
+        if (allTop && ex.inc > 0 && maxW > 0) readyProg.push(`${ex.name} → ${maxW + ex.inc}kg`);
+        const priorBest = getPriorBestE1RM(ex.id);
+        if (priorBest > 0 && bestE1 > priorBest) prs.push(`${ex.name} (${maxW}kg)`);
+      });
+      if (setsDone >= Math.ceil(totalSets * 0.6) && totalSets > 0) liftsDone++;
+    } else if (w.type === 'cardio') {
+      if (state.routineDone[`${dk}-cardio`]) cardioDone++;
+    }
+  });
+
+  // Nutrition adherence
+  let daysWithFood = 0, sumK = 0, sumP = 0, outCount = 0;
+  DAYS.forEach(dk => {
+    let dkK = 0, dkP = 0;
+    getActiveMeals(dk).forEach(m => {
+      if (state.mealsDone[`${dk}-${m.slot}`]) { dkK += m.kcal; dkP += m.p; }
+    });
+    const out = getUnplannedMeals(dk);
+    outCount += out.length;
+    out.forEach(u => { dkK += u.kcal; dkP += u.p; });
+    if (dkK > 0) { daysWithFood++; sumK += dkK; sumP += dkP; }
+  });
+  const avgK = daysWithFood ? Math.round(sumK / daysWithFood) : 0;
+  const avgP = daysWithFood ? Math.round(sumP / daysWithFood) : 0;
+
+  // Prayers & Essentials
+  let pOn = 0, pQada = 0, crDays = 0, waterSum = 0;
+  DAYS.forEach(dk => {
+    ['Fajr','Dhuhr','Asr','Maghrib','Isha'].forEach(p => {
+      const st = state.prayers[`${dk}-${p}`];
+      if (st === 'ontime') pOn++;
+      if (st === 'qada') pQada++;
+    });
+    const e = state.essentials[dk];
+    if (e?.creatine) crDays++;
+    if (e?.water) waterSum += e.water * 0.3;
+  });
+
+  const officeList = ['mon','tue','wed','thu','fri'].filter(d => isOfficeDay(d)).map(d => DAY_LABELS[d]).join('/') || 'None (All WFH)';
+
+  return [
+    `📊 LifeOS Weekly Coach Report`,
+    `• Body: ${latest.weight} kg | Waist ${latest.waist} cm${deltaStr}`,
+    `• Auto-Recomp Engine: ${eng.status} (${eng.kcal} kcal / ${eng.p}g P)`,
+    `• Training: ${liftsDone}/3 Strength · ${cardioDone}/2 Zone 2 Bike`,
+    `• Next-Week Progression: ${readyProg.length ? readyProg.join(', ') : 'None unlocked yet'}`,
+    prs.length ? `• New PRs Hit: ${prs.join(', ')}` : null,
+    `• Nutrition (${daysWithFood}d logged): Avg ${avgK} kcal · ${avgP}g protein · ${outCount} unplanned meal(s)`,
+    `• Salah: ${pOn + pQada}/35 (${pOn} on time, ${pQada} late) · Creatine ${crDays}/7d · Avg water ${(waterSum / 7).toFixed(1)}L`,
+    `• Office Days: ${officeList} — Give me my tweaks for next week.`
+  ].filter(Boolean).join('\n');
+}
+
 // ===================== RENDERERS =====================
 function renderDayStrip() {
   const todayKey = JS_TO_KEY[new Date().getDay()];
   const html = DAYS.map(dk => {
     const pct = getDayProgress(dk);
-    const ico = (dk === 'sat' || dk === 'sun') ? (dk === 'sat' ? '🏠' : '☀️') : (isOfficeDay(dk) ? '🏢' : '🏠');
+    const w = getWorkoutForDay(dk);
+    const wDot = w.type === 'lift' ? '🏋️' : (w.type === 'cardio' ? '🚴' : '☀️');
+    const locIco = (dk === 'sat' || dk === 'sun') ? wDot : (isOfficeDay(dk) ? '🏢' : (w.type === 'lift' ? '🏋️' : '🏠'));
     return `
       <button class="day-btn ${state.day === dk ? 'active' : ''} ${todayKey === dk ? 'is-today' : ''}" onclick="selectDay('${dk}')">
         <span class="d-name">${DAY_LABELS[dk]}</span>
-        <span class="d-ico">${ico}</span>
+        <span class="d-ico">${locIco}</span>
         <span class="d-bar"><i style="width:${pct}%"></i></span>
       </button>
     `;
@@ -1222,7 +1523,8 @@ function updateHeaderClock() {
   }
   document.getElementById('nextPrayerPill').textContent = `🕌 ${nextName} in ${minToHuman(diff)}`;
   const dOff = isOfficeDay(state.day) ? '🏢 Office' : (state.day === 'sat' || state.day === 'sun' ? '☀️ Weekend' : '🏠 WFH');
-  document.getElementById('headerSub').textContent = `${DAY_FULL[state.day]} · ${dOff}`;
+  const w = getWorkoutForDay(state.day);
+  document.getElementById('headerSub').textContent = `${DAY_FULL[state.day]} · ${dOff} · ${w.short}`;
 }
 
 function renderToday() {
@@ -1233,11 +1535,9 @@ function renderToday() {
   const nowMin = now.getHours() * 60 + now.getMinutes();
   const nowStr = `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
 
-  // Up Next
   let upNext = tl.find(x => !x.done && (!isToday || x.min >= nowMin)) || tl.find(x => !x.done) || tl[tl.length - 1];
   const diffTxt = isToday && upNext.min > nowMin ? `in ${minToHuman(upNext.min - nowMin)}` : upNext.time;
 
-  // Office/WFH weekly planner
   const wfHtml = ['mon','tue','wed','thu','fri'].map(d => {
     const off = isOfficeDay(d);
     return `
@@ -1249,7 +1549,6 @@ function renderToday() {
     `;
   }).join('');
 
-  // Timeline with NOW indicator
   let nowInserted = false;
   let tlHtml = '';
   tl.forEach(item => {
@@ -1375,57 +1674,45 @@ function renderMuscleSVG(hot, sec) {
   return `
     <div class="muscle-box">
       <div style="text-align:center;">
-        <svg width="96" height="146" viewBox="0 0 100 155">
+        <svg width="92" height="140" viewBox="0 0 100 155">
           <circle cx="50" cy="14" r="9" class="m-base"/>
           <rect x="44" y="23" width="12" height="6" rx="2" class="m-base"/>
-          <!-- Delts -->
           <ellipse cx="29" cy="36" rx="8" ry="7" class="${cls('delts')}"/>
           <ellipse cx="71" cy="36" rx="8" ry="7" class="${cls('delts')}"/>
-          <!-- Chest -->
           <rect x="35" y="30" width="14" height="16" rx="4" class="${cls('chest')}"/>
           <rect x="51" y="30" width="14" height="16" rx="4" class="${cls('chest')}"/>
-          <!-- Biceps -->
           <rect x="21" y="43" width="9" height="20" rx="4" class="${cls('biceps')}"/>
           <rect x="70" y="43" width="9" height="20" rx="4" class="${cls('biceps')}"/>
-          <!-- Forearms -->
           <rect x="19" y="65" width="8" height="20" rx="3" class="m-base"/>
           <rect x="73" y="65" width="8" height="20" rx="3" class="m-base"/>
-          <!-- Core -->
           <rect x="38" y="48" width="24" height="28" rx="5" class="${cls('core')}"/>
-          <!-- Quads -->
           <rect x="34" y="79" width="14" height="35" rx="6" class="${cls('quads')}"/>
           <rect x="52" y="79" width="14" height="35" rx="6" class="${cls('quads')}"/>
-          <!-- Calves front -->
           <rect x="36" y="117" width="10" height="30" rx="4" class="${cls('calves')}"/>
           <rect x="54" y="117" width="10" height="30" rx="4" class="${cls('calves')}"/>
         </svg>
         <div class="sub" style="font-size:10px;font-weight:700;">FRONT</div>
       </div>
       <div style="flex:1;padding:0 6px;">
-        <div style="font-size:11.5px;font-weight:800;margin-bottom:6px;color:#e2e8f0;">Priority Recomp Map</div>
-        <div class="sub" style="margin-bottom:6px;"><span style="color:var(--emerald);font-weight:800;">●</span> Primary target</div>
-        <div class="sub" style="margin-bottom:8px;"><span style="color:var(--cyan);font-weight:800;">●</span> Secondary / support</div>
-        <div class="sub" style="font-size:11px;">Double Progression: hit top reps on all sets → add +5 kg (Leg Press) or +2.5 kg next week.</div>
+        <div style="font-size:11.5px;font-weight:800;margin-bottom:5px;color:#e2e8f0;">Priority Recomp Map</div>
+        <div class="sub" style="margin-bottom:4px;"><span style="color:var(--emerald);font-weight:800;">●</span> Primary target</div>
+        <div class="sub" style="margin-bottom:7px;"><span style="color:var(--cyan);font-weight:800;">●</span> Secondary</div>
+        <div class="sub" style="font-size:10.8px;">Hit top reps on all sets → unlock +5kg (Leg Press) or +2.5kg next week.</div>
       </div>
       <div style="text-align:center;">
-        <svg width="96" height="146" viewBox="0 0 100 155">
+        <svg width="92" height="140" viewBox="0 0 100 155">
           <circle cx="50" cy="14" r="9" class="m-base"/>
           <rect x="44" y="23" width="12" height="6" rx="2" class="m-base"/>
-          <!-- Rear Delts -->
           <ellipse cx="29" cy="36" rx="8" ry="7" class="${cls('delts')}"/>
           <ellipse cx="71" cy="36" rx="8" ry="7" class="${cls('delts')}"/>
-          <!-- Back -->
           <path d="M34,30 L66,30 L61,68 L39,68 Z" class="${cls('back')}"/>
-          <!-- Triceps -->
           <rect x="21" y="43" width="9" height="20" rx="4" class="${cls('triceps')}"/>
           <rect x="70" y="43" width="9" height="20" rx="4" class="${cls('triceps')}"/>
           <rect x="19" y="65" width="8" height="20" rx="3" class="m-base"/>
           <rect x="73" y="65" width="8" height="20" rx="3" class="m-base"/>
-          <!-- Glutes / Hams -->
           <rect x="34" y="70" width="32" height="15" rx="6" class="${cls('hamstrings')}"/>
           <rect x="35" y="86" width="13" height="29" rx="5" class="${cls('hamstrings')}"/>
           <rect x="52" y="86" width="13" height="29" rx="5" class="${cls('hamstrings')}"/>
-          <!-- Calves -->
           <ellipse cx="41" cy="130" rx="6.5" ry="15" class="${cls('calves')}"/>
           <ellipse cx="59" cy="130" rx="6.5" ry="15" class="${cls('calves')}"/>
         </svg>
@@ -1435,46 +1722,119 @@ function renderMuscleSVG(hot, sec) {
   `;
 }
 
+function renderShiftDrawer(dk) {
+  if (!uiShiftOpen) return '';
+  const w = getWorkoutForDay(dk);
+  const isCustom = DAYS.some(d => state.workoutSlots[d] !== DEFAULT_SLOTS[d]);
+  const pills = DAYS.map(d => {
+    const dw = getWorkoutForDay(d);
+    const isCur = d === dk;
+    return `
+      <button class="shift-day ${isCur ? 'cur' : ''}" onclick="${isCur ? '' : `shiftWorkout('${dk}','${d}')`}">
+        ${DAY_LABELS[d]}
+        <small>${dw.short}</small>
+      </button>
+    `;
+  }).join('');
+  return `
+    <div class="shift-drawer">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+        <div style="font-size:11.5px;font-weight:800;color:var(--cyan);">⇄ Move "${w.short}" to another day</div>
+        ${isCustom ? `<button class="btn-sm" onclick="resetWorkoutSplit()">↺ Reset Split</button>` : ''}
+      </div>
+      <div class="sub" style="font-size:11px;margin-top:2px;">Shifts workout, moves pre-gym banana automatically, and protects Bike days when open Rest days exist.</div>
+      <div class="shift-grid">${pills}</div>
+    </div>
+  `;
+}
+
 let bikeInterval = null, bikeSec = 1500, bikeRunning = false;
 function renderGym() {
   const dk = state.day;
-  const w = WORKOUTS[dk];
+  const w = getWorkoutForDay(dk);
   const sec = document.getElementById('sec-gym');
+  const awakeBtn = `<button class="chip ${wakeLockSentinel ? 'em-on' : ''}" onclick="toggleWakeLock()">${wakeLockSentinel ? '☀️ Awake ON' : '☀️ Keep Awake'}</button>`;
+  const shiftBtn = `<button class="chip ${uiShiftOpen ? 'active' : ''}" onclick="toggleShiftDrawer()">⇄ Missed / Shift</button>`;
 
   if (w.type === 'lift') {
-    const mode = state.gymMode[dk] || 'full';
+    const mode = state.gymMode[w.key] || 'full';
     const exs = w[mode];
-    const exHtml = exs.map(ex => {
+    const exHtml = exs.map((ex, exIdx) => {
       let allTop = true;
       let maxW = 0;
+      let bestTodayE1 = 0;
       let rows = '';
+
+      // Working weight reference for Warm-Up Ramp
+      const s0 = state.sets[`${ex.id}-0`];
+      const lw0 = state.lastWeekSets[`${ex.id}-0`];
+      const workW = parseFloat(s0?.w) || parseFloat(lw0?.w) || 0;
+
       for (let i = 0; i < ex.sets; i++) {
         const key = `${ex.id}-${i}`;
         const saved = state.sets[key] || { w: '', r: '', done: false };
+        const ghost = state.lastWeekSets[key];
         const wNum = parseFloat(saved.w) || 0;
         const rNum = parseFloat(saved.r) || 0;
         if (wNum > maxW) maxW = wNum;
+        if (saved.done && wNum > 0 && rNum > 0) {
+          const e1 = calcE1RM(wNum, rNum);
+          if (e1 > bestTodayE1) bestTodayE1 = e1;
+        }
         if (!saved.done || rNum < ex.repMax) allTop = false;
+
+        const wPh = ghost?.w ? `${ghost.w}` : (ex.inc === 0 ? 'BW' : 'kg');
+        const rPh = ghost?.r ? `${ghost.r}` : `${ex.repMin}-${ex.repMax}${ex.unit === 'sec' ? 's' : ''}`;
 
         rows += `
           <div class="set-row">
             <div class="set-num">S${i + 1}</div>
-            <input class="set-inp" type="number" step="0.5" placeholder="${ex.inc === 0 ? 'BW' : 'kg'}" value="${saved.w}" onchange="updateSet('${ex.id}',${i},'w',this.value)" />
-            <input class="set-inp" type="number" placeholder="${ex.repMin}-${ex.repMax}${ex.unit === 'sec' ? 's' : ''}" value="${saved.r}" onchange="updateSet('${ex.id}',${i},'r',this.value)" />
+            <input class="set-inp" type="number" step="0.5" placeholder="${wPh}" value="${saved.w}" onchange="updateSet('${ex.id}',${i},'w',this.value)" />
+            <input class="set-inp" type="number" placeholder="${rPh}" value="${saved.r}" onchange="updateSet('${ex.id}',${i},'r',this.value)" />
             <button class="set-ok ${saved.done ? 'done' : ''}" onclick="toggleSetDone('${ex.id}',${i},${ex.rest})">${saved.done ? '✓' : '○'}</button>
           </div>
+          ${ghost && (ghost.w || ghost.r) ? `<div class="ghost-line">Last session: ${ghost.w || 'BW'} × ${ghost.r || '—'}</div>` : ''}
         `;
       }
+
+      const priorBest = getPriorBestE1RM(ex.id);
+      const isPR = priorBest > 0 && bestTodayE1 > priorBest;
       const nextTarget = ex.inc > 0 && maxW > 0 ? `→ Next week target: ${(maxW + ex.inc)} kg (+${ex.inc} kg)` : `→ Ready to progress next week!`;
+
+      // Warm-Up Ramp UI
+      const showWu = ex.warmup && uiWarmupOpen[ex.id];
+      const wu1 = workW > 0 ? `${round25(workW * 0.5)} kg × 8 reps` : '50% working wt × 8 reps';
+      const wu2 = workW > 0 ? `${round25(workW * 0.75)} kg × 4 reps` : '75% working wt × 4 reps';
+      const wuHtml = showWu ? `
+        <div class="warmup-box">
+          <div style="font-size:11px;font-weight:800;color:#fcd34d;margin-bottom:4px;">🔥 Auto Warm-Up Ramp ${workW > 0 ? `(based on ${workW} kg)` : '(enter Set 1 kg to auto-calc)'}</div>
+          <div class="wu-row" onclick="toggleWarmupDone('${ex.id}-wu1')">
+            <span>WU 1: ${wu1}</span>
+            <button class="tl-check ${state.warmupDone[`${ex.id}-wu1`]?'checked':''}" style="width:22px;height:22px;font-size:11px;">${state.warmupDone[`${ex.id}-wu1`]?'✓':''}</button>
+          </div>
+          <div class="wu-row" onclick="toggleWarmupDone('${ex.id}-wu2')">
+            <span>WU 2: ${wu2}</span>
+            <button class="tl-check ${state.warmupDone[`${ex.id}-wu2`]?'checked':''}" style="width:22px;height:22px;font-size:11px;">${state.warmupDone[`${ex.id}-wu2`]?'✓':''}</button>
+          </div>
+        </div>
+      ` : '';
+
       return `
         <div class="ex-card">
           <div class="ex-head">
             <div>
-              <div class="ex-name">${ex.name}</div>
+              <div class="ex-name">
+                <span>${ex.name}</span>
+                ${isPR ? `<span class="pr-badge">🏆 NEW PR</span>` : ''}
+              </div>
               <div class="ex-meta">${ex.sets} × ${ex.repMin}–${ex.repMax}${ex.unit === 'sec' ? 's' : ' reps'} · Rest ${ex.rest}s · ${ex.note}</div>
             </div>
-            <button class="btn-sm cy" onclick="startRest(${ex.rest || 60})">⏱ ${ex.rest || 60}s</button>
+            <div style="display:flex;gap:5px;flex-shrink:0;">
+              ${ex.warmup ? `<button class="btn-sm am" onclick="toggleWarmupBox('${ex.id}')">🔥 WU</button>` : ''}
+              <button class="btn-sm cy" onclick="startRest(${ex.rest || 60})">⏱ ${ex.rest || 60}s</button>
+            </div>
           </div>
+          ${wuHtml}
           <div class="set-row" style="margin-bottom:4px;">
             <div></div>
             <div class="sub" style="text-align:center;font-size:10.5px;">${ex.inc === 0 ? 'LOAD' : 'WEIGHT (KG)'}</div>
@@ -1495,13 +1855,22 @@ function renderGym() {
             <div class="sub">${w.time} · ${w.location}</div>
           </div>
           <div class="seg">
-            <button class="${mode==='full'?'active':''}" onclick="setGymMode('${dk}','full')">Full 45m</button>
-            <button class="${mode==='express'?'active':''}" onclick="setGymMode('${dk}','express')">Express 25m</button>
+            <button class="${mode==='full'?'active':''}" onclick="setGymMode('${w.key}','full')">Full 45m</button>
+            <button class="${mode==='express'?'active':''}" onclick="setGymMode('${w.key}','express')">Express 25m</button>
           </div>
         </div>
-        ${renderMuscleSVG(w.musclesHot, w.musclesSec)}
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">
+          ${awakeBtn}
+          ${shiftBtn}
+        </div>
+        ${renderShiftDrawer(dk)}
+        <div style="margin-top:10px;">${renderMuscleSVG(w.musclesHot, w.musclesSec)}</div>
       </div>
       ${exHtml}
+      <div class="card" style="text-align:center;">
+        <button class="btn-sm em" style="width:100%;padding:11px;font-size:13px;" onclick="finishWorkoutSession('${w.key}')">✓ Finish Session & Save to Strength History</button>
+        <div class="sub" style="margin-top:6px;">Archives today's weights as next week's ghost numbers & updates your 8-Week Strength Chart.</div>
+      </div>
     `;
   } else if (w.type === 'cardio') {
     const mm = String(Math.floor(bikeSec / 60)).padStart(2,'0');
@@ -1510,10 +1879,15 @@ function renderGym() {
     sec.innerHTML = `
       <div class="card" style="text-align:center;">
         <div class="card-title"><span>🚴 ${w.title}</span><span class="badge b-cy">${w.time}</span></div>
-        ${renderMuscleSVG(w.musclesHot, w.musclesSec)}
+        <div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:10px;">
+          ${awakeBtn}
+          ${shiftBtn}
+        </div>
+        ${renderShiftDrawer(dk)}
+        <div style="margin-top:10px;">${renderMuscleSVG(w.musclesHot, w.musclesSec)}</div>
         <div class="sub" style="margin-bottom:8px;">${w.hrZone}</div>
         <div id="bikeClock" style="font-size:48px;font-weight:900;font-variant-numeric:tabular-nums;color:var(--cyan);margin:6px 0;">${mm}:${ss}</div>
-        <div style="display:flex;justify-content:center;gap:8px;margin-bottom:12px;flex-wrap:wrap;">
+        <div style="display:flex;justify-content:center;gap:8px;margin-bottom:6px;flex-wrap:wrap;">
           <button class="btn-sm em" onclick="toggleBike()">${bikeRunning ? 'Pause' : 'Start Timer'}</button>
           <button class="btn-sm" onclick="setBike(1500)">25 min</button>
           <button class="btn-sm" onclick="setBike(900)">15 min Express</button>
@@ -1534,7 +1908,9 @@ function renderGym() {
     sec.innerHTML = `
       <div class="card">
         <div class="card-title"><span>🚶 ${w.title}</span><span class="badge b-em">Target ${w.steps.toLocaleString()} steps</span></div>
-        <div class="sub" style="margin-bottom:10px;">Recovery drives hypertrophy and keeps cortisol low for belly-fat recomp.</div>
+        <div style="display:flex;gap:6px;margin-bottom:10px;">${shiftBtn}</div>
+        ${renderShiftDrawer(dk)}
+        <div class="sub" style="margin:8px 0 10px;">Recovery drives hypertrophy and keeps cortisol low for belly-fat recomp.</div>
         ${checks}
       </div>
     `;
@@ -1579,23 +1955,73 @@ function renderEssentialsCard(dk) {
 
 function renderFood() {
   const dk = state.day;
+  const eng = getRecompEngine(dk);
   const meals = getActiveMeals(dk);
-  let totK = 0, totP = 0, totC = 0, totF = 0;
-  let eatK = 0, eatP = 0, eatC = 0, eatF = 0;
+  const unplanned = getUnplannedMeals(dk);
 
+  let eatK = 0, eatP = 0, eatC = 0, eatF = 0;
   meals.forEach(m => {
-    totK += m.kcal; totP += m.p; totC += m.c; totF += m.f;
-    if (state.mealsDone[`${dk}-${m.idx}`]) {
+    if (state.mealsDone[`${dk}-${m.slot}`]) {
       eatK += m.kcal; eatP += m.p; eatC += m.c; eatF += m.f;
     }
   });
+  unplanned.forEach(u => {
+    eatK += u.kcal; eatP += u.p; eatC += u.c; eatF += u.f;
+  });
 
-  const ringPct = Math.min(1, eatK / TARGETS.kcal);
+  const remK = eng.kcal - eatK;
+  const remP = Math.max(0, eng.p - eatP);
+  const ringPct = Math.min(1, eatK / Math.max(1, eng.kcal));
   const circ = 2 * Math.PI * 36;
   const dashOffset = circ * (1 - ringPct);
 
+  // Dynamic remaining budget advice when unplanned meal exists or partial day logged
+  let budgetAdvice = '';
+  if (unplanned.length > 0 || eatK > 0) {
+    let tip = '';
+    if (remK < 0) {
+      tip = `Over target by ${Math.abs(remK)} kcal — no stress, keep tomorrow strict on measured fats (oil/butter/PB).`;
+    } else if (remP > 45 && remK < 550) {
+      tip = `Tight calorie budget for ${remP}g protein left → go pure lean: 250g halal chicken/tuna or 300g Skyr + veggies, skip bread & oil.`;
+    } else if (remK > 0) {
+      tip = `Remaining budget: ${remK} kcal & ${remP}g protein left — hit protein first, keep fats measured.`;
+    }
+    if (tip) {
+      budgetAdvice = `<div class="budget-box"><b>🎯 Live Budget Advisor:</b> ${tip}</div>`;
+    }
+  }
+
+  const outDrawer = uiOutOpen ? `
+    <div class="card" style="border-color:rgba(244,114,182,0.4);">
+      <div class="card-title"><span>🍽️ Quick-Log Eating Out / Unplanned Meal</span><button class="btn-sm" onclick="toggleOutPanel()">Close</button></div>
+      <div class="out-presets">
+        ${OUT_PRESETS.map((p, idx) => `<button class="chip" onclick="addOutPreset('${dk}',${idx})">+ ${p.title} (${p.kcal}k · ${p.p}g P)</button>`).join('')}
+      </div>
+      <div class="sub" style="margin-bottom:4px;">Or custom quick entry:</div>
+      <div class="custom-out-grid">
+        <input id="outName" class="set-inp" style="text-align:left;" placeholder="Meal name" />
+        <input id="outKcal" class="set-inp" type="number" placeholder="kcal" />
+        <input id="outProt" class="set-inp" type="number" placeholder="Prot g" />
+        <button class="btn-sm em" onclick="addCustomOut('${dk}')">Add</button>
+      </div>
+    </div>
+  ` : '';
+
+  const unplannedHtml = unplanned.map(u => `
+    <div class="meal-card unplanned">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+        <div>
+          <div style="font-size:11px;font-weight:800;color:#f472b6;">${u.time} · UNPLANNED / EATING OUT</div>
+          <div style="font-size:14px;font-weight:800;margin-top:2px;">🍽️ ${u.title}</div>
+        </div>
+        <button class="btn-sm ro" onclick="removeOutMeal('${dk}','${u.id}')">✕</button>
+      </div>
+      <div class="sub" style="margin-top:6px;">${u.kcal} kcal · <b>${u.p}g</b> P · <b>${u.c}g</b> C · <b>${u.f}g</b> F</div>
+    </div>
+  `).join('');
+
   const mealHtml = meals.map(m => {
-    const done = !!state.mealsDone[`${dk}-${m.idx}`];
+    const done = !!state.mealsDone[`${dk}-${m.slot}`];
     return `
       <div class="meal-card ${done ? 'eaten' : ''}">
         <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
@@ -1610,7 +2036,7 @@ function renderFood() {
           ${m.kcal} kcal · <b>${m.p}g</b> P · <b>${m.c}g</b> C · <b>${m.f}g</b> F
         </div>
         <div class="meal-actions">
-          <button class="btn-sm ${done ? 'em' : ''}" onclick="toggleMeal('${dk}',${m.idx})">${done ? '✓ Logged' : 'Log Meal'}</button>
+          <button class="btn-sm ${done ? 'em' : ''}" onclick="toggleMeal('${dk}','${m.slot}')">${done ? '✓ Logged' : 'Log Meal'}</button>
           ${m.optCount > 1 ? `<button class="btn-sm cy" onclick="swapMeal('${m.swapKey}',${m.optCount})">⇄ Halal Swap (${m.optIdx + 1}/${m.optCount})</button>` : ''}
         </div>
       </div>
@@ -1621,36 +2047,49 @@ function renderFood() {
     <div class="card">
       <div class="card-title">
         <span>🥗 ${DAY_FULL[dk]} · 100% Halal Recomp</span>
-        <span class="badge ${isOfficeDay(dk)?'b-am':'b-em'}">${isOfficeDay(dk)?'🏢 Office-Safe':'🏠 Fresh Home'}</span>
+        <div style="display:flex;gap:5px;">
+          <button class="btn-sm am" onclick="toggleOutPanel()">🍽️ Ate Out</button>
+          <span class="badge ${isOfficeDay(dk)?'b-am':'b-em'}">${isOfficeDay(dk)?'🏢 Office':'🏠 Home'}</span>
+        </div>
       </div>
       <div class="macro-top">
         <svg width="90" height="90" viewBox="0 0 90 90" style="flex-shrink:0;">
           <circle cx="45" cy="45" r="36" fill="none" stroke="rgba(148,163,184,0.16)" stroke-width="8"/>
-          <circle cx="45" cy="45" r="36" fill="none" stroke="#10b981" stroke-width="8" stroke-linecap="round"
+          <circle cx="45" cy="45" r="36" fill="none" stroke="${remK < 0 ? '#fb7185' : '#10b981'}" stroke-width="8" stroke-linecap="round"
             stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${dashOffset.toFixed(1)}" transform="rotate(-90 45 45)"/>
           <text x="45" y="43" text-anchor="middle" fill="#f8fafc" font-size="14" font-weight="800">${eatK}</text>
-          <text x="45" y="56" text-anchor="middle" fill="#94a3b8" font-size="9">/ ${totK} kcal</text>
+          <text x="45" y="56" text-anchor="middle" fill="#94a3b8" font-size="9">/ ${eng.kcal} kcal</text>
         </svg>
         <div class="macro-bars">
           <div>
-            <div class="mbar-head"><span>Protein</span><span style="color:#34d399;">${eatP}g / ${totP}g</span></div>
-            <div class="mbar-track"><div class="mbar-fill" style="width:${Math.min(100, eatP/Math.max(1,totP)*100)}%;background:#10b981;"></div></div>
+            <div class="mbar-head"><span>Protein</span><span style="color:#34d399;">${eatP}g / ${eng.p}g</span></div>
+            <div class="mbar-track"><div class="mbar-fill" style="width:${Math.min(100, eatP/eng.p*100)}%;background:#10b981;"></div></div>
           </div>
           <div>
-            <div class="mbar-head"><span>Carbs</span><span style="color:#67e8f9;">${eatC}g / ${totC}g</span></div>
-            <div class="mbar-track"><div class="mbar-fill" style="width:${Math.min(100, eatC/Math.max(1,totC)*100)}%;background:#22d3ee;"></div></div>
+            <div class="mbar-head"><span>Carbs</span><span style="color:#67e8f9;">${eatC}g / ${eng.c}g</span></div>
+            <div class="mbar-track"><div class="mbar-fill" style="width:${Math.min(100, eatC/eng.c*100)}%;background:#22d3ee;"></div></div>
           </div>
           <div>
-            <div class="mbar-head"><span>Fats (Measured)</span><span style="color:#fcd34d;">${eatF}g / ${totF}g</span></div>
-            <div class="mbar-track"><div class="mbar-fill" style="width:${Math.min(100, eatF/Math.max(1,totF)*100)}%;background:#f59e0b;"></div></div>
+            <div class="mbar-head"><span>Fats (Measured)</span><span style="color:#fcd34d;">${eatF}g / ${eng.f}g</span></div>
+            <div class="mbar-track"><div class="mbar-fill" style="width:${Math.min(100, eatF/eng.f*100)}%;background:#f59e0b;"></div></div>
           </div>
         </div>
       </div>
-      <div style="margin-top:10px;padding:8px 10px;border-radius:10px;background:var(--amber-soft);border:1px solid rgba(245,158,11,0.3);font-size:11.5px;color:#fde68a;">
-        <b>Measured Fats Guardrail:</b> Butter 5g · Olive Oil 10g · 100% PB 15g — keeps lower-belly cut moving while building muscle.
+      <div class="recomp-engine-pill">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:3px;">
+          <b>⚙️ Auto-Recomp Engine</b>
+          <span class="badge ${eng.badge}">${eng.status}</span>
+        </div>
+        <div class="sub">${eng.reason}</div>
+      </div>
+      ${budgetAdvice}
+      <div style="margin-top:8px;padding:8px 10px;border-radius:10px;background:var(--amber-soft);border:1px solid rgba(245,158,11,0.3);font-size:11.5px;color:#fde68a;">
+        <b>Measured Fats Guardrail:</b> Butter 5g · Olive Oil 10g · 100% PB 15g.
       </div>
     </div>
 
+    ${outDrawer}
+    ${unplannedHtml}
     ${mealHtml}
     ${renderEssentialsCard(dk)}
   `;
@@ -1686,7 +2125,7 @@ function renderShop() {
         <span>🛒 48h Shopping Run (${DAY_LABELS[dk]} Evening)</span>
         <button class="btn-sm cy" onclick="copyShopList('${dk}')">📋 Copy for Keep</button>
       </div>
-      <div class="sub">Auto-synced to your active <b>${coverTitle}</b> meals & Office/WFH choices.</div>
+      <div class="sub">Auto-synced to your active <b>${coverTitle}</b> meals, Office/WFH & shifted workout days.</div>
       ${dk === 'sat' ? `<div style="margin-top:8px;padding:8px 10px;border-radius:10px;background:var(--rose-soft);border:1px solid rgba(251,113,133,0.4);color:#fecdd3;font-size:11.5px;font-weight:700;">⚠️ Berlin Sunday Closure: Buy Sunday + Monday morning groceries today before 22:00.</div>` : ''}
       ${dk === 'sun' ? `<div style="margin-top:8px;padding:8px 10px;border-radius:10px;background:var(--amber-soft);color:#fde68a;font-size:11.5px;font-weight:700;">ℹ️ Berlin REWE is closed Sunday — previewing Monday + Tuesday's run below.</div>` : ''}
     </div>
@@ -1701,7 +2140,51 @@ function renderShop() {
   `;
 }
 
+function renderStrengthChart() {
+  const exId = state.selectedLiftChart || 'm_lp';
+  const hist = (state.strengthHistory[exId] || []).slice(-8);
+  const pills = TRACKED_LIFTS.map(l => `
+    <button class="chip ${l.id === exId ? 'active' : ''}" onclick="selectLiftChart('${l.id}')">${l.label}</button>
+  `).join('');
+
+  let chartSvg = `<div class="sub" style="text-align:center;padding:24px 10px;background:var(--bg2);border-radius:12px;">Tap <b>"Finish Session & Save to Strength History"</b> in Gym after logging sets to plot your 8-week trend & unlock PR badges.</div>`;
+  if (hist.length > 0) {
+    const vals = hist.map(h => h.w);
+    const mn = Math.min(...vals) - 5, mx = Math.max(...vals) + 5;
+    const ptsSvg = hist.map((h, i) => {
+      const x = hist.length === 1 ? 140 : 28 + (i / (hist.length - 1)) * 224;
+      const y = 86 - ((h.w - mn) / Math.max(1, mx - mn)) * 60;
+      return { x, y, h };
+    });
+    const pathD = ptsSvg.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ');
+    const dots = ptsSvg.map(p => `
+      <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4" fill="#10b981"/>
+      <text x="${p.x.toFixed(1)}" y="${(p.y - 8).toFixed(1)}" text-anchor="middle" fill="#e2e8f0" font-size="9" font-weight="700">${p.h.w}kg</text>
+      <text x="${p.x.toFixed(1)}" y="102" text-anchor="middle" fill="#64748b" font-size="8.5">${p.h.date}</text>
+    `).join('');
+    const bestE1 = Math.max(...hist.map(h => h.e1rm || calcE1RM(h.w, h.r)));
+    chartSvg = `
+      <svg viewBox="0 0 280 110" style="width:100%;height:auto;background:var(--bg2);border-radius:12px;">
+        <path d="${pathD}" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round"/>
+        ${dots}
+        <text x="12" y="14" fill="#34d399" font-size="9.5" font-weight="800">Top Weight (last ${hist.length} sessions) · Best e1RM: ${bestE1} kg</text>
+      </svg>
+    `;
+  }
+
+  return `
+    <div class="card">
+      <div class="card-title"><span>📈 8-Week Strength Trend</span><span class="badge b-em">PR Tracker</span></div>
+      <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px;">${pills}</div>
+      ${chartSvg}
+    </div>
+  `;
+}
+
 function renderTrack() {
+  const eng = getRecompEngine(state.day);
+  const reportText = generateCoachReport();
+
   // 35-Prayer Heatmap
   const prayers = ['Fajr','Dhuhr','Asr','Maghrib','Isha'];
   let totalP = 0;
@@ -1718,7 +2201,7 @@ function renderTrack() {
   // Weekly Office/WFH Master Matrix
   const matrixHtml = DAYS.map(d => {
     const off = isOfficeDay(d);
-    const w = WORKOUTS[d];
+    const w = getWorkoutForDay(d);
     const tag = (d === 'sat' || d === 'sun') ? '☀️ Weekend' : (off ? '🏢 Office' : '🏠 WFH');
     return `
       <div class="matrix-row">
@@ -1747,13 +2230,28 @@ function renderTrack() {
   const latest = pts[pts.length - 1];
 
   document.getElementById('sec-track').innerHTML = `
-    <div class="card">
-      <div class="card-title"><span>🕌 35-Prayer Weekly Heatmap</span><span class="badge b-em">${totalP} / 35</span></div>
-      <div class="heat-grid">${heatHtml}</div>
+    <div class="card" style="border-color:rgba(16,185,129,0.4);background:linear-gradient(135deg, rgba(16,185,129,0.12), rgba(15,23,42,0.9));">
+      <div class="card-title">
+        <span>🤝 Weekly Coach Report</span>
+        <span class="badge b-em">Paste in Gemini</span>
+      </div>
+      <div class="sub" style="margin-bottom:10px;">1-tap summary of your weight/waist delta, lifts ready to progress, PRs, macros & prayers — paste into our chat every Sunday night.</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn-sm em" onclick="copyCoachReport()">📋 Copy Weekly Report</button>
+        <button class="btn-sm" onclick="toggleReportPreview()">${uiReportOpen ? 'Hide Preview' : 'Preview Text'}</button>
+      </div>
+      ${uiReportOpen ? `<textarea class="report-box" readonly onclick="this.select()">${reportText}</textarea>` : ''}
     </div>
 
     <div class="card">
-      <div class="card-title"><span>📉 Recomp Check-In (Weight vs. Waist)</span><span class="badge b-cy">${latest.weight} kg · ${latest.waist} cm</span></div>
+      <div class="card-title"><span>📉 Recomp Check-In & Auto-Macro Engine</span><span class="badge b-cy">${latest.weight} kg · ${latest.waist} cm</span></div>
+      <div class="recomp-engine-pill" style="margin-top:0;margin-bottom:10px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:3px;">
+          <b>Active Target: ${eng.kcal} kcal · ${eng.p}g P</b>
+          <span class="badge ${eng.badge}">${eng.status}</span>
+        </div>
+        <div class="sub">${eng.reason}</div>
+      </div>
       <svg viewBox="0 0 280 110" style="width:100%;height:auto;background:var(--bg2);border-radius:12px;margin-bottom:10px;">
         <path d="${toPath(wVals, wMin, wMax)}" fill="none" stroke="#22d3ee" stroke-width="2.5" stroke-linecap="round"/>
         <path d="${toPath(waVals, waMin, waMax)}" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="5 3"/>
@@ -1767,17 +2265,24 @@ function renderTrack() {
       </div>
     </div>
 
+    ${renderStrengthChart()}
+
     <div class="card">
-      <div class="card-title"><span>🗓️ Weekly Master Schedule</span><span class="sub">176cm · ~2,200 kcal · 150g P</span></div>
+      <div class="card-title"><span>🕌 35-Prayer Weekly Heatmap</span><span class="badge b-em">${totalP} / 35</span></div>
+      <div class="heat-grid">${heatHtml}</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>🗓️ Weekly Master Schedule</span><span class="sub">176cm · Dynamic Split</span></div>
       ${matrixHtml}
     </div>
 
     <div class="card">
-      <div class="card-title"><span>💾 Backup & Restore</span><span class="sub">Offline localStorage</span></div>
+      <div class="card-title"><span>💾 Backup & New Week Reset</span><span class="sub">Offline localStorage</span></div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <button class="btn-sm cy" onclick="exportBackup()">Export JSON</button>
         <button class="btn-sm" onclick="importBackup()">Import JSON</button>
-        <button class="btn-sm" style="color:var(--rose);" onclick="resetWeekChecks()">Reset Weekly Checks</button>
+        <button class="btn-sm ro" onclick="resetWeekChecks()">Start New Week (Archive & Clear)</button>
       </div>
     </div>
   `;
@@ -1807,6 +2312,7 @@ function switchTab(t) {
 
 function selectDay(dk) {
   state.day = dk;
+  uiShiftOpen = false;
   saveState();
   renderAll();
 }
@@ -1833,10 +2339,49 @@ function setReweTime(t) {
   renderAll();
 }
 
+function toggleShiftDrawer() {
+  uiShiftOpen = !uiShiftOpen;
+  renderGym();
+}
+
+function shiftWorkout(fromDay, toDay) {
+  const fromKey = state.workoutSlots[fromDay];
+  const toKey = state.workoutSlots[toDay];
+  const fromDef = WORKOUT_DEFS[fromKey];
+  const toDef = WORKOUT_DEFS[toKey];
+
+  // Smart cascade: if moving a Lift onto a Bike day and an open Rest day exists, push Bike to the Rest day and make fromDay Rest
+  const openRestDay = DAYS.find(d => d !== fromDay && d !== toDay && WORKOUT_DEFS[state.workoutSlots[d]].type === 'rest');
+  if (fromDef.type === 'lift' && toDef.type === 'cardio' && openRestDay) {
+    const restKey = state.workoutSlots[openRestDay];
+    state.workoutSlots[toDay] = fromKey;
+    state.workoutSlots[openRestDay] = toKey;
+    state.workoutSlots[fromDay] = restKey;
+    showToast(`Moved ${fromDef.short} → ${DAY_LABELS[toDay]} (${toDef.short} → ${DAY_LABELS[openRestDay]})`);
+  } else {
+    state.workoutSlots[toDay] = fromKey;
+    state.workoutSlots[fromDay] = toKey;
+    showToast(`Swapped ${DAY_LABELS[fromDay]} (${fromDef.short}) ⇄ ${DAY_LABELS[toDay]} (${toDef.short})`);
+  }
+  uiShiftOpen = false;
+  state.day = toDay;
+  saveState();
+  renderAll();
+}
+
+function resetWorkoutSplit() {
+  state.workoutSlots = { ...DEFAULT_SLOTS };
+  uiShiftOpen = false;
+  saveState();
+  showToast('Default Mon/Wed/Sat split restored');
+  renderAll();
+}
+
 function togglePrayer(dk, p) {
   const k = `${dk}-${p}`;
   const cur = state.prayers[k] || '';
   state.prayers[k] = cur === '' ? 'ontime' : (cur === 'ontime' ? 'qada' : '');
+  haptic(25);
   saveState();
   renderAll();
 }
@@ -1844,13 +2389,15 @@ function togglePrayer(dk, p) {
 function toggleRoutine(dk, id) {
   const k = `${dk}-${id}`;
   state.routineDone[k] = !state.routineDone[k];
+  haptic(25);
   saveState();
   renderAll();
 }
 
-function toggleMeal(dk, idx) {
-  const k = `${dk}-${idx}`;
+function toggleMeal(dk, slot) {
+  const k = `${dk}-${slot}`;
   state.mealsDone[k] = !state.mealsDone[k];
+  haptic(25);
   saveState();
   renderAll();
 }
@@ -1862,10 +2409,63 @@ function swapMeal(swapKey, count) {
   renderAll();
 }
 
-function setGymMode(dk, mode) {
-  state.gymMode[dk] = mode;
+function toggleOutPanel() {
+  uiOutOpen = !uiOutOpen;
+  renderFood();
+}
+
+function addOutPreset(dk, idx) {
+  const p = OUT_PRESETS[idx];
+  const now = new Date();
+  const hhmm = `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+  if (!state.unplannedMeals[dk]) state.unplannedMeals[dk] = [];
+  state.unplannedMeals[dk].push({ id: String(Date.now()), time: hhmm, ...p });
+  uiOutOpen = false;
+  saveState();
+  showToast(`Logged ${p.title} — budget updated`);
+  renderAll();
+}
+
+function addCustomOut(dk) {
+  const title = (document.getElementById('outName').value || '').trim() || 'Eating Out';
+  const kcal = parseInt(document.getElementById('outKcal').value, 10) || 0;
+  const p = parseInt(document.getElementById('outProt').value, 10) || 0;
+  if (!kcal) { showToast('Enter calories'); return; }
+  const remK = Math.max(0, kcal - p * 4);
+  const c = Math.round((remK * 0.55) / 4);
+  const f = Math.round((remK * 0.45) / 9);
+  const now = new Date();
+  const hhmm = `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+  if (!state.unplannedMeals[dk]) state.unplannedMeals[dk] = [];
+  state.unplannedMeals[dk].push({ id: String(Date.now()), time: hhmm, title, kcal, p, c, f });
+  uiOutOpen = false;
+  saveState();
+  showToast(`Logged ${title} — budget updated`);
+  renderAll();
+}
+
+function removeOutMeal(dk, id) {
+  if (!state.unplannedMeals[dk]) return;
+  state.unplannedMeals[dk] = state.unplannedMeals[dk].filter(x => x.id !== id);
   saveState();
   renderAll();
+}
+
+function setGymMode(wKey, mode) {
+  state.gymMode[wKey] = mode;
+  saveState();
+  renderAll();
+}
+
+function toggleWarmupBox(exId) {
+  uiWarmupOpen[exId] = !uiWarmupOpen[exId];
+  renderGym();
+}
+function toggleWarmupDone(k) {
+  state.warmupDone[k] = !state.warmupDone[k];
+  haptic(20);
+  saveState();
+  renderGym();
 }
 
 function updateSet(exId, idx, field, val) {
@@ -1880,9 +2480,52 @@ function toggleSetDone(exId, idx, restSec) {
   const k = `${exId}-${idx}`;
   if (!state.sets[k]) state.sets[k] = { w: '', r: '', done: false };
   state.sets[k].done = !state.sets[k].done;
+  haptic(35);
   saveState();
   if (state.sets[k].done && restSec > 0) startRest(restSec);
   renderAll();
+}
+
+function finishWorkoutSession(wKey) {
+  const w = WORKOUT_DEFS[wKey];
+  const exs = w[state.gymMode[wKey] || 'full'];
+  const now = new Date();
+  const dateStr = `${now.getDate()}.${now.getMonth() + 1}`;
+  let savedCount = 0;
+
+  exs.forEach(ex => {
+    let bestW = 0, bestR = 0, bestE1 = 0;
+    for (let i = 0; i < ex.sets; i++) {
+      const k = `${ex.id}-${i}`;
+      const s = state.sets[k];
+      if (s && (s.w || s.r)) {
+        state.lastWeekSets[k] = { w: s.w, r: s.r };
+        const wn = parseFloat(s.w) || 0, rn = parseFloat(s.r) || 0;
+        const e1 = calcE1RM(wn, rn);
+        if (wn > 0 && e1 >= bestE1) { bestE1 = e1; bestW = wn; bestR = rn; }
+      }
+    }
+    if (bestW > 0) {
+      if (!state.strengthHistory[ex.id]) state.strengthHistory[ex.id] = [];
+      const arr = state.strengthHistory[ex.id];
+      if (arr.length && arr[arr.length - 1].date === dateStr) {
+        arr[arr.length - 1] = { date: dateStr, w: bestW, r: bestR, e1rm: bestE1 };
+      } else {
+        arr.push({ date: dateStr, w: bestW, r: bestR, e1rm: bestE1 });
+      }
+      savedCount++;
+    }
+  });
+  saveState();
+  haptic([80, 60, 120]);
+  showToast(savedCount ? `Saved ${savedCount} lifts to Strength History!` : 'Log weights first to archive');
+  renderAll();
+}
+
+function selectLiftChart(exId) {
+  state.selectedLiftChart = exId;
+  saveState();
+  renderTrack();
 }
 
 function toggleRestCheck(dk, i) {
@@ -1928,8 +2571,27 @@ function copyShopList(dk) {
   if (navigator.clipboard) {
     navigator.clipboard.writeText(lines).then(() => showToast('Copied for Google Keep!'));
   } else {
-    showToast('Copy not supported in this view');
+    showToast('Copy not supported here');
   }
+}
+
+function copyCoachReport() {
+  const text = generateCoachReport();
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(text).then(() => {
+      showToast('Weekly Coach Report copied!');
+      haptic(40);
+    }).catch(() => { uiReportOpen = true; renderTrack(); });
+  } else {
+    uiReportOpen = true;
+    renderTrack();
+    showToast('Select & copy from box below');
+  }
+}
+
+function toggleReportPreview() {
+  uiReportOpen = !uiReportOpen;
+  renderTrack();
 }
 
 function addCheckin() {
@@ -1939,8 +2601,9 @@ function addCheckin() {
   const d = new Date();
   state.checkins.push({ date: `${d.getDate()}.${d.getMonth()+1}`, weight: w, waist: wa });
   saveState();
-  showToast('Check-in logged');
-  renderTrack();
+  const eng = getRecompEngine(state.day);
+  showToast(`Logged! Engine → ${eng.status}`);
+  renderAll();
 }
 
 function exportBackup() {
@@ -1966,15 +2629,23 @@ function importBackup() {
 }
 
 function resetWeekChecks() {
-  if (!confirm('Reset this week’s checked meals, prayers, and routine items? (Keeps your weights & check-ins)')) return;
+  if (!confirm('Start a new week? This archives your current weights as Last Week ghost numbers and clears weekly checkmarks (keeps Check-Ins & Strength History).')) return;
+  // Archive current sets as lastWeekSets before unchecking
+  Object.keys(state.sets).forEach(k => {
+    const s = state.sets[k];
+    if (s && (s.w || s.r)) state.lastWeekSets[k] = { w: s.w, r: s.r };
+    state.sets[k] = { w: '', r: '', done: false };
+  });
   state.prayers = {};
   state.mealsDone = {};
+  state.unplannedMeals = {};
   state.routineDone = {};
   state.restChecks = {};
   state.shopChecked = {};
-  Object.keys(state.sets).forEach(k => { state.sets[k].done = false; });
+  state.warmupDone = {};
+  state.workoutSlots = { ...DEFAULT_SLOTS };
   saveState();
-  showToast('New week ready!');
+  showToast('New week ready — ghost numbers saved!');
   renderAll();
 }
 
@@ -2011,6 +2682,7 @@ function startRest(sec) {
     if (restLeft <= 0) {
       stopRest();
       playChime();
+      haptic([200, 100, 200, 100, 350]);
       showToast('Rest done — next set!');
     } else {
       updateRestUI();
@@ -2034,12 +2706,15 @@ function toggleBike() {
   if (bikeRunning) {
     clearInterval(bikeInterval); bikeRunning = false; renderGym();
   } else {
-    bikeRunning = true; renderGym();
+    bikeRunning = true;
+    if (!wakeLockSentinel && 'wakeLock' in navigator) { wakeLockWanted = true; requestWakeLock(); }
+    renderGym();
     bikeInterval = setInterval(() => {
       bikeSec--;
       if (bikeSec <= 0) {
         clearInterval(bikeInterval); bikeRunning = false;
-        playChime(); showToast('Zone 2 Bike Complete!');
+        playChime(); haptic([250, 100, 250, 100, 400]);
+        showToast('Zone 2 Bike Complete!');
       }
       const el = document.getElementById('bikeClock');
       if (el) el.textContent = `${String(Math.floor(bikeSec/60)).padStart(2,'0')}:${String(bikeSec%60).padStart(2,'0')}`;
